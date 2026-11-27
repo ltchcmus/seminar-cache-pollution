@@ -1,0 +1,21 @@
+{
+  "stage": "S0.1",
+  "schema_version": 2,
+  "contract_version": 2,
+  "base_commit": "f78506f10e9b90dc57f0d8fcddbb04e7902cf878",
+  "authority": "Explicit user decisions: S0.1 — RESOLVE CONTRACT FINDINGS & FREEZE G0",
+  "scientific_contract_status": "frozen_for_implementation",
+  "execution_freeze_status": "pending_S7_pilot_candidate_data_machine_and_independent_handoff",
+  "hash_scope": "Current normative docs/config; excludes self, verification logs, report and immutable historical S0 provenance.",
+  "artifacts_sha256": {
+    "README.md": "afeaf88163f16f62acf48812baebe7de1932be0d2ac46b5a8c0856e3d1aa9945",
+    "docs/CONTRACT.md": "1c3361e084604ba38ddd5d8fd7be5458397162ced252c5ebfec3537bf3443876",
+    "docs/EXPERIMENT_PROTOCOL.md": "7a1c2bb6c6b8d586fa9f351286ebe5a5213cc9df5e3e2c72b6118ed692e5ca40",
+    "docs/CONTRACT_AUDIT.md": "4212bdf6520b1ac06cad493b41b31e6b206ae763fdffd8282be654987ddcd1e8",
+    "docs/CONTRACT_DECISIONS.md": "7303fd7c0c73057b057f7b38ed2ac05c14c7ad99319887bdd39ab41b5186b531",
+    "docs/SCHEMA.md": "ff33e6d88d408495fea9e91a741d32e2b73dd62dd7a25a4be1525c677fdc3c99",
+    "docs/schemas/contract.schema.json": "be1f276fd4815dc3c63eb99a1090027436773b4aa0d84e24df1f6118546a5586",
+    "measure/scenarios.json": "e35a9214b289e88173602f7391671e94b90411c473292ff3d7e1b6cb81314f2e"
+  },
+  "fixture_inventory_sha256": "aa2e4899350fc09bf94c04a95257a9f80fd20cfa7adadc57b224bc1d7e13e922"
+}

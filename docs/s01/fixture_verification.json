@@ -1,0 +1,101 @@
+{
+  "fixture_only": true,
+  "hashes_verified": 8,
+  "original": {
+    "lru_all": {
+      "hit_sequence": [
+        false,
+        true,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true
+      ],
+      "hits": 4,
+      "misses": 6,
+      "resident_evictions": 4,
+      "resident_keys_order_lru_to_mru": [
+        "a",
+        "b"
+      ],
+      "admissions": 6,
+      "admission_rejects": 0,
+      "peak_logical_bytes": 2178,
+      "misses_excluding_warmup": 5
+    },
+    "lru_twohit": {
+      "hit_sequence": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "hits": 4,
+      "misses": 6,
+      "resident_evictions": 0,
+      "resident_keys_order_lru_to_mru": [
+        "a",
+        "b"
+      ],
+      "admissions": 2,
+      "admission_rejects": 4,
+      "peak_logical_bytes": 2244,
+      "misses_excluding_warmup": 4
+    }
+  },
+  "counterexample": {
+    "lru_all": {
+      "hit_sequence": [
+        false,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "hits": 6,
+      "misses": 2,
+      "resident_evictions": 0,
+      "resident_keys_order_lru_to_mru": [
+        "a",
+        "b"
+      ],
+      "admissions": 2,
+      "admission_rejects": 0,
+      "peak_logical_bytes": 2178
+    },
+    "lru_twohit": {
+      "hit_sequence": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "hits": 0,
+      "misses": 8,
+      "resident_evictions": 3,
+      "resident_keys_order_lru_to_mru": [
+        "b"
+      ],
+      "admissions": 4,
+      "admission_rejects": 4,
+      "peak_logical_bytes": 1122
+    }
+  }
+}

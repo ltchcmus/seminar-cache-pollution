@@ -1,0 +1,1487 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Cache Pollution G0 contract v2",
+  "description": "Frozen core structural definitions. Cross-field arithmetic, semantic units, null reasons and temporal invariants are normative in docs/SCHEMA.md. No research examples are included.",
+  "$defs": {
+    "snapshot": {
+      "type": "object",
+      "properties": {
+        "requests": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "hits": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "misses": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "completed_misses": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "admissions": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "admission_rejects": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "admission_rejects_first_touch": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "admission_rejects_oversized_resident": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "admission_rejects_oversized_ghost": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "duplicate_completions": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "evictions": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "evicted_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ghost_evictions": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ghost_evicted_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "resident_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ghost_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "peak_logical_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unused_ghost_reserve_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "resident_keys": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true,
+          "description": "Detached sorted string list, Python key ordering; runtime ordering is a semantic invariant."
+        },
+        "ghost_keys": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true,
+          "description": "Detached sorted string list, Python key ordering; runtime ordering is a semantic invariant."
+        }
+      },
+      "required": [
+        "requests",
+        "hits",
+        "misses",
+        "completed_misses",
+        "admissions",
+        "admission_rejects",
+        "admission_rejects_first_touch",
+        "admission_rejects_oversized_resident",
+        "admission_rejects_oversized_ghost",
+        "duplicate_completions",
+        "evictions",
+        "evicted_bytes",
+        "ghost_evictions",
+        "ghost_evicted_bytes",
+        "resident_bytes",
+        "ghost_bytes",
+        "peak_logical_bytes",
+        "unused_ghost_reserve_bytes",
+        "resident_keys",
+        "ghost_keys"
+      ],
+      "additionalProperties": false
+    },
+    "scenario_descriptor": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 2
+        },
+        "contract_version": {
+          "const": 2
+        },
+        "scenario_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "layer": {
+          "enum": [
+            "sim",
+            "db"
+          ]
+        },
+        "trace_id": {
+          "enum": [
+            "cluster052",
+            "cluster017"
+          ]
+        },
+        "capacity_fraction": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "scan_fraction": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "actual_scan_fraction": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "budget_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "nominal_budget_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "minimum_budget_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "minimum_budget_adjusted": {
+          "type": "boolean"
+        },
+        "base_working_set_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_base_entry_cost_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "ghost_fraction": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "exclusiveMaximum": 1
+        },
+        "ghost_reserve_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "resident_budget_twohit_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "workload_group_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "workload_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "workload_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "config_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "phase_lengths": {
+          "type": "object",
+          "properties": {
+            "warmup": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "pre": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "scan": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "post": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "warmup",
+            "pre",
+            "scan",
+            "post"
+          ],
+          "additionalProperties": false
+        },
+        "seed": {
+          "const": 20261127
+        },
+        "python_version": {
+          "const": "3.12.5"
+        },
+        "rng_implementation": {
+          "const": "CPython 3.12.5 random.Random.shuffle (MT19937)"
+        },
+        "rng_seed_derivation": {
+          "const": "identity: rng_seed = seed; reset local RNG for each trace/layer"
+        },
+        "replacement_permutation_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "replacement_positions_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "policies": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "lru_all",
+              "lru_twohit",
+              "lfu_all"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "repeats": {
+          "const": 5
+        },
+        "concurrency": {
+          "const": 1
+        },
+        "offered_rps": {
+          "type": "null"
+        },
+        "recovery_window": {
+          "enum": [
+            200,
+            1000
+          ]
+        },
+        "recovery_consecutive_windows": {
+          "const": 3
+        },
+        "recovery_threshold": {
+          "const": 0.95
+        },
+        "recovery_censor_limit": {
+          "enum": [
+            6000,
+            30000
+          ]
+        },
+        "profile": {
+          "enum": [
+            "core",
+            "ablation"
+          ]
+        },
+        "ablation_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "contract_version",
+        "scenario_id",
+        "layer",
+        "trace_id",
+        "capacity_fraction",
+        "scan_fraction",
+        "actual_scan_fraction",
+        "budget_bytes",
+        "nominal_budget_bytes",
+        "minimum_budget_bytes",
+        "minimum_budget_adjusted",
+        "base_working_set_bytes",
+        "max_base_entry_cost_bytes",
+        "ghost_fraction",
+        "ghost_reserve_bytes",
+        "resident_budget_twohit_bytes",
+        "workload_group_id",
+        "workload_path",
+        "workload_sha256",
+        "config_sha256",
+        "phase_lengths",
+        "seed",
+        "python_version",
+        "rng_implementation",
+        "rng_seed_derivation",
+        "replacement_permutation_sha256",
+        "replacement_positions_sha256",
+        "policies",
+        "repeats",
+        "concurrency",
+        "offered_rps",
+        "recovery_window",
+        "recovery_consecutive_windows",
+        "recovery_threshold",
+        "recovery_censor_limit",
+        "profile",
+        "ablation_id"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "layer": {
+                "const": "sim"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "phase_lengths": {
+                "const": {
+                  "warmup": 10000,
+                  "pre": 10000,
+                  "scan": 10000,
+                  "post": 30000
+                }
+              },
+              "recovery_window": {
+                "const": 1000
+              },
+              "recovery_censor_limit": {
+                "const": 30000
+              },
+              "trace_id": {
+                "enum": [
+                  "cluster052",
+                  "cluster017"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "layer": {
+                "const": "db"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "phase_lengths": {
+                "const": {
+                  "warmup": 2000,
+                  "pre": 2000,
+                  "scan": 2000,
+                  "post": 6000
+                }
+              },
+              "recovery_window": {
+                "const": 200
+              },
+              "recovery_censor_limit": {
+                "const": 6000
+              },
+              "trace_id": {
+                "enum": [
+                  "cluster052"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "core"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "ghost_fraction": {
+                "const": 0.1
+              },
+              "ablation_id": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "ablation_id": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "request": {
+      "type": "object",
+      "properties": {
+        "seq": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "phase": {
+          "enum": [
+            "warmup",
+            "pre",
+            "scan",
+            "post"
+          ]
+        },
+        "key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "is_scan": {
+          "type": "integer",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "size_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "hit": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "db_select_attempted": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "db_select_ok": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 100
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "scheduled_ns": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "start_ns": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "end_ns": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "latency_ms": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "http_roundtrip_ms": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "service_ms": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "db_query_ms": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "policy_cpu_ns": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unavailable_reasons": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "seq",
+        "phase",
+        "key",
+        "is_scan",
+        "size_bytes",
+        "hit",
+        "db_select_attempted",
+        "db_select_ok",
+        "status",
+        "scheduled_ns",
+        "start_ns",
+        "end_ns",
+        "latency_ms",
+        "http_roundtrip_ms",
+        "service_ms",
+        "db_query_ms",
+        "policy_cpu_ns",
+        "unavailable_reasons"
+      ],
+      "additionalProperties": false,
+      "description": "Times ns process-local, latencies ms. SIM DB/HTTP fields null+reason; service_ms is actual instrumented server time only. See SCHEMA.md for timing/counter relations."
+    },
+    "phase_summary": {
+      "type": "object",
+      "properties": {
+        "request_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "successes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "errors": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "hits": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "misses": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "requested_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "hit_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "db_select_attempts": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "db_select_ok": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "modeled_backend_reads": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "admissions": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rejects": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "admission_rejects_first_touch": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "admission_rejects_oversized_resident": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "admission_rejects_oversized_ghost": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "duplicate_completions": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "resident_evictions": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "evicted_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ghost_evictions": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ghost_evicted_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "peak_logical_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "peak_rss_bytes": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cpu_s": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "wall_start_ns": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "wall_end_ns": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "duration_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "latency_p50_ms": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "latency_p95_ms": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "latency_p99_ms": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unavailable_reasons": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "request_count",
+        "successes",
+        "errors",
+        "hits",
+        "misses",
+        "requested_bytes",
+        "hit_bytes",
+        "db_select_attempts",
+        "db_select_ok",
+        "modeled_backend_reads",
+        "admissions",
+        "rejects",
+        "admission_rejects_first_touch",
+        "admission_rejects_oversized_resident",
+        "admission_rejects_oversized_ghost",
+        "duplicate_completions",
+        "resident_evictions",
+        "evicted_bytes",
+        "ghost_evictions",
+        "ghost_evicted_bytes",
+        "peak_logical_bytes",
+        "peak_rss_bytes",
+        "cpu_s",
+        "wall_start_ns",
+        "wall_end_ns",
+        "duration_s",
+        "latency_p50_ms",
+        "latency_p95_ms",
+        "latency_p99_ms",
+        "unavailable_reasons"
+      ],
+      "additionalProperties": false
+    },
+    "recovery": {
+      "type": "object",
+      "properties": {
+        "recovery_requests": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "recovery_censored": {
+          "type": "boolean"
+        },
+        "recovery_censor_limit": {
+          "enum": [
+            6000,
+            30000
+          ]
+        },
+        "recovery_window": {
+          "enum": [
+            200,
+            1000
+          ]
+        },
+        "recovery_consecutive_windows": {
+          "const": 3
+        },
+        "recovery_threshold": {
+          "const": 0.95
+        },
+        "matched_control": {
+          "type": "object",
+          "properties": {
+            "scenario_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "workload_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "repeat": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5
+            }
+          },
+          "required": [
+            "scenario_id",
+            "workload_sha256",
+            "repeat"
+          ],
+          "additionalProperties": false
+        },
+        "zero_control_windows": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 29
+          },
+          "uniqueItems": true
+        },
+        "post_window_hit_rate_gaps_pp": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -100,
+            "maximum": 100
+          },
+          "minItems": 30,
+          "maxItems": 30
+        }
+      },
+      "required": [
+        "recovery_requests",
+        "recovery_censored",
+        "recovery_censor_limit",
+        "recovery_window",
+        "recovery_consecutive_windows",
+        "recovery_threshold",
+        "matched_control",
+        "zero_control_windows",
+        "post_window_hit_rate_gaps_pp"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "recovery_censored": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "recovery_requests": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "recovery_requests": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "run": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 2
+        },
+        "contract_version": {
+          "const": 2
+        },
+        "fixture_only": {
+          "const": false
+        },
+        "scenario_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "layer": {
+          "enum": [
+            "sim",
+            "db"
+          ]
+        },
+        "policy": {
+          "enum": [
+            "lru_all",
+            "lru_twohit",
+            "lfu_all"
+          ]
+        },
+        "repeat": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "failed"
+          ]
+        },
+        "seed": {
+          "const": 20261127
+        },
+        "workload_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "config_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "started_utc": {
+          "type": "string",
+          "minLength": 1
+        },
+        "wall_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "measured_wall_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "budget_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "actual_scan_fraction": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "concurrency": {
+          "const": 1
+        },
+        "offered_rps": {
+          "type": "null"
+        },
+        "scenario": {
+          "$ref": "#/$defs/scenario_descriptor"
+        },
+        "phase_summaries": {
+          "type": "object",
+          "properties": {
+            "warmup": {
+              "$ref": "#/$defs/phase_summary"
+            },
+            "pre": {
+              "$ref": "#/$defs/phase_summary"
+            },
+            "scan": {
+              "$ref": "#/$defs/phase_summary"
+            },
+            "post": {
+              "$ref": "#/$defs/phase_summary"
+            }
+          },
+          "required": [
+            "warmup",
+            "pre",
+            "scan",
+            "post"
+          ],
+          "additionalProperties": false
+        },
+        "recovery": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/recovery"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "request_log": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "window_log": {
+          "type": "string",
+          "minLength": 1
+        },
+        "system_measurements": {
+          "type": "object"
+        },
+        "error_messages": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "unavailable_reasons": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "schema_version",
+        "contract_version",
+        "fixture_only",
+        "scenario_id",
+        "layer",
+        "policy",
+        "repeat",
+        "status",
+        "seed",
+        "workload_sha256",
+        "config_sha256",
+        "commit",
+        "started_utc",
+        "wall_s",
+        "measured_wall_s",
+        "budget_bytes",
+        "actual_scan_fraction",
+        "concurrency",
+        "offered_rps",
+        "scenario",
+        "phase_summaries",
+        "recovery",
+        "request_log",
+        "window_log",
+        "system_measurements",
+        "error_messages",
+        "unavailable_reasons"
+      ],
+      "additionalProperties": false
+    },
+    "configuration": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 2
+        },
+        "status": {
+          "const": "scientific_contract_frozen_execution_freeze_pending_s7"
+        },
+        "seed": {
+          "const": 20261127
+        },
+        "repeats": {
+          "const": 5
+        },
+        "target_real_traces": {
+          "const": 2
+        },
+        "payload_bytes": {
+          "const": 1024
+        },
+        "entry_overhead_bytes": {
+          "const": 64
+        },
+        "ghost_overhead_bytes": {
+          "const": 32
+        },
+        "ghost_fraction": {
+          "const": 0.1
+        },
+        "capacity_fractions": {
+          "const": [
+            0.01,
+            0.05,
+            0.1
+          ]
+        },
+        "scan_fractions": {
+          "const": [
+            0,
+            0.1,
+            0.25,
+            0.5
+          ]
+        },
+        "headline": {
+          "const": {
+            "layer": "db",
+            "trace": "cluster052",
+            "capacity_fraction": 0.05,
+            "scan_fraction": 0.25,
+            "metric": "db_select_attempts_per_1000",
+            "comparison": [
+              "lru_all",
+              "lru_twohit"
+            ]
+          }
+        },
+        "contract_version": {
+          "const": 2
+        },
+        "python_version": {
+          "const": "3.12.5"
+        },
+        "rng": {
+          "const": {
+            "implementation": "CPython 3.12.5 random.Random.shuffle (MT19937)",
+            "seed_derivation": "identity: rng_seed = seed; reset local RNG for each trace/layer",
+            "positions": "nested prefixes of one shuffled range(scan_length); apply sorted offsets",
+            "fingerprint_encoding": "ASCII compact JSON integer array, separators=(comma,colon), no newline; SHA256"
+          }
+        },
+        "budget_rule": {
+          "const": {
+            "base": "distinct real keys in unmodified layer base slice; generated keys excluded",
+            "minimum_resident_entries": 16,
+            "minimum_total_formula": "floor((16*Cmax-1)*q/(q-p))+1; ghost_fraction=p/q",
+            "nominal_formula": "floor(capacity_fraction * base_working_set_bytes)",
+            "effective_formula": "max(nominal_budget_bytes, minimum_budget_bytes)",
+            "fraction_arithmetic": "exact decimal rational; integer floors",
+            "adjustment_flag": "budget_bytes != nominal_budget_bytes"
+          }
+        },
+        "measurement": {
+          "const": {
+            "clock": "perf_counter_ns",
+            "percentile_method": "nearest_rank",
+            "measured_phases": [
+              "pre",
+              "scan",
+              "post"
+            ],
+            "measured_wall": "sum of measured phase duration_s; controls excluded",
+            "latency_unit": "ms",
+            "monotonic_timestamp_unit": "ns",
+            "duration_unit": "s",
+            "unavailable": "null with unavailable_reasons"
+          }
+        },
+        "sim": {
+          "type": "object",
+          "properties": {
+            "phase_lengths": {
+              "const": {
+                "warmup": 10000,
+                "pre": 10000,
+                "scan": 10000,
+                "post": 30000
+              }
+            },
+            "policies": {
+              "const": [
+                "lru_all",
+                "lru_twohit",
+                "lfu_all"
+              ]
+            },
+            "recovery_window": {
+              "const": 1000
+            },
+            "recovery_consecutive_windows": {
+              "const": 3
+            },
+            "recovery_threshold": {
+              "const": 0.95
+            },
+            "trace_ids": {
+              "const": [
+                "cluster052",
+                "cluster017"
+              ]
+            },
+            "recovery_censor_limit": {
+              "const": 30000
+            },
+            "recovery_nonoverlapping": {
+              "const": true
+            },
+            "concurrency": {
+              "const": 1
+            },
+            "offered_rps": {
+              "const": null
+            }
+          },
+          "required": [
+            "phase_lengths",
+            "policies",
+            "recovery_window",
+            "recovery_consecutive_windows",
+            "recovery_threshold",
+            "trace_ids",
+            "recovery_censor_limit",
+            "recovery_nonoverlapping",
+            "concurrency",
+            "offered_rps"
+          ],
+          "additionalProperties": false
+        },
+        "db": {
+          "type": "object",
+          "properties": {
+            "phase_lengths": {
+              "const": {
+                "warmup": 2000,
+                "pre": 2000,
+                "scan": 2000,
+                "post": 6000
+              }
+            },
+            "capacity_fractions": {
+              "const": [
+                0.05
+              ]
+            },
+            "scan_fractions": {
+              "const": [
+                0,
+                0.25
+              ]
+            },
+            "policies": {
+              "const": [
+                "lru_all",
+                "lru_twohit"
+              ]
+            },
+            "concurrency": {
+              "const": 1
+            },
+            "offered_rps": {
+              "const": null
+            },
+            "recovery_window": {
+              "const": 200
+            },
+            "recovery_consecutive_windows": {
+              "const": 3
+            },
+            "recovery_threshold": {
+              "const": 0.95
+            },
+            "request_timeout_s": {
+              "const": 10
+            },
+            "trace_ids": {
+              "const": [
+                "cluster052"
+              ]
+            },
+            "recovery_censor_limit": {
+              "const": 6000
+            },
+            "recovery_nonoverlapping": {
+              "const": true
+            }
+          },
+          "required": [
+            "phase_lengths",
+            "capacity_fractions",
+            "scan_fractions",
+            "policies",
+            "concurrency",
+            "offered_rps",
+            "recovery_window",
+            "recovery_consecutive_windows",
+            "recovery_threshold",
+            "request_timeout_s",
+            "trace_ids",
+            "recovery_censor_limit",
+            "recovery_nonoverlapping"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schema_version",
+        "status",
+        "seed",
+        "repeats",
+        "target_real_traces",
+        "payload_bytes",
+        "entry_overhead_bytes",
+        "ghost_overhead_bytes",
+        "ghost_fraction",
+        "capacity_fractions",
+        "scan_fractions",
+        "headline",
+        "contract_version",
+        "python_version",
+        "rng",
+        "budget_rule",
+        "measurement",
+        "sim",
+        "db"
+      ],
+      "additionalProperties": false
+    },
+    "recovery_aggregate": {
+      "type": "object",
+      "properties": {
+        "median_recovery_requests": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "recovered_runs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "censored_runs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unavailable_reasons": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "median_recovery_requests",
+        "recovered_runs",
+        "censored_runs",
+        "unavailable_reasons"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "recovered_runs": {
+                "const": 0
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "median_recovery_requests": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "median_recovery_requests": {
+                "type": "number",
+                "minimum": 1
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "$ref": "#/$defs/configuration"
+}

@@ -1,0 +1,142 @@
+{
+  "stage": "S0.1",
+  "fixture_only": true,
+  "scope": "documentation, structural schema and finite arithmetic only",
+  "json_files_validated": 16,
+  "rng_recipe_fingerprints_not_workload_evidence": {
+    "sim": {
+      "permutation_sha256": "3eeaa486c3cb8c3b88c317908db1e882ea7c2cda799311a0aaba56e141aabccb",
+      "positions": {
+        "0": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "0.1": "dfe75d282dd254aca9eac8494867b6b19f523c9a98f60e65bff726c896ac52a9",
+        "0.25": "d51b2d70a06b9bf9ddb8be817905dda0ad29dc45b5945175706fa378978975e8",
+        "0.5": "20cd853acaa03a7c78e6d3e25a33d341fe68fe48f114b87e3a4555dd5ae04c4a"
+      }
+    },
+    "db": {
+      "permutation_sha256": "ff3e68cb4564a77253bf80d4e0f6aad26c434cd2fc2d9abc06ac471675f399c0",
+      "positions": {
+        "0": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "0.25": "c66cb3a8cd5d6389f17086fcc3bb72dddbe394f3412a4e1ec485db722ab0fe6a"
+      }
+    }
+  },
+  "budget_boundary_cases": 54,
+  "invalid_schema_examples_rejected": 30,
+  "independent_fixture_oracle": {
+    "fixture_only": true,
+    "hashes_verified": 8,
+    "original": {
+      "lru_all": {
+        "hit_sequence": [
+          false,
+          true,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true
+        ],
+        "hits": 4,
+        "misses": 6,
+        "resident_evictions": 4,
+        "resident_keys_order_lru_to_mru": [
+          "a",
+          "b"
+        ],
+        "admissions": 6,
+        "admission_rejects": 0,
+        "peak_logical_bytes": 2178,
+        "misses_excluding_warmup": 5
+      },
+      "lru_twohit": {
+        "hit_sequence": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true
+        ],
+        "hits": 4,
+        "misses": 6,
+        "resident_evictions": 0,
+        "resident_keys_order_lru_to_mru": [
+          "a",
+          "b"
+        ],
+        "admissions": 2,
+        "admission_rejects": 4,
+        "peak_logical_bytes": 2244,
+        "misses_excluding_warmup": 4
+      }
+    },
+    "counterexample": {
+      "lru_all": {
+        "hit_sequence": [
+          false,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "hits": 6,
+        "misses": 2,
+        "resident_evictions": 0,
+        "resident_keys_order_lru_to_mru": [
+          "a",
+          "b"
+        ],
+        "admissions": 2,
+        "admission_rejects": 0,
+        "peak_logical_bytes": 2178
+      },
+      "lru_twohit": {
+        "hit_sequence": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "hits": 0,
+        "misses": 8,
+        "resident_evictions": 3,
+        "resident_keys_order_lru_to_mru": [
+          "b"
+        ],
+        "admissions": 4,
+        "admission_rejects": 4,
+        "peak_logical_bytes": 1122
+      }
+    }
+  },
+  "all_fixture_bytes_unchanged_from_s0": true,
+  "original_kit_hashes_reverified": 37,
+  "environment_core_and_historical_report_unchanged": true,
+  "freeze_manifest_artifacts_verified": 8,
+  "schema_definitions_checked": [
+    "snapshot",
+    "scenario_descriptor",
+    "request",
+    "phase_summary",
+    "recovery",
+    "run",
+    "configuration",
+    "recovery_aggregate"
+  ],
+  "verdict": "GO"
+}

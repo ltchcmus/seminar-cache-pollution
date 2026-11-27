@@ -4,12 +4,12 @@ CSC13114 — Advanced Web Application Development. At a fixed total logical cach
 
 Baseline: LRU Admit-All (`lru_all`). Proposed: LRU + Bounded Two-hit Admission (`lru_twohit`), reserving 10% of total logical budget for bounded ghost metadata. LFU (`lfu_all`) is supplementary. Primary dataset cluster052 for simulation/PostgreSQL, secondary cluster017 simulation; source details and reported prefix hashes in [docs/DATASET.md](docs/DATASET.md).
 
-S0 only: scaffold, initial reference contracts, verified test fixtures, isolated dependency environment. No cache engine, parser, simulator, HTTP service, benchmark runner or research measurements yet. Read [contract audit](docs/CONTRACT_AUDIT.md) before approving scientific freeze and [S0 report](docs/S0_REPORT.md) for actual evidence. Official measurements belong to Hậu after S7; the fixture oracle is developer verification only.
+S0.1 complete: scaffold, G0 scientific contract/schema v2 frozen under explicit user decisions, verified test fixtures, existing isolated dependency environment. No cache engine, parser, simulator, HTTP service, benchmark runner or research measurements yet. Read [approved decisions](docs/CONTRACT_DECISIONS.md), [schema definitions](docs/SCHEMA.md) and [S0.1 report](docs/S01_REPORT.md) for the current freeze and evidence. The [S0 report](docs/S0_REPORT.md) retains the historical NO-GO, superseded by S0.1. Official measurements belong to Hậu after S7; the fixture oracle is developer verification only.
 
 | Path | Purpose |
 |---|---|
 | src/cachepol/ | Core package initialization only |
-| measure/ | Measurement package initialization and proposed scenarios |
+| measure/ | Measurement package initialization and frozen scientific scenarios |
 | tests/fixtures/ | Synthetic test inputs, expected results, byte hashes, counterexample |
 | docs/ | Initial contracts, protocol, references, handoff, dataset specification, S0 audit/evidence |
 | data/ | Future provenance and generated workloads; downloaded raw inputs excluded |
@@ -50,4 +50,4 @@ git remote add origin <actual-public-repository-url>
 git push -u origin main
 ```
 
-Review staged files for secrets and dataset licensing before publication. Do not overwrite another repository. S0 stops at the local initial commit.
+Review staged files for secrets and dataset licensing before publication. Do not overwrite another repository. S0.1 stops at the local contract-freeze commit. S7 still requires real pilot, executable/data/machine freeze and later independent execution.
