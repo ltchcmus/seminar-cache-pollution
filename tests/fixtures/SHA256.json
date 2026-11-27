@@ -1,0 +1,10 @@
+{
+  "counterexample.csv": "fb14252ecc62ed28ff7849b587ee2ac96864d40db8a6bf91832f167507fde192",
+  "counterexample.json": "5785c2d137980894e5b5d34a121201dec52dd7a5194cdbd9aaf072d6c909ae01",
+  "expected.json": "58678dab98b4e65c4f4be63b99c7ccb3563f0d07a2119849c2ce6490ffeebf8b",
+  "fixture.json": "b896dbdafb414d84d08d5cb53a4a79ae2a724c9496226801846212c820cb272f",
+  "normalized.csv": "44dd33030fe4fb0c39433875baaa04c51f6a095063774f922eb799098e2b58c6",
+  "raw_example.json": "4c80639e7d42a43b8398400d3c0b58c19afcaaec9c2a3923f6b8c6b68c144495",
+  "README.md": "b98c72bc508700db81ab81af7725e7d148f3d15f76545388be97cc534fb28c43",
+  "workload.csv": "bfc121696781700a577c2a72aa9ae28ea4fde0b56869cff2b10809d3fa6999ce"
+}

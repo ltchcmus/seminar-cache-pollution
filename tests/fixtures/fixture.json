@@ -1,0 +1,9 @@
+{
+  "description":"Hand-derived fixture, not research data. All keys one ASCII byte, payload 1024 bytes; entry=1089 B, ghost=33 B. B=2500; two-hit reserve 250 B, resident 2250 B; both hold 2 entries. LRU ties deterministic. No concurrency.",
+  "budget_bytes":2500,"ghost_fraction":0.1,"payload_bytes":1024,
+  "keys":["a","a","b","b","x","y","a","b","a","b"],
+  "expected":{
+    "lru_all":{"hit_sequence":[false,true,false,true,false,false,false,false,true,true],"hits":4,"misses":6,"resident_evictions":4,"resident_keys_order_lru_to_mru":["a","b"]},
+    "lru_twohit":{"hit_sequence":[false,false,false,false,false,false,true,true,true,true],"hits":4,"misses":6,"resident_evictions":0,"resident_keys_order_lru_to_mru":["a","b"]}
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "checked_at": "2026-11-27T23:00:53.333225+07:00",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.12.5",
+  "disk_bytes": {
+    "total": 495445864448,
+    "used": 408718860288,
+    "free": 86727004160
+  },
+  "native_psql": null,
+  "native_pg_isready": null,
+  "postgres_probe": "PostgreSQL 16.15 verified using temporary network-isolated container, tmpfs data, no host port; removed after checks",
+  "dependency_install_exit_code": 0,
+  "venv_creation_exit_code": 0,
+  "kit_inventory_verified": 37
+}

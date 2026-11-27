@@ -1,0 +1,154 @@
+[
+  {
+    "command": "git --version",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "output": "git version 2.46.1.windows.1\n"
+  },
+  {
+    "command": "py -0p",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "output": " -V:3.12 *        C:\\Users\\ACER\\AppData\\Local\\Programs\\Python\\Python312\\python.exe\n"
+  },
+  {
+    "command": "<project>\\.venv\\Scripts\\python.exe --version",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "output": "Python 3.12.5\n"
+  },
+  {
+    "command": "<project>\\.venv\\Scripts\\python.exe -m pip --version",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "output": "pip 24.2 from <project>\\.venv\\Lib\\site-packages\\pip (python 3.12)\n\n"
+  },
+  {
+    "command": "<project>\\.venv\\Scripts\\python.exe -m pip freeze --all",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "output": "annotated-doc==0.0.7\nannotated-types==0.8.0\nanyio==4.16.0\ncertifi==2026.11.20\nclick==8.5.1\ncolorama==0.4.6\ncontourpy==1.4.0\ncycler==0.12.1\nfastapi==0.165.0\nfonttools==4.69.1\nh11==0.16.0\nhttpcore==1.0.9\nhttpx==0.29.0\nidna==3.20\niniconfig==2.3.1\nkiwisolver==1.5.1\nmatplotlib==3.11.2\nnumpy==2.5.5\nopentelemetry-api==1.45.2\npackaging==26.4\npandas==3.1.1\npillow==13.0.0\npip==24.2\npluggy==1.7.0\npsutil==7.2.2\npsycopg==3.3.9\npsycopg-binary==3.3.9\npsycopg-pool==3.3.3\npydantic==2.14.4\npydantic_core==2.50.5\nPygments==2.21.0\npyparsing==3.3.3\npytest==9.2.0\npython-dateutil==4.0.0\nsetuptools==80.9.0\nstarlette==1.10.0\ntyping-inspection==0.4.5\ntyping_extensions==4.16.0\ntzdata==2026.6\nuvicorn==0.54.0\nwheel==0.48.0\nzstandard==0.25.0\n"
+  },
+  {
+    "command": "<project>\\.venv\\Scripts\\python.exe -m pip install -r requirements.lock",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "output": "Requirement already satisfied: annotated-doc==0.0.7 in <project>\\.venv\\lib\\site-packages (from -r requirements.lock (line 2)) (0.0.7)\nRequirement already satisfied: annotated-types==0.8.0 in <project>\\.venv\\lib\\site-packages (from -r requirements.lock (line 3)) (0.8.0)\nRequirement already satisfied: anyio==4.16.0 in <project>\\.venv\\lib\\site-packages (from -r requirements.lock (line 4)) (4.16.0)\nRequirement already satisfied: certifi==2026.11.20 in <project>\\.venv\\lib\\site-packages (from -r requirements.lock (line 5)) (2026.11.20)\nRequirement already satisfied: click==8.5.1 in <project>\\.venv\\lib\\site-packages (from -r requirements.lock (line 6)) (8.5.1)\nRequirement already satisfied: colorama==0.4.6 in <project>\\.venv\\lib\\site-packages (from -r requirements.lock (line 7)) (0.4.6)\nRequirement already satisfied: contourpy==1.4.0 in <project>\\.venv\\lib\\site-packages (from -r requirements.lock (line 8)) (1.4.0)\nRequirement already satisfied: cycler==0.12.1 in <project>\\.venv\\lib\\site-packages (from -r requirements.lock (line 9)) (0.12.1)\nRequirement already satisfied: fastapi==0.165.0 in <project>\\.venv\\lib\\site-packages (from -r requirements.lock (line 10)) (0.165.0)\nRequirement already satisfied: fonttools==4.69.1 in <project>\\.venv\\lib\\site-packages (from -r requirements.lock (line 11)) (4.69.1)\nRequirement already satisfied: h11==0.16.0 in <project>\\.venv\\lib\\site-packages (from -r requirements.lock (line 12)) (0.16.0)\nRequirement already satisfied: httpcore==1.0.9 in <project>\\.venv\\lib\\site-packages (from -r requirements.lock (line 13)) (1.0.9)\nRequirement already satisfied: httpx==0.29.0 in <project>\\.venv\\lib\\site-packages (from -r requirements.lock (line 14)) (0.29.0)\nRequirement already satisfied: idna==3.20 in <project>\\.venv\\lib\\site-packages (from -r requirements.lock (line 15)) (3.20)\nRequirement already satisfied: iniconfig==2.3.1 in <project>\\.venv\\lib\\site-packages (from -r requirements.lock (line 16)) (2.3.1)\nRequirement already satisfied: kiwisolver==1.5.1 in <project>\\.venv\\lib\\site-packages (from -r requirements.lock (line 17)) (1.5.1)\nRequirement already satisfied: matplotlib==3.11.2 in <project>\\.venv\\lib\\site-packages (from -r requirements.lock (line 18)) (3.11.2)\nRequirement already satisfied: numpy==2.5.5 in <project>\\.venv\\lib\\site-packages (from -r requirements.lock (line 19)) (2.5.5)\nRequirement already satisfied: opentelemetry-api==1.45.2 in <project>\\.venv\\lib\\site-packages (from -r requirements.lock (line 20)) (1.45.2)\nRequirement already satisfied: packaging==26.4 in <project>\\.venv\\lib\\site-packages (from -r requirements.lock (line 21)) (26.4)\nRequirement already satisfied: pandas==3.1.1 in <project>\\.venv\\lib\\site-packages (from -r requirements.lock (line 22)) (3.1.1)\nRequirement already satisfied: pillow==13.0.0 in <project>\\.venv\\lib\\site-packages (from -r requirements.lock (line 23)) (13.0.0)\nRequirement already satisfied: pip==24.2 in <project>\\.venv\\lib\\site-packages (from -r requirements.lock (line 24)) (24.2)\nRequirement already satisfied: pluggy==1.7.0 in <project>\\.venv\\lib\\site-packages (from -r requirements.lock (line 25)) (1.7.0)\nRequirement already satisfied: psutil==7.2.2 in <project>\\.venv\\lib\\site-packages (from -r requirements.lock (line 26)) (7.2.2)\nRequirement already satisfied: psycopg==3.3.9 in <project>\\.venv\\lib\\site-packages (from -r requirements.lock (line 27)) (3.3.9)\nRequirement already satisfied: psycopg-binary==3.3.9 in <project>\\.venv\\lib\\site-packages (from -r requirements.lock (line 28)) (3.3.9)\nRequirement already satisfied: psycopg-pool==3.3.3 in <project>\\.venv\\lib\\site-packages (from -r requirements.lock (line 29)) (3.3.3)\nRequirement already satisfied: pydantic==2.14.4 in <project>\\.venv\\lib\\site-packages (from -r requirements.lock (line 30)) (2.14.4)\nRequirement already satisfied: pydantic_core==2.50.5 in <project>\\.venv\\lib\\site-packages (from -r requirements.lock (line 31)) (2.50.5)\nRequirement already satisfied: Pygments==2.21.0 in <project>\\.venv\\lib\\site-packages (from -r requirements.lock (line 32)) (2.21.0)\nRequirement already satisfied: pyparsing==3.3.3 in <project>\\.venv\\lib\\site-packages (from -r requirements.lock (line 33)) (3.3.3)\nRequirement already satisfied: pytest==9.2.0 in <project>\\.venv\\lib\\site-packages (from -r requirements.lock (line 34)) (9.2.0)\nRequirement already satisfied: python-dateutil==4.0.0 in <project>\\.venv\\lib\\site-packages (from -r requirements.lock (line 35)) (4.0.0)\nRequirement already satisfied: setuptools==80.9.0 in <project>\\.venv\\lib\\site-packages (from -r requirements.lock (line 36)) (80.9.0)\nRequirement already satisfied: starlette==1.10.0 in <project>\\.venv\\lib\\site-packages (from -r requirements.lock (line 37)) (1.10.0)\nRequirement already satisfied: typing-inspection==0.4.5 in <project>\\.venv\\lib\\site-packages (from -r requirements.lock (line 38)) (0.4.5)\nRequirement already satisfied: typing_extensions==4.16.0 in <project>\\.venv\\lib\\site-packages (from -r requirements.lock (line 39)) (4.16.0)\nRequirement already satisfied: tzdata==2026.6 in <project>\\.venv\\lib\\site-packages (from -r requirements.lock (line 40)) (2026.6)\nRequirement already satisfied: uvicorn==0.54.0 in <project>\\.venv\\lib\\site-packages (from -r requirements.lock (line 41)) (0.54.0)\nRequirement already satisfied: wheel==0.48.0 in <project>\\.venv\\lib\\site-packages (from -r requirements.lock (line 42)) (0.48.0)\nRequirement already satisfied: zstandard==0.25.0 in <project>\\.venv\\lib\\site-packages (from -r requirements.lock (line 43)) (0.25.0)\n\n[notice] A new release of pip is available: 24.2 -> 26.3\n[notice] To update, run: <project>\\.venv\\Scripts\\python.exe -m pip install --upgrade pip\n"
+  },
+  {
+    "command": "<project>\\.venv\\Scripts\\python.exe -m pip install -e . --no-deps --no-build-isolation",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "output": "Obtaining file:///C:/Users/ACER/Desktop/University/web/proposal/SEMINAR_F4/seminar-cache-pollution\n  Checking if build backend supports build_editable: started\n  Checking if build backend supports build_editable: finished with status 'done'\n  Preparing editable metadata (pyproject.toml): started\n  Preparing editable metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: seminar-cache-pollution\n  Building editable for seminar-cache-pollution (pyproject.toml): started\n  Building editable for seminar-cache-pollution (pyproject.toml): finished with status 'done'\n  Created wheel for seminar-cache-pollution: filename=seminar_cache_pollution-0.0.0-0.editable-py3-none-any.whl size=3094 sha256=7abbf02eac05529d7bb47b675e43b8684092ec35b9eec72a6ebc4566374aa5c7\n  Stored in directory: C:\\Users\\ACER\\AppData\\Local\\Temp\\pip-ephem-wheel-cache-4iz0hewa\\wheels\\f1\\fa\\7b\\21490e8338588ad41fffd6d3e9631573cd47744c7cf19651f9\nSuccessfully built seminar-cache-pollution\nInstalling collected packages: seminar-cache-pollution\nSuccessfully installed seminar-cache-pollution-0.0.0\n\n[notice] A new release of pip is available: 24.2 -> 26.3\n[notice] To update, run: <project>\\.venv\\Scripts\\python.exe -m pip install --upgrade pip\n"
+  },
+  {
+    "command": "<project>\\.venv\\Scripts\\python.exe -m pip check",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "output": "No broken requirements found.\n"
+  },
+  {
+    "command": "<project>\\.venv\\Scripts\\python.exe -c \"import cachepol, measure, pytest, fastapi, uvicorn, psycopg, psycopg_pool, httpx, numpy, pandas, matplotlib, psutil, zstandard; import importlib.metadata as m; print({n:m.version(n) for n in [\\\"pytest\\\",\\\"fastapi\\\",\\\"uvicorn\\\",\\\"psycopg\\\",\\\"psycopg-binary\\\",\\\"psycopg-pool\\\",\\\"httpx\\\",\\\"numpy\\\",\\\"pandas\\\",\\\"matplotlib\\\",\\\"psutil\\\",\\\"zstandard\\\",\\\"setuptools\\\",\\\"wheel\\\",\\\"pip\\\"]}); print(\\\"All package imports successful\\\")\"",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "output": "{'pytest': '9.2.0', 'fastapi': '0.165.0', 'uvicorn': '0.54.0', 'psycopg': '3.3.9', 'psycopg-binary': '3.3.9', 'psycopg-pool': '3.3.3', 'httpx': '0.29.0', 'numpy': '2.5.5', 'pandas': '3.1.1', 'matplotlib': '3.11.2', 'psutil': '7.2.2', 'zstandard': '0.25.0', 'setuptools': '80.9.0', 'wheel': '0.48.0', 'pip': '24.2'}\nAll package imports successful\n"
+  },
+  {
+    "command": "<project>\\.venv\\Scripts\\python.exe docs/s0/verify_fixtures.py",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "output": "{\n  \"fixture_only\": true,\n  \"hashes_verified\": 8,\n  \"original\": {\n    \"lru_all\": {\n      \"hit_sequence\": [\n        false,\n        true,\n        false,\n        true,\n        false,\n        false,\n        false,\n        false,\n        true,\n        true\n      ],\n      \"hits\": 4,\n      \"misses\": 6,\n      \"resident_evictions\": 4,\n      \"resident_keys_order_lru_to_mru\": [\n        \"a\",\n        \"b\"\n      ],\n      \"admissions\": 6,\n      \"admission_rejects\": 0,\n      \"peak_logical_bytes\": 2178,\n      \"misses_excluding_warmup\": 5\n    },\n    \"lru_twohit\": {\n      \"hit_sequence\": [\n        false,\n        false,\n        false,\n        false,\n        false,\n        false,\n        true,\n        true,\n        true,\n        true\n      ],\n      \"hits\": 4,\n      \"misses\": 6,\n      \"resident_evictions\": 0,\n      \"resident_keys_order_lru_to_mru\": [\n        \"a\",\n        \"b\"\n      ],\n      \"admissions\": 2,\n      \"admission_rejects\": 4,\n      \"peak_logical_bytes\": 2244,\n      \"misses_excluding_warmup\": 4\n    }\n  },\n  \"counterexample\": {\n    \"lru_all\": {\n      \"hit_sequence\": [\n        false,\n        true,\n        false,\n        true,\n        true,\n        true,\n        true,\n        true\n      ],\n      \"hits\": 6,\n      \"misses\": 2,\n      \"resident_evictions\": 0,\n      \"resident_keys_order_lru_to_mru\": [\n        \"a\",\n        \"b\"\n      ],\n      \"admissions\": 2,\n      \"admission_rejects\": 0,\n      \"peak_logical_bytes\": 2178\n    },\n    \"lru_twohit\": {\n      \"hit_sequence\": [\n        false,\n        false,\n        false,\n        false,\n        false,\n        false,\n        false,\n        false\n      ],\n      \"hits\": 0,\n      \"misses\": 8,\n      \"resident_evictions\": 3,\n      \"resident_keys_order_lru_to_mru\": [\n        \"b\"\n      ],\n      \"admissions\": 4,\n      \"admission_rejects\": 4,\n      \"peak_logical_bytes\": 1122\n    }\n  }\n}\n"
+  },
+  {
+    "command": "<project>\\.venv\\Scripts\\python.exe -m pytest -q",
+    "exit_code": 5,
+    "expected_exit_code": 5,
+    "output": "\nno tests ran in 0.06s\n"
+  },
+  {
+    "command": "docker version",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "output": "Client:\n Version:           29.6.1\n API version:       1.55\n Go version:        go1.26.4\n Git commit:        8900f1d\n Built:             Fri Jun 26 11:43:32 2026\n OS/Arch:           windows/amd64\n Context:           desktop-linux\n\nServer: Docker Desktop 4.82.0 (233772)\n Engine:\n  Version:          29.6.1\n  API version:      1.55 (minimum version 1.40)\n  Go version:       go1.26.4\n  Git commit:       8ec5ab3\n  Built:            Fri Jun 26 11:41:04 2026\n  OS/Arch:          linux/amd64\n  Experimental:     false\n containerd:\n  Version:          v2.2.5\n  GitCommit:        e53c7c1516c3b2bff98eb76f1f4117477e6f4e66\n runc:\n  Version:          1.3.6\n  GitCommit:        v1.3.6-0-g491b69ba\n docker-init:\n  Version:          0.19.0\n  GitCommit:        de40ad0\n"
+  },
+  {
+    "command": "docker compose version",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "output": "Docker Compose version v5.3.0\n"
+  },
+  {
+    "command": "docker image inspect postgres:16-alpine --format \"{{json .RepoDigests}}\"",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "output": "[\"postgres@sha256:cf78e76683b9ca8c5733cbbdce6c9262b45b6767934dd0a95e671f9a0fc20685\"]\n"
+  },
+  {
+    "command": "docker exec cachepol-s0-pg-probe pg_isready -U postgres",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "output": "/var/run/postgresql:5432 - accepting connections\n"
+  },
+  {
+    "command": "docker exec cachepol-s0-pg-probe psql -U postgres -Atc \"SELECT version()\"",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "output": "PostgreSQL 16.15 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit\n"
+  },
+  {
+    "command": "docker stop cachepol-s0-pg-probe",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "output": "cachepol-s0-pg-probe\n"
+  },
+  {
+    "command": "docker ps --format \"{{.Names}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}\"",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "output": ""
+  },
+  {
+    "command": "git check-ignore .venv/Scripts/python.exe .env data/raw/cluster052",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "output": ".venv/Scripts/python.exe\n.env\ndata/raw/cluster052\n"
+  },
+  {
+    "command": "git check-ignore results/raw/sim/example/lru_all/run_1.json",
+    "exit_code": 1,
+    "expected_exit_code": 1,
+    "output": ""
+  },
+  {
+    "command": "git branch --show-current",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "output": "main\n"
+  },
+  {
+    "command": "git remote -v",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "output": ""
+  },
+  {
+    "command": "git diff --cached --check (initial staging)",
+    "exit_code": 1,
+    "output_summary": "New generated CRLF JSON/CSV flagged as trailing whitespace; normalized generated text to LF and recomputed fixture/provenance hashes. Original Kit fixture bytes preserved."
+  },
+  {
+    "command": ".venv/Scripts/python.exe docs/s0/verify_fixtures.py (after LF normalization)",
+    "exit_code": 0,
+    "output": "{\n  \"fixture_only\": true,\n  \"hashes_verified\": 8,\n  \"original\": {\n    \"lru_all\": {\n      \"hit_sequence\": [\n        false,\n        true,\n        false,\n        true,\n        false,\n        false,\n        false,\n        false,\n        true,\n        true\n      ],\n      \"hits\": 4,\n      \"misses\": 6,\n      \"resident_evictions\": 4,\n      \"resident_keys_order_lru_to_mru\": [\n        \"a\",\n        \"b\"\n      ],\n      \"admissions\": 6,\n      \"admission_rejects\": 0,\n      \"peak_logical_bytes\": 2178,\n      \"misses_excluding_warmup\": 5\n    },\n    \"lru_twohit\": {\n      \"hit_sequence\": [\n        false,\n        false,\n        false,\n        false,\n        false,\n        false,\n        true,\n        true,\n        true,\n        true\n      ],\n      \"hits\": 4,\n      \"misses\": 6,\n      \"resident_evictions\": 0,\n      \"resident_keys_order_lru_to_mru\": [\n        \"a\",\n        \"b\"\n      ],\n      \"admissions\": 2,\n      \"admission_rejects\": 4,\n      \"peak_logical_bytes\": 2244,\n      \"misses_excluding_warmup\": 4\n    }\n  },\n  \"counterexample\": {\n    \"lru_all\": {\n      \"hit_sequence\": [\n        false,\n        true,\n        false,\n        true,\n        true,\n        true,\n        true,\n        true\n      ],\n      \"hits\": 6,\n      \"misses\": 2,\n      \"resident_evictions\": 0,\n      \"resident_keys_order_lru_to_mru\": [\n        \"a\",\n        \"b\"\n      ],\n      \"admissions\": 2,\n      \"admission_rejects\": 0,\n      \"peak_logical_bytes\": 2178\n    },\n    \"lru_twohit\": {\n      \"hit_sequence\": [\n        false,\n        false,\n        false,\n        false,\n        false,\n        false,\n        false,\n        false\n      ],\n      \"hits\": 0,\n      \"misses\": 8,\n      \"resident_evictions\": 3,\n      \"resident_keys_order_lru_to_mru\": [\n        \"b\"\n      ],\n      \"admissions\": 4,\n      \"admission_rejects\": 4,\n      \"peak_logical_bytes\": 1122\n    }\n  }\n}\n"
+  },
+  {
+    "command": "git diff --cached --check (after LF correction)",
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "command": "Python S0 index verification: compare every staged blob to working bytes; validate fixture and contract hashes against staged blobs",
+    "exit_code": 0,
+    "output": "All 37 staged files match working bytes; all 8 fixture checksums and all 6 reference checksums match staged content; scenarios unchanged from Kit."
+  }
+]

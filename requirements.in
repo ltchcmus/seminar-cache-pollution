@@ -1,0 +1,13 @@
+# S0 resolves and locks these in the project venv; no global installation.
+pytest
+fastapi
+uvicorn
+psycopg[binary,pool]
+httpx
+numpy
+pandas
+matplotlib
+psutil
+zstandard
+setuptools==80.9.0
+wheel

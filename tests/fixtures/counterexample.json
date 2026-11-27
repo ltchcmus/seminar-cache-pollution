@@ -1,0 +1,27 @@
+{
+  "fixture_only": true,
+  "description": "Preflight counterexample, not research evidence. One-byte ASCII keys; 1024-byte payload; LRU holds 2 resident entries, two-hit holds 1 after 220-byte ghost reserve.",
+  "budget_bytes": 2200,
+  "ghost_fraction": 0.1,
+  "payload_bytes": 1024,
+  "keys": [
+    "a",
+    "a",
+    "b",
+    "b",
+    "a",
+    "a",
+    "b",
+    "b"
+  ],
+  "expected": {
+    "lru_all": {
+      "hits": 6,
+      "misses": 2
+    },
+    "lru_twohit": {
+      "hits": 0,
+      "misses": 8
+    }
+  }
+}

@@ -1,0 +1,11 @@
+seq,ts_s,key,size_bytes
+0,0,real:fixture:a,1024
+1,1,real:fixture:a,1024
+2,2,real:fixture:b,1024
+3,3,real:fixture:b,1024
+4,4,real:fixture:x,1024
+5,5,real:fixture:y,1024
+6,6,real:fixture:a,1024
+7,7,real:fixture:b,1024
+8,8,real:fixture:a,1024
+9,9,real:fixture:b,1024

@@ -1,0 +1,72 @@
+{
+  "fixture_only": true,
+  "percentile_method": "nearest_rank",
+  "expected": {
+    "lru_all": {
+      "phases": {
+        "warmup": {
+          "requests": 2,
+          "hits": 1,
+          "misses": 1
+        },
+        "pre": {
+          "requests": 2,
+          "hits": 1,
+          "misses": 1
+        },
+        "scan": {
+          "requests": 2,
+          "hits": 0,
+          "misses": 2
+        },
+        "post": {
+          "requests": 4,
+          "hits": 2,
+          "misses": 2
+        }
+      },
+      "all_requests": 10,
+      "all_selects": 6,
+      "measured_requests": 8,
+      "measured_selects": 5,
+      "measured_reads_per_1000": 625.0,
+      "measured_hit_rate_pct": 37.5,
+      "measured_p50_ms": 6,
+      "measured_p95_ms": 10,
+      "measured_p99_ms": 10
+    },
+    "lru_twohit": {
+      "phases": {
+        "warmup": {
+          "requests": 2,
+          "hits": 0,
+          "misses": 2
+        },
+        "pre": {
+          "requests": 2,
+          "hits": 0,
+          "misses": 2
+        },
+        "scan": {
+          "requests": 2,
+          "hits": 0,
+          "misses": 2
+        },
+        "post": {
+          "requests": 4,
+          "hits": 4,
+          "misses": 0
+        }
+      },
+      "all_requests": 10,
+      "all_selects": 6,
+      "measured_requests": 8,
+      "measured_selects": 4,
+      "measured_reads_per_1000": 500.0,
+      "measured_hit_rate_pct": 50.0,
+      "measured_p50_ms": 6,
+      "measured_p95_ms": 10,
+      "measured_p99_ms": 10
+    }
+  }
+}
