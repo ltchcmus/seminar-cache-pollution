@@ -1,0 +1,19 @@
+{
+  "stage": "S2",
+  "frozen_artifacts_unchanged": 8,
+  "s1_policy_and_all_preexisting_tests_unchanged": true,
+  "existing_dependency_pins_preserved": 42,
+  "added_dependencies": {
+    "attrs": "26.1.0",
+    "jsonschema": "4.26.0",
+    "jsonschema-specifications": "2025.9.1",
+    "referencing": "0.37.0",
+    "rpds-py": "2026.9.1"
+  },
+  "editable_metadata_declares_jsonschema": true,
+  "candidate_files_scanned": 96,
+  "secret_pattern_findings": [],
+  "source_has_no_policy_or_downstream_module_imports": true,
+  "large_generated_inputs_excluded": true,
+  "scan_limit": "heuristic patterns, file/path/size and manual source/manifest review; not a guarantee against every possible secret"
+}

@@ -1,0 +1,9 @@
+{
+  "logical_file_bytes": {
+    "raw": 16803248,
+    "normalized": 6309603,
+    "workloads": 29881643,
+    "repro": 53056027
+  },
+  "primary_excludes_repro": 53058187
+}

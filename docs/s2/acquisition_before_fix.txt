@@ -1,0 +1,115 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+________ test_historical_acquisition_accepts_fresh_clone_receipt_dates ________
+
+prepared_toy_sources = WindowsPath('C:/Users/ACER/AppData/Local/Temp/pytest-of-ACER/pytest-7/test_historical_acquisition_ac0')
+
+    def test_historical_acquisition_accepts_fresh_clone_receipt_dates(prepared_toy_sources):
+        root = prepared_toy_sources
+        first = w.prepare(CONFIG, root, offline=True)
+        archived = (root/"acquisition.json").read_bytes()
+        receipt = root/"raw/cluster052.acquisition.json"
+        current = json.loads(receipt.read_text(encoding="utf-8"))
+        current.update(acquisition_date="2001-01-01T00:00:00Z", method="fresh-unit-cache")
+        receipt.write_bytes(canonical_json(current))
+>       assert w.prepare(CONFIG, root, offline=True) == first
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_workload.py:202:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+config = {'schema_version': 2, 'status': 'scientific_contract_frozen_execution_freeze_pending_s7', 'seed': 20261127, 'repeats': 5, ...}
+data_dir = WindowsPath('C:/Users/ACER/AppData/Local/Temp/pytest-of-ACER/pytest-7/test_historical_acquisition_ac0')
+offline = True
+
+    def prepare(config: dict, data_dir: Path, *, offline: bool = False) -> list[dict]:
+        validate_config(config)
+        if platform.python_version() != "3.12.5" or platform.python_implementation() != "CPython":
+            raise RuntimeError("frozen core RNG requires CPython 3.12.5")
+        root = Path(data_dir).resolve()
+        root.mkdir(parents=True, exist_ok=True)
+        documents = verify_source_documents(root, offline=offline)
+        config_sha = hashlib.sha256(canonical_json(config)).hexdigest()
+        parsed, datasets = {}, {}
+        for trace in config["sim"]["trace_ids"]:
+            source = SOURCES[trace]
+            path = acquire_prefix(source, root, offline=offline)
+            parsed[trace] = parse_prefix(path, source)
+            datasets[trace] = dict(source_url=source.url, source_file=f"samples/2020Mar/{trace}",
+                                   source_commit_or_version=SOURCE_COMMIT, raw_prefix_bytes=source.prefix_bytes,
+                                   sha256_source_or_prefix=source.sha256, raw_path=f"raw/{trace}.prefix",
+                                   hashed_byte_offsets=[0, source.prefix_bytes-1], license="CC-BY-4.0",
+                                   format="headerless UTF-8 seven-column CSV", statistics=parsed[trace].statistics,
+                                   canonical_sizing="first positive GET/GETS size in full verified prefix, else 1024")
+        descriptors, bases, workloads, companions = [], {}, {}, {}
+        for layer in ("sim", "db"):
+            spec = config[layer]
+            for trace in spec["trace_ids"]:
+                count = sum(spec["phase_lengths"].values())
+                base_id = f"{trace}-{count}"
+                base_path = f"normalized/{base_id}.csv"
+                base_sha = write_normalized(parsed[trace], count, rooted(root, base_path))
+                base = list(normalized_rows(parsed[trace], count))
+                bases[base_id] = dict(path=base_path, sha256=base_sha, profile=base_profile(parsed[trace], count))
+                permutation = scan_permutation(spec["phase_lengths"]["scan"], config["seed"])
+                fractions = spec.get("scan_fractions", config["scan_fractions"])
+                for fraction in fractions:
+                    positions = selected_positions(permutation, fraction)
+                    path = f"workloads/{trace}-{layer}-s{round(fraction*100):02d}.csv"
+                    digest = _write_workload(rooted(root, path), generate_rows(
+                        base, trace, layer, spec["phase_lengths"], positions, config["seed"]))
+                    key_sizes = Counter(len(f"scan:{trace}-{layer}:{config['seed']}:{i}".encode("utf-8")) for i in positions)
+                    workloads[path] = dict(path=path, sha256=digest, trace_id=trace, layer=layer,
+                                           base_id=base_id, base_slice_sha256=base_sha,
+                                           raw_prefix_sha256=SOURCES[trace].sha256,
+                                           phase_lengths=spec["phase_lengths"], phase_boundaries=phase_boundaries(spec["phase_lengths"]),
+                                           scan_fraction=fraction, replacement_count=len(positions),
+                                           actual_scan_fraction=len(positions)/spec["phase_lengths"]["scan"],
+                                           seed=config["seed"], generated_key_namespace=f"scan:{trace}-{layer}:{config['seed']}:<scan-offset>",
+                                           generated_key_utf8_bytes_histogram=dict(sorted(key_sizes.items())),
+                                           payload_bytes=1024, payload_construction="SHA256(UTF-8 key) repeated then truncated to 1024 bytes",
+                                           replacement_permutation_sha256=fingerprint(permutation),
+                                           replacement_positions_sha256=fingerprint(positions))
+                for capacity in spec.get("capacity_fractions", config["capacity_fractions"]):
+                    budget = budget_fields(base, capacity, config["ghost_fraction"])
+                    for fraction in fractions:
+                        path = f"workloads/{trace}-{layer}-s{round(fraction*100):02d}.csv"
+                        info = workloads[path]
+                        descriptor = dict(schema_version=2, contract_version=2, profile="core", ablation_id=None,
+                                          scenario_id=_scenario_id(trace, layer, capacity, fraction), layer=layer, trace_id=trace,
+                                          scan_fraction=fraction, actual_scan_fraction=info["actual_scan_fraction"], **budget,
+                                          workload_path=path, workload_sha256=info["sha256"], config_sha256=config_sha,
+                                          phase_lengths=spec["phase_lengths"], seed=config["seed"], policies=list(spec["policies"]),
+                                          repeats=config["repeats"], concurrency=spec["concurrency"], offered_rps=spec["offered_rps"],
+                                          workload_group_id=f"{trace}-{layer}", python_version=config["python_version"],
+                                          rng_implementation=config["rng"]["implementation"], rng_seed_derivation=config["rng"]["seed_derivation"],
+                                          replacement_permutation_sha256=info["replacement_permutation_sha256"],
+                                          replacement_positions_sha256=info["replacement_positions_sha256"],
+                                          **{key: spec[key] for key in ("recovery_window", "recovery_consecutive_windows",
+                                                                      "recovery_threshold", "recovery_censor_limit")})
+                        validate_descriptor(descriptor)
+                        descriptors.append(descriptor)
+                        companions[descriptor["scenario_id"]] = dict(
+                            base_id=base_id, workload_metadata_path=path,
+                            matched_control_id=_scenario_id(trace, layer, capacity, 0),
+                            matched_control_workload_path=f"workloads/{trace}-{layer}-s00.csv")
+        write_json(rooted(root, "scenarios.json"), dict(schema_version=2, contract_version=2,
+                                                      config_sha256=config_sha, descriptors=descriptors))
+        write_json(rooted(root, "manifest.json"), dict(schema_version=2, contract_version=2,
+                                                     kind="dataset-and-workload-preparation", config_sha256=config_sha,
+                                                     acquisition_manifest="acquisition.json", source_documents=documents,
+                                                     datasets=datasets, bases=bases, workloads=workloads,
+                                                     scenario_metadata=companions, descriptor_index="scenarios.json"))
+        acquisition = rooted(root, "acquisition.json")
+        receipts = {s.trace_id: json.loads(rooted(root, f"raw/{s.trace_id}.acquisition.json").read_text(encoding="utf-8"))
+                    for s in (*SOURCES.values(), *SOURCE_DOCUMENTS)}
+        if acquisition.exists():
+            existing = json.loads(acquisition.read_text(encoding="utf-8"))
+            if existing.get("source_receipts") != receipts or existing.get("schema_version") != 2:
+>               raise DataError("acquisition manifest conflicts with verified source receipts")
+E               cachepol.trace.DataError: acquisition manifest conflicts with verified source receipts
+
+src\cachepol\workload.py:212: DataError
+=========================== short test summary info ===========================
+FAILED tests/test_workload.py::test_historical_acquisition_accepts_fresh_clone_receipt_dates
+1 failed in 6.68s

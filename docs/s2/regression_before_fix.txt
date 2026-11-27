@@ -1,0 +1,16 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+_____ test_time_span_uses_extent_even_when_final_timestamp_precedes_first _____
+
+tmp_path = WindowsPath('C:/Users/ACER/AppData/Local/Temp/pytest-of-ACER/pytest-1/test_time_span_uses_extent_eve0')
+
+    def test_time_span_uses_extent_even_when_final_timestamp_precedes_first(tmp_path):
+        parsed = parse_body(tmp_path, b"5,a,1,2,1,get,0\n1,b,1,2,1,get,0\n")
+        assert [row.ts_s for row in parsed.reads] == ["5", "1"]
+>       assert parsed.statistics["time_span_s"] == 4
+E       assert -4.0 == 4
+
+tests\test_trace.py:88: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_trace.py::test_time_span_uses_extent_even_when_final_timestamp_precedes_first
+1 failed in 0.30s

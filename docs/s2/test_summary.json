@@ -1,0 +1,25 @@
+{
+  "full_tests": 329,
+  "counts_by_module": {
+    "test_policies": 114,
+    "test_policy_differential": 150,
+    "test_policy_smoke": 3,
+    "test_trace": 34,
+    "test_workload": 28
+  },
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "baseline_tests": 267,
+  "original_s1_tests_retained": true,
+  "source_sha256": {
+    "src/cachepol/contracts.py": "ecf45fcc18455c3f5f8c23bad6f6a0043e1bd01388842b02e7a0269f54940cba",
+    "src/cachepol/policies.py": "66bf5d1ee1b1d3ea67050cce7304a974c6808d4cf6ad5ee2e067487acbdb58f0",
+    "src/cachepol/storage.py": "d08bf1e2dd2025b75da496a72d3cd133a9ce088e04300314dbb264aade1f764f",
+    "src/cachepol/trace.py": "fc21dc478ab315bddc2e341eb1a0a1acb76583798d548313a704afbafe850dad",
+    "src/cachepol/workload.py": "535b312f2ff2695890594f4b696f9cb6b5d2b4ff66dd80d89f1bd8660231eff2",
+    "src/cachepol/__init__.py": "dd33d954a59a1c7b46ae236c43c89a71f548e8281345cb43928d6661410c9a72",
+    "scripts/prepare_data.py": "944056a39fbf8258868455dfb8b602b19a63fffea1565f0bca9aa9a8c5edb3e2",
+    "scripts/verify_prepared_data.py": "b17804cc0a189c7f53dc3e6a76d07fa37b50b158779eed743a81e9a243107f01"
+  }
+}

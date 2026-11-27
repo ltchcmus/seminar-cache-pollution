@@ -22,5 +22,6 @@ data/raw/
 data/downloads/
 data/normalized/
 data/workloads/
+data/repro/
 external-twitter/
 # Published measurement evidence in results/ is intentionally tracked.

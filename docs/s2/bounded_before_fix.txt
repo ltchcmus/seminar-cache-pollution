@@ -1,0 +1,52 @@
+FF..                                                                     [100%]
+================================== FAILURES ===================================
+_______________ test_http_stream_bounded_and_valid_range[4-200] _______________
+
+tmp_path = WindowsPath('C:/Users/ACER/AppData/Local/Temp/pytest-of-ACER/pytest-4/test_http_stream_bounded_and_v0')
+status = 200, length = 4
+
+    @pytest.mark.parametrize("status", [200, 206])
+    @pytest.mark.parametrize("length", [4, 65536])
+    def test_http_stream_bounded_and_valid_range(tmp_path, status, length):
+        body = b"x"*length
+        stream = CountingStream([body, b"not-to-be-read"])
+        def handler(request):
+            assert request.headers["range"] == f"bytes=0-{length-1}"
+            assert request.headers["accept-encoding"] == "identity"
+            headers = {"content-range": f"bytes 0-{length-1}/99999999"} if status == 206 else {}
+            return httpx.Response(status, headers=headers, stream=stream)
+        with httpx.Client(transport=httpx.MockTransport(handler)) as client:
+            target = acquire_prefix(source_for(body), tmp_path, client=client)
+        assert target.read_bytes() == body
+>       assert stream.pulls == 1 and stream.closed
+E       assert (2 == 1)
+E        +  where 2 = <tests.test_trace.CountingStream object at 0x000001C381046BD0>.pulls
+
+tests\test_trace.py:120: AssertionError
+_______________ test_http_stream_bounded_and_valid_range[4-206] _______________
+
+tmp_path = WindowsPath('C:/Users/ACER/AppData/Local/Temp/pytest-of-ACER/pytest-4/test_http_stream_bounded_and_v1')
+status = 206, length = 4
+
+    @pytest.mark.parametrize("status", [200, 206])
+    @pytest.mark.parametrize("length", [4, 65536])
+    def test_http_stream_bounded_and_valid_range(tmp_path, status, length):
+        body = b"x"*length
+        stream = CountingStream([body, b"not-to-be-read"])
+        def handler(request):
+            assert request.headers["range"] == f"bytes=0-{length-1}"
+            assert request.headers["accept-encoding"] == "identity"
+            headers = {"content-range": f"bytes 0-{length-1}/99999999"} if status == 206 else {}
+            return httpx.Response(status, headers=headers, stream=stream)
+        with httpx.Client(transport=httpx.MockTransport(handler)) as client:
+            target = acquire_prefix(source_for(body), tmp_path, client=client)
+        assert target.read_bytes() == body
+>       assert stream.pulls == 1 and stream.closed
+E       assert (2 == 1)
+E        +  where 2 = <tests.test_trace.CountingStream object at 0x000001C3810461B0>.pulls
+
+tests\test_trace.py:120: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_trace.py::test_http_stream_bounded_and_valid_range[4-200]
+FAILED tests/test_trace.py::test_http_stream_bounded_and_valid_range[4-206]
+2 failed, 2 passed in 0.41s

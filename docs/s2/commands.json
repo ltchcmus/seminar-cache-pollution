@@ -1,0 +1,139 @@
+[
+  {
+    "command": ".venv/Scripts/python.exe -m pytest -q",
+    "exit_code": 0,
+    "output": "........................................................................ [ 26%]\n........................................................................ [ 53%]\n........................................................................ [ 80%]\n...................................................                      [100%]\n267 passed in 17.48s\n"
+  },
+  {
+    "command": ".venv/Scripts/python.exe -m pytest tests/test_trace.py tests/test_workload.py -q --junitxml=docs/s2/new_tests.xml",
+    "exit_code": 0,
+    "output": "........................................................                 [100%]\n56 passed in 11.22s\n"
+  },
+  {
+    "command": ".venv/Scripts/python.exe scripts/prepare_data.py --data-dir data --offline",
+    "exit_code": 0,
+    "output": "{\n  \"descriptors\": 26,\n  \"sim\": 24,\n  \"db\": 2,\n  \"workload_files\": 10,\n  \"manifest\": \"data\\\\manifest.json\"\n}\n"
+  },
+  {
+    "command": ".venv/Scripts/python.exe scripts/prepare_data.py --data-dir data/repro --offline",
+    "exit_code": 0,
+    "output": "{\n  \"descriptors\": 26,\n  \"sim\": 24,\n  \"db\": 2,\n  \"workload_files\": 10,\n  \"manifest\": \"data\\\\repro\\\\manifest.json\"\n}\n"
+  },
+  {
+    "command": ".venv/Scripts/python.exe scripts/verify_prepared_data.py --data-dir data --compare-dir data/repro",
+    "exit_code": 0,
+    "output": "{\n  \"verdict\": \"PASS\",\n  \"descriptors\": 26,\n  \"workloads\": 10,\n  \"budgets\": 7,\n  \"reproducibility\": {\n    \"scientific_files_byte_identical\": 15,\n    \"descriptors_identical\": true,\n    \"excluded_generation_metadata\": [\n      \"acquisition.json\",\n      \"raw/*.acquisition.json\"\n    ]\n  }\n}\n"
+  },
+  {
+    "command": ".venv/Scripts/python.exe -m pytest tests/test_trace.py::test_time_span_uses_extent_even_when_final_timestamp_precedes_first -q (before fix)",
+    "exit_code": 1,
+    "log": "docs/s2/regression_before_fix.txt"
+  },
+  {
+    "command": ".venv/Scripts/python.exe -m pytest tests/test_trace.py::test_time_span_uses_extent_even_when_final_timestamp_precedes_first -q (after min/max extent fix)",
+    "exit_code": 0,
+    "log": "docs/s2/regression_after_fix.txt"
+  },
+  {
+    "command": ".venv/Scripts/python.exe -m pytest -q --junitxml=docs/s2/full.xml -o junit_family=xunit1",
+    "exit_code": 0,
+    "output": "........................................................................ [ 22%]\n........................................................................ [ 44%]\n........................................................................ [ 66%]\n........................................................................ [ 88%]\n....................................                                     [100%]\n324 passed in 21.74s\n"
+  },
+  {
+    "command": ".venv/Scripts/python.exe -m pytest tests/test_trace.py::test_http_stream_bounded_and_valid_range -q (before fix)",
+    "exit_code": 1,
+    "log": "docs/s2/bounded_before_fix.txt",
+    "result": "2 failed, 2 passed"
+  },
+  {
+    "command": ".venv/Scripts/python.exe -m pytest tests/test_trace.py::test_http_stream_bounded_and_valid_range -q (after bounded chunk fix)",
+    "exit_code": 0,
+    "log": "docs/s2/bounded_after_fix.txt",
+    "result": "4 passed"
+  },
+  {
+    "command": ".venv/Scripts/python.exe -m pytest -q --junitxml=docs/s2/final.xml -o junit_family=xunit1",
+    "exit_code": 0,
+    "output": "........................................................................ [ 21%]\n........................................................................ [ 43%]\n........................................................................ [ 65%]\n........................................................................ [ 87%]\n........................................                                 [100%]\n328 passed in 21.66s\n"
+  },
+  {
+    "command": ".venv/Scripts/python.exe scripts/prepare_data.py --data-dir data --offline",
+    "exit_code": 0,
+    "output": "{\n  \"descriptors\": 26,\n  \"sim\": 24,\n  \"db\": 2,\n  \"workload_files\": 10,\n  \"manifest\": \"data\\\\manifest.json\"\n}\n"
+  },
+  {
+    "command": ".venv/Scripts/python.exe scripts/prepare_data.py --data-dir data/repro --offline",
+    "exit_code": 0,
+    "output": "{\n  \"descriptors\": 26,\n  \"sim\": 24,\n  \"db\": 2,\n  \"workload_files\": 10,\n  \"manifest\": \"data\\\\repro\\\\manifest.json\"\n}\n"
+  },
+  {
+    "command": ".venv/Scripts/python.exe scripts/verify_prepared_data.py --data-dir data --compare-dir data/repro",
+    "exit_code": 0,
+    "output": "{\n  \"verdict\": \"PASS\",\n  \"descriptors\": 26,\n  \"workloads\": 10,\n  \"budgets\": 7,\n  \"reproducibility\": {\n    \"scientific_files_byte_identical\": 15,\n    \"descriptors_identical\": true,\n    \"excluded_generation_metadata\": [\n      \"acquisition.json\",\n      \"raw/*.acquisition.json\"\n    ]\n  }\n}\n"
+  },
+  {
+    "command": ".venv/Scripts/python.exe -m pip check",
+    "exit_code": 0,
+    "output": "No broken requirements found.\n"
+  },
+  {
+    "command": ".venv/Scripts/python.exe -m pip install -e . --no-deps --no-build-isolation",
+    "exit_code": 0,
+    "output": "Obtaining file:///C:/Users/ACER/Desktop/University/web/proposal/SEMINAR_F4/seminar-cache-pollution\n  Checking if build backend supports build_editable: started\n  Checking if build backend supports build_editable: finished with status 'done'\n  Preparing editable metadata (pyproject.toml): started\n  Preparing editable metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: seminar-cache-pollution\n  Building editable for seminar-cache-pollution (pyproject.toml): started\n  Building editable for seminar-cache-pollution (pyproject.toml): finished with status 'done'\n  Created wheel for seminar-cache-pollution: filename=seminar_cache_pollution-0.0.0-0.editable-py3-none-any.whl size=3101 sha256=c6e50067e74247ab4235bfacefe23aac83c18e0e4df5262c179a750c639171ac\n  Stored in directory: C:\\Users\\ACER\\AppData\\Local\\Temp\\pip-ephem-wheel-cache-tiey9y_2\\wheels\\f1\\fa\\7b\\21490e8338588ad41fffd6d3e9631573cd47744c7cf19651f9\nSuccessfully built seminar-cache-pollution\nInstalling collected packages: seminar-cache-pollution\n  Attempting uninstall: seminar-cache-pollution\n    Found existing installation: seminar-cache-pollution 0.0.0\n    Uninstalling seminar-cache-pollution-0.0.0:\n      Successfully uninstalled seminar-cache-pollution-0.0.0\nSuccessfully installed seminar-cache-pollution-0.0.0\n\n[notice] A new release of pip is available: 24.2 -> 26.3\n[notice] To update, run: <project>\\.venv\\Scripts\\python.exe -m pip install --upgrade pip\n"
+  },
+  {
+    "command": ".venv/Scripts/python.exe -m pip check",
+    "exit_code": 0,
+    "output": "No broken requirements found.\n"
+  },
+  {
+    "command": ".venv/Scripts/python.exe scripts/prepare_data.py --data-dir data/repro --offline --import-prefix cluster052=data/raw/cluster052.prefix --import-prefix cluster017=data/raw/cluster017.prefix",
+    "exit_code": 0,
+    "output": "{\n  \"descriptors\": 26,\n  \"sim\": 24,\n  \"db\": 2,\n  \"workload_files\": 10,\n  \"manifest\": \"data\\\\repro\\\\manifest.json\"\n}\n"
+  },
+  {
+    "command": ".venv/Scripts/python.exe -m pytest tests/test_workload.py::test_historical_acquisition_accepts_fresh_clone_receipt_dates -q (before fix)",
+    "exit_code": 1,
+    "log": "docs/s2/acquisition_before_fix.txt"
+  },
+  {
+    "command": ".venv/Scripts/python.exe -m pytest tests/test_workload.py::test_historical_acquisition_accepts_fresh_clone_receipt_dates -q (after fix)",
+    "exit_code": 0,
+    "log": "docs/s2/acquisition_after_fix.txt"
+  },
+  {
+    "command": ".venv/Scripts/python.exe -m pytest -q --junitxml=docs/s2/final.xml -o junit_family=xunit1",
+    "exit_code": 0,
+    "output": "........................................................................ [ 21%]\n........................................................................ [ 43%]\n........................................................................ [ 65%]\n........................................................................ [ 87%]\n.........................................                                [100%]\n329 passed in 30.25s\n"
+  },
+  {
+    "command": ".venv/Scripts/python.exe scripts/prepare_data.py --data-dir data --offline",
+    "exit_code": 0,
+    "output": "{\n  \"descriptors\": 26,\n  \"sim\": 24,\n  \"db\": 2,\n  \"workload_files\": 10,\n  \"manifest\": \"data\\\\manifest.json\"\n}\n"
+  },
+  {
+    "command": ".venv/Scripts/python.exe scripts/prepare_data.py --data-dir data/repro --offline",
+    "exit_code": 0,
+    "output": "{\n  \"descriptors\": 26,\n  \"sim\": 24,\n  \"db\": 2,\n  \"workload_files\": 10,\n  \"manifest\": \"data\\\\repro\\\\manifest.json\"\n}\n"
+  },
+  {
+    "command": ".venv/Scripts/python.exe scripts/verify_prepared_data.py --data-dir data --compare-dir data/repro",
+    "exit_code": 0,
+    "output": "{\n  \"verdict\": \"PASS\",\n  \"descriptors\": 26,\n  \"workloads\": 10,\n  \"budgets\": 7,\n  \"reproducibility\": {\n    \"scientific_files_byte_identical\": 15,\n    \"descriptors_identical\": true,\n    \"excluded_generation_metadata\": [\n      \"acquisition.json\",\n      \"raw/*.acquisition.json\"\n    ]\n  }\n}\n"
+  },
+  {
+    "command": ".venv/Scripts/python.exe - (scope-review attempt 1)",
+    "exit_code": 1,
+    "reason": "Overbroad filesystem enumeration selected ignored __pycache__ bytecode, absent from baseline Git tree. Review script corrected to enumerate tracked baseline test files."
+  },
+  {
+    "command": ".venv/Scripts/python.exe - (tracked baseline scope/pins/imports/publication scan)",
+    "exit_code": 0,
+    "output": "{\"stage\": \"S2\", \"frozen_artifacts_unchanged\": 8, \"s1_policy_and_all_preexisting_tests_unchanged\": true, \"existing_dependency_pins_preserved\": 42, \"added_dependencies\": {\"attrs\": \"26.1.0\", \"jsonschema\": \"4.26.0\", \"jsonschema-specifications\": \"2025.9.1\", \"referencing\": \"0.37.0\", \"rpds-py\": \"2026.9.1\"}, \"editable_metadata_declares_jsonschema\": true, \"candidate_files_scanned\": 96, \"secret_pattern_findings\": [], \"source_has_no_policy_or_downstream_module_imports\": true, \"large_generated_inputs_excluded\": true, \"scan_limit\": \"heuristic patterns, file/path/size and manual source/manifest review; not a guarantee against every possible secret\"}"
+  },
+  {
+    "command": "git diff --cached --check (initial staging)",
+    "exit_code": 1,
+    "output": "docs/s2/acquisition_before_fix.txt:18: trailing whitespace from pytest traceback formatting; only trailing presentation whitespace removed, assertion/failure evidence preserved."
+  }
+]

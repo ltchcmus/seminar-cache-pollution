@@ -1,0 +1,14 @@
+{
+  "README.md": {
+    "url": "https://raw.githubusercontent.com/twitter/cache-trace/1c503676d6972d4394a360e09162149a6c00f516/README.md",
+    "bytes": 4727,
+    "sha256": "855447f46959f37c69814020abb48600c3e8a21c79f9da56307e6a311bf1567c",
+    "status": 200
+  },
+  "LICENSE": {
+    "url": "https://raw.githubusercontent.com/twitter/cache-trace/1c503676d6972d4394a360e09162149a6c00f516/LICENSE",
+    "bytes": 18657,
+    "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
+    "status": 200
+  }
+}
