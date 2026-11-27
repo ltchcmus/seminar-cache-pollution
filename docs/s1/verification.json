@@ -1,0 +1,93 @@
+{
+  "full_suite_tests": 267,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "unit_tests": 114,
+  "differential_cases": 150,
+  "differential_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "operations_per_case": [
+    1000
+  ],
+  "differential_generated_operations": 150000,
+  "differential_lookup_calls": 165870,
+  "differential_completion_calls": 138120,
+  "smoke": [
+    {
+      "development_smoke_only": "True",
+      "policy": "lru_all",
+      "accesses": "100000",
+      "elapsed_s_with_periodic_test_checks": "0.4067134",
+      "sampled_max_resident_keys": "482",
+      "sampled_max_ghost_keys": "0",
+      "sampled_max_frequency_buckets": "0"
+    },
+    {
+      "development_smoke_only": "True",
+      "policy": "lru_twohit",
+      "accesses": "100000",
+      "elapsed_s_with_periodic_test_checks": "0.3714324",
+      "sampled_max_resident_keys": "32",
+      "sampled_max_ghost_keys": "163",
+      "sampled_max_frequency_buckets": "0"
+    },
+    {
+      "development_smoke_only": "True",
+      "policy": "lfu_all",
+      "accesses": "100000",
+      "elapsed_s_with_periodic_test_checks": "0.4808681",
+      "sampled_max_resident_keys": "482",
+      "sampled_max_ghost_keys": "0",
+      "sampled_max_frequency_buckets": "4"
+    }
+  ],
+  "differential_budget_fraction_pairs": [
+    [
+      96,
+      0.1
+    ],
+    [
+      220,
+      0.1
+    ],
+    [
+      512,
+      0.1
+    ],
+    [
+      2200,
+      0.1
+    ],
+    [
+      4096,
+      0.25
+    ]
+  ],
+  "scope_and_security_review": {
+    "frozen_artifacts_verified": 8,
+    "all_original_fixture_bytes_unchanged": true,
+    "dependency_files_unchanged": true,
+    "production_imports": [
+      "collections",
+      "dataclasses",
+      "fractions",
+      "math",
+      "numbers",
+      "typing"
+    ],
+    "publication_files_scanned": 61,
+    "secret_pattern_findings": [],
+    "scan_scope": "Heuristic patterns and paths; no secret values printed; manual source/doc diff review also performed."
+  }
+}

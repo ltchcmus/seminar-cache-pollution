@@ -1,0 +1,37 @@
+[
+  {
+    "command": ".venv/Scripts/python.exe -m pytest tests/test_policies.py tests/test_policy_differential.py -q --junitxml=docs/s1/focused.xml -o junit_family=xunit1",
+    "exit_code": 0,
+    "output": "........................................................................ [ 27%]\n........................................................................ [ 54%]\n........................................................................ [ 82%]\n...............................................                          [100%]\n263 passed in 19.98s\n"
+  },
+  {
+    "command": ".venv/Scripts/python.exe -m pytest -q --junitxml=docs/s1/full.xml -o junit_family=xunit1",
+    "exit_code": 0,
+    "output": "........................................................................ [ 26%]\n........................................................................ [ 53%]\n........................................................................ [ 80%]\n...................................................                      [100%]\n267 passed in 18.18s\n"
+  },
+  {
+    "command": ".venv/Scripts/python.exe -m pip check",
+    "exit_code": 0,
+    "output": "No broken requirements found.\n"
+  },
+  {
+    "command": "git merge-base --is-ancestor de783f424ad77dca3011681bfb50f34b661ed413 HEAD",
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "command": ".venv/Scripts/python.exe docs/s0/verify_fixtures.py",
+    "exit_code": 0,
+    "output": "{\n  \"fixture_only\": true,\n  \"hashes_verified\": 8,\n  \"original\": {\n    \"lru_all\": {\n      \"hit_sequence\": [\n        false,\n        true,\n        false,\n        true,\n        false,\n        false,\n        false,\n        false,\n        true,\n        true\n      ],\n      \"hits\": 4,\n      \"misses\": 6,\n      \"resident_evictions\": 4,\n      \"resident_keys_order_lru_to_mru\": [\n        \"a\",\n        \"b\"\n      ],\n      \"admissions\": 6,\n      \"admission_rejects\": 0,\n      \"peak_logical_bytes\": 2178,\n      \"misses_excluding_warmup\": 5\n    },\n    \"lru_twohit\": {\n      \"hit_sequence\": [\n        false,\n        false,\n        false,\n        false,\n        false,\n        false,\n        true,\n        true,\n        true,\n        true\n      ],\n      \"hits\": 4,\n      \"misses\": 6,\n      \"resident_evictions\": 0,\n      \"resident_keys_order_lru_to_mru\": [\n        \"a\",\n        \"b\"\n      ],\n      \"admissions\": 2,\n      \"admission_rejects\": 4,\n      \"peak_logical_bytes\": 2244,\n      \"misses_excluding_warmup\": 4\n    }\n  },\n  \"counterexample\": {\n    \"lru_all\": {\n      \"hit_sequence\": [\n        false,\n        true,\n        false,\n        true,\n        true,\n        true,\n        true,\n        true\n      ],\n      \"hits\": 6,\n      \"misses\": 2,\n      \"resident_evictions\": 0,\n      \"resident_keys_order_lru_to_mru\": [\n        \"a\",\n        \"b\"\n      ],\n      \"admissions\": 2,\n      \"admission_rejects\": 0,\n      \"peak_logical_bytes\": 2178\n    },\n    \"lru_twohit\": {\n      \"hit_sequence\": [\n        false,\n        false,\n        false,\n        false,\n        false,\n        false,\n        false,\n        false\n      ],\n      \"hits\": 0,\n      \"misses\": 8,\n      \"resident_evictions\": 3,\n      \"resident_keys_order_lru_to_mru\": [\n        \"b\"\n      ],\n      \"admissions\": 4,\n      \"admission_rejects\": 4,\n      \"peak_logical_bytes\": 1122\n    }\n  }\n}\n"
+  },
+  {
+    "command": "Python S1 frozen/fixture/dependency byte checks, AST import review and candidate-file secret/path scan",
+    "exit_code": 0,
+    "output": "{\n  \"frozen_artifacts_verified\": 8,\n  \"all_original_fixture_bytes_unchanged\": true,\n  \"dependency_files_unchanged\": true,\n  \"production_imports\": [\n    \"collections\",\n    \"dataclasses\",\n    \"fractions\",\n    \"math\",\n    \"numbers\",\n    \"typing\"\n  ],\n  \"publication_files_scanned\": 61,\n  \"secret_pattern_findings\": [],\n  \"scan_scope\": \"Heuristic patterns and paths; no secret values printed; manual source/doc diff review also performed.\"\n}"
+  },
+  {
+    "command": "git diff --check",
+    "exit_code": 0,
+    "output": ""
+  }
+]
