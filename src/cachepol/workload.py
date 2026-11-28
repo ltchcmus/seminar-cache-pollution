@@ -13,6 +13,7 @@ import random
 import subprocess
 
 from cachepol.contracts import validate_config, validate_descriptor
+from cachepol.payloads import payload_for_key
 from cachepol.storage import canonical_json, rooted, write_atomic, write_json
 from cachepol.trace import (SOURCES, SOURCE_COMMIT, SOURCE_DOCUMENTS, DataError, acquire_prefix,
                             base_profile, normalized_rows, parse_prefix,
@@ -99,13 +100,6 @@ def generate_rows(base_rows: list[dict], trace_id: str, layer: str, lengths: dic
             key = f"scan:{trace_id}-{layer}:{seed}:{offset}" if injected else base_rows[seq]["key"]
             yield dict(seq=seq, phase=phase, key=key, size_bytes=1024,
                        is_scan=int(injected), source_seq="" if injected else seq)
-
-
-def payload_for_key(key: str, size_bytes: int = 1024) -> bytes:
-    if not isinstance(key, str) or type(size_bytes) is not int or size_bytes <= 0:
-        raise ValueError("payload needs a string key and positive integer size")
-    digest = hashlib.sha256(key.encode("utf-8")).digest()
-    return (digest*((size_bytes+len(digest)-1)//len(digest)))[:size_bytes]
 
 
 def _write_workload(target, rows):

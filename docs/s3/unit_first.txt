@@ -1,0 +1,31 @@
+..F..................................................................... [ 66%]
+.....................................                                    [100%]
+================================== FAILURES ===================================
+____________________ test_original_shared_fixture[lfu_all] ____________________
+
+name = 'lfu_all'
+tmp_path = WindowsPath('C:/Users/ACER/AppData/Local/Temp/pytest-of-ACER/pytest-11/test_original_shared_fixture_l2')
+
+    @pytest.mark.parametrize("name", POLICIES)
+    def test_original_shared_fixture(name, tmp_path):
+        path = ROOT/"tests/fixtures/workload.csv"
+        scenario = dict(scenario_id="original-fixture", phase_lengths=dict(warmup=2, pre=2, scan=2, post=4),
+                        budget_bytes=2500, ghost_fraction=.1, recovery_window=2,
+                        workload_sha256=hashlib.sha256(path.read_bytes()).hexdigest())
+        requests = sim._read_requests(path, scenario, fixture=True)
+        result = sim._execute_replay(scenario, requests, name, 1, tmp_path, fixture_only=True)
+        oracle = cross_check(scenario, requests, tmp_path, result, name)
+        if name != "lfu_all":
+            golden = read_json(ROOT/"tests/fixtures/fixture.json")["expected"][name]
+            assert [x["hit"] for x in read_log(tmp_path/"requests.jsonl.gz")] == golden["hit_sequence"]
+            assert result["scientific"]["totals"]["all"]["misses"] == 6
+            assert result["scientific"]["totals"]["measured"]["misses"] == (5 if name == "lru_all" else 4)
+        else:
+>           assert oracle.counts["misses"] == 4  # independent timestamp/frequency oracle, not LRU expectation
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           assert 5 == 4
+
+tests\test_simulator.py:29: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_simulator.py::test_original_shared_fixture[lfu_all] - asser...
+1 failed, 108 passed in 9.21s

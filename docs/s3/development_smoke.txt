@@ -1,0 +1,4 @@
+{"policy": "lru_all", "elapsed_run_s": 4.933612299966626, "audit_s": 27.470994600036647, "bytes": 6535702, "audit": "PASS"}
+{"policy": "lru_twohit", "elapsed_run_s": 4.463316500012297, "audit_s": 26.285894199972972, "bytes": 7564321, "audit": "PASS"}
+{"policy": "lfu_all", "elapsed_run_s": 4.473351099994034, "audit_s": 28.697243200032972, "bytes": 6442493, "audit": "PASS"}
+{"runs": 360, "requests": 21600000, "method": "120 runs per policy times one observed run per policy", "estimated_run_s": 1664.4335879967548, "estimated_raw_bytes": 2465101920, "run_s_range": [1606.793940004427, 1776.1004279879853], "raw_bytes_range": [2319297480, 2723155560], "caveat": "One trace/capacity/pollution condition; excludes orchestration and post-run audit; other conditions and hardware vary."}

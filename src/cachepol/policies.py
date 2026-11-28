@@ -72,6 +72,7 @@ class _CachePolicy:
         self._ghost_bytes = 0
         self._peak_logical_bytes = 0
         self._counters = dict.fromkeys(_COUNTERS, 0)
+        self._memory_observer = None
 
     def lookup(self, key: str) -> Lookup:
         if not isinstance(key, str):
@@ -147,14 +148,26 @@ class _CachePolicy:
 
     def snapshot(self) -> dict:
         return {
+            **self._metrics(),
+            "resident_keys": sorted(self._resident),
+            "ghost_keys": sorted(self._ghost),
+        }
+
+    def _metrics(self) -> dict:
+        """Detached fixed-size scalar view for replay; no cache-key traversal."""
+        return {
             **self._counters,
             "resident_bytes": self._resident_bytes,
             "ghost_bytes": self._ghost_bytes,
             "peak_logical_bytes": self._peak_logical_bytes,
             "unused_ghost_reserve_bytes": self._ghost_budget - self._ghost_bytes,
-            "resident_keys": sorted(self._resident),
-            "ghost_keys": sorted(self._ghost),
         }
+
+    def _set_memory_observer(self, observer) -> None:
+        """Private instrumentation only; public signatures/state semantics stay v2."""
+        if observer is not None and not callable(observer):
+            raise TypeError("memory observer must be callable or None")
+        self._memory_observer = observer
 
     def _reject(self, reason: str) -> InsertResult:
         self._counters["admission_rejects"] += 1
@@ -214,6 +227,8 @@ class _CachePolicy:
         assert 0 <= self._ghost_bytes <= self._ghost_budget
         assert total <= self._budget
         self._peak_logical_bytes = max(self._peak_logical_bytes, total)
+        if self._memory_observer is not None:
+            self._memory_observer(self._resident_bytes, self._ghost_bytes)
 
 
 def create_policy(name: str, budget_bytes: int, ghost_fraction: float = 0.10) -> Policy:

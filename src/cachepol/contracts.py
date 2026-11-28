@@ -26,3 +26,7 @@ def validate_config(config: dict) -> None:
 
 def validate_descriptor(descriptor: dict) -> None:
     _validator("scenario_descriptor").validate(descriptor)
+
+
+def validate_record(definition: str, record: dict) -> None:
+    _validator(definition).validate(record)
