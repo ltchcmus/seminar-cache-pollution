@@ -1,0 +1,11 @@
+....truncated_requests exit 1 Execution failed (ValueError); preserve evidence and inspect the documented checks.
+
+truncated_requests stored checksum/size mismatch
+.missing_run exit 1 Execution failed (ValueError); preserve evidence and inspect the documented checks.
+
+missing_run missing/duplicate/unexpected raw runs
+.summary_cell exit 1 Execution failed (ValueError); preserve evidence and inspect the documented checks.
+
+summary_cell tampered frozen export summary.csv
+..
+8 passed in 26.19s

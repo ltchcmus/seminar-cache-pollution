@@ -131,4 +131,3 @@ def test_T27_plan():
             expected.add(f'{trace}-{layer}-c{cap:02}-s{scan:02}/{policy}/run_{repeat}')
     assert {r['run_id'] for r in plan['runs']}==expected
     assert len(plan['runs'])==380 and plan['total_requests']==21840000
-
