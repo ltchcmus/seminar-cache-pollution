@@ -1,0 +1,4 @@
+['C:\\Users\\ACER\\Desktop\\University\\web\\proposal\\SEMINAR_F4\\seminar-cache-pollution\\.venv\\Scripts\\python.exe', '-m', 'measure', 'aggregate', '--results', 'data\\s7-development\\f12\\rc1-reevaluated-02', '--profile', 'development']
+exit_code=0
+seconds=61.484
+{"status": "verified_development", "profile": "development", "declared_profile": "pilot-paired", "verified_runs": 8, "expected_runs": 8, "official_core_pass": false, "verification_scope": "completed"}

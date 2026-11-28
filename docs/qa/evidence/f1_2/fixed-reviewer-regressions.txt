@@ -1,0 +1,8 @@
+argv=['C:\\Users\\ACER\\Desktop\\University\\web\\proposal\\SEMINAR_F4\\seminar-cache-pollution\\.venv\\Scripts\\python.exe', '-m', 'pytest', '-q', '-s', '-p', 'no:cacheprovider', 'reviews/thinh/Thinh_RC1_Review_Result/reproducers/test_publication.py']
+THINH_PILOT=data/s7-development/f12/rc1-reevaluated-02
+expected_exit=0
+exit_code=0
+.verify exit 1  Execution failed (ValueError); preserve evidence and inspect the documented checks.
+
+.
+2 passed in 68.76s (0:01:08)

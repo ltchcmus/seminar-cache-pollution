@@ -1,0 +1,15 @@
+[
+  {
+    "argv": [".venv/Scripts/python.exe", "-m", "pytest", "-xq", "tests/test_evaluation_completion.py"],
+    "exit_code": 0,
+    "passed": 60,
+    "pytest_seconds": 26.44
+  },
+  {
+    "argv": [".venv/Scripts/python.exe", "-m", "pytest", "-q", "tests/test_aggregate.py", "tests/test_cli.py", "tests/test_plots.py"],
+    "exit_code": 0,
+    "passed": 48,
+    "pytest_seconds": 48.53,
+    "source": "Intermediate evaluation implementation before final receipt transaction"
+  }
+]

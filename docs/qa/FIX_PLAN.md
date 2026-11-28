@@ -9,7 +9,7 @@
 
 ## F1.3 · outstanding technical QA
 
-Hậu or designated independent tester provisions clean CPython 3.12.5 and isolated Compose project, volume and loopback port. Retrieve missing H definitions or use the explicitly labeled Kit checklist. Prioritize H02/H03/H04/H16/H18/H21/H30/H39/H45, then explain remaining unmapped H groups. Record health, PostgreSQL version/digest, dependency consistency, full JUnit, verified input regeneration, independent per-phase SQL deltas, real fixture/counterexample, four full live parity cases, failures/reset/concurrency and retry/refusal on an existing output root. Capture scoped storage and package integrity. Own only the designated project and preserve every attempt. Summarize prerequisites, skip causes and evidence in the technical ledger.
+The owner provisions clean CPython 3.12.5 and isolated Compose project, volume and loopback port. Retrieve missing H definitions or use the explicitly labeled Kit checklist. Prioritize H02/H03/H04/H16/H18/H21/H30/H39/H45, then explain remaining unmapped H groups. Record health, PostgreSQL version/digest, dependency consistency, full JUnit, verified input regeneration, independent per-phase SQL deltas, real fixture/counterexample, four full live parity cases, failures/reset/concurrency and retry/refusal on an existing output root. Capture scoped storage and package integrity. Own only the designated project and preserve every attempt. Summarize prerequisites, skip causes and evidence in the technical ledger.
 
 ## F1.4 · scientific validation and independent cases
 
@@ -18,3 +18,7 @@ Adapt test_inputs' independent normalization, workload/budget assertions and tes
 ## F1.5 · candidate closure
 
 Run the full suite and independent cases on exact final code, with Docker and a clean isolated fresh environment. Verify plan 360 SIM + 20 DB, replay the eight-run development pilot and compare all 48,000 DB requests against matched simulator fixtures. Check both verification scopes, plot mapping and digests, recovery/claims, captured failures, integrity, accessible evidence and disk budget. Record candidate SHA, runtime and environment, exact counts, Linux coverage and remaining constraints. Later release and official matrix work require their own gates.
+
+## F1.2 closure update
+
+Recovery lineage and completed-evaluation integrity corrections are implemented. See F1_2_FIX_REPORT.md and evidence/f1_2 for actual execution results. Docker and actual PostgreSQL/HTTP were exercised in F1.2. Owner carries forward the expanded technical coverage listed in F1_3_QA_PLAN.md. F1.4 and F1.5 retain their original scientific and final candidate scope.

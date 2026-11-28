@@ -78,7 +78,7 @@ After independent QA and explicit designated-host readiness, Hậu runs the offi
 ```powershell
 .venv/Scripts/python.exe -m measure reproduce --profile core --purpose official --output results/OFFICIAL_ID
 .venv/Scripts/python.exe -m measure aggregate --results results/OFFICIAL_ID
-.venv/Scripts/python.exe -m measure verify --results results/OFFICIAL_ID
+.venv/Scripts/python.exe -m measure verify --results results/OFFICIAL_ID --profile core --scope official
 ```
 
 S5 estimated execution~65min, excluding acquisition/install and S6 audit/render passes. Plan additional substantial evaluation time; S7_REPORT records actual pilot/analysis durations and extrapolation limits. Stored raw forecast~2.50GB already gzip1, logical~51.7GB. Final ZIP including raw and.git may approach5GB plus overhead; reserve20GB and do not materialize plaintext logs. Pilot cannot guarantee other traces/capacities/LFU timings. No best-run selection or scope/repeat reduction.
@@ -92,7 +92,7 @@ Statistics are per scientific condition/repeat; nearest-rank HTTP percentiles ar
 A small public historical DB example can be verified without a running database:
 
 ```text
-python -m measure verify --results results/development/s6-db-parity --profile development
+python -m measure verify --results results/development/s6-db-parity --profile development --scope raw
 ```
 
 Publish complete per-run gzip logs plus checksums, not summaries replacing logs. Check each file<50MiB conservatively (GitHub blocks>100MiB); push batches<512MiB, well under2GiB/push. GitHub recommends repositories ideally<1GB/strongly<5GB. Links/access date and measured packaging are in S7_REPORT. Native Git blob sharing may save identical content while retaining all execution paths/receipts; do not deduplicate away independent executions. Final ZIP64 must include.git and all claimed raw, exclude.env/.venv/downloaded sources. `git archive` alone omits.git. Latest Classroom upload limit is NOT VERIFIED; members must confirm submission hosting/size before final submission.
@@ -105,3 +105,7 @@ Authentication failure: restore the password for that owned volume or select a n
 
 
 S7 measured pilot:377.29s one-command/eight runs, full request parity PASS. Pilot-derived projection on the same host is68.29min raw execution +79.63min for three reader passes ≈147.91min, before other overhead. Budget3–4h for one full official invocation on a comparable otherwise idle host, then validate with Hậu's own pilot; this is not a guarantee or coverage of secondary traces/capacities/LFU. `reproduce` already generates and verifies everything. Standalone `aggregate`/`verify` commands are optional re-audits, not mandatory extra steps: current CLI aggregate performs4 raw reads and verify2, so another full aggregate can add substantial time. Working compressed forecast from the limited pilot is2,560,254,720B versus S5's2,496,002,725B; neither is an actual full matrix size. Minimum20GB for one full run/Git/ZIP workspace, recommend30GB when retaining another full independent run/clone and failed attempts. Classroom limit remains NOT VERIFIED; human confirmation is required before final submission.
+
+### Verification scope
+
+The public verify command defaults to completed evaluation. Use `--scope raw` explicitly for a read-only audit of a historical S6/RC1 or otherwise raw bundle. It checks run coverage and evidence, and reports `verified_raw`. Use `--scope completed --profile development` for a developed or pilot bundle with a version 2 evaluation receipt. Use `--scope official --profile core` for the publication gate. A core-profile completed audit uses that same official gate. See [the evaluation lifecycle](docs/EVALUATION.md#f12-verification-and-legacy-evidence).

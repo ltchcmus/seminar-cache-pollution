@@ -1,6 +1,6 @@
 # Consolidated findings
 
-The tested integration tree inherits RC1 executable source and frozen scientific inputs. The CSV keeps the same fields in machine-readable form.
+F1.1 tested the RC1-equivalent tree. F1.2 dispositions and evidence are listed below.
 
 ## T-001 · Medium
 
@@ -12,12 +12,12 @@ The tested integration tree inherits RC1 executable source and frozen scientific
 - **Expected** · Recovery claims contain both treatment and matched control IDs and raw paths
 - **Actual** · All nonzero scan conditional median groups omit control; counts and rates also omit it
 - **Reproduction** · .venv/Scripts/python.exe docs/qa/evidence/reproduce_f1_1.py data/s7-development/f11/probes-NEW
-- **Evidence** · evidence/probes.json
+- **Evidence** · evidence/probes.json; evidence/f1_2/; F1_2_FIX_REPORT.md
 - **Root cause** · Summary lineage uses treatment raw_path alone
 - **Scientific impact** · Pilot arithmetic independently matched; claims are not independently traceable from their listed sources
 - **Proposed correction** · Propagate repeat-linked control provenance through each recovery summary; keep sample counts
 - **Regressions** · Five repeats; censoring, unavailable controls, zero self-controls; metrics unchanged
-- **Status** · Open F1.2
+- **Status** · Fixed in F1.2. Same-raw numerical comparison and original regression pass.
 
 ## F11-01 · Medium
 
@@ -29,12 +29,12 @@ The tested integration tree inherits RC1 executable source and frozen scientific
 - **Expected** · Observation and paired recovery claims expose every causal input
 - **Actual** · Ordinary recovery_requests and 8 nonzero paired claims omit control provenance
 - **Reproduction** · .venv/Scripts/python.exe docs/qa/evidence/reproduce_f1_1.py data/s7-development/f11/probes-NEW
-- **Evidence** · evidence/probes.json; evidence/recovery_and_plan.json
+- **Evidence** · evidence/probes.json; evidence/recovery_and_plan.json; evidence/f1_2/; F1_2_FIX_REPORT.md
 - **Root cause** · Observation and paired aggregators build lists separately from recovery summary
 - **Scientific impact** · A reader cannot reproduce the recovery difference from the cited inputs alone
 - **Proposed correction** · Use shared recovery evidence construction for all claim families; handle both policies and every repeat
 - **Regressions** · Check paired treatment/control roles, path and ID dedup, sample counts independent of provenance cardinality
-- **Status** · Open F1.2 with T-001
+- **Status** · Fixed in F1.2. All ordinary and paired recovery claims carry matched controls.
 
 ## T-002 · Medium
 
@@ -46,12 +46,12 @@ The tested integration tree inherits RC1 executable source and frozen scientific
 - **Expected** · Completed evaluation exposes and verifies complete derived evidence
 - **Actual** · Missing map or image, altered mappings/images or missing receipt are accepted by development verification
 - **Reproduction** · .venv/Scripts/python.exe docs/qa/evidence/reproduce_f1_1.py data/s7-development/f11/probes-NEW
-- **Evidence** · evidence/probes.json
+- **Evidence** · evidence/probes.json; evidence/f1_2/; F1_2_FIX_REPORT.md
 - **Root cause** · Verifier checks raw and present tables, not complete derived inventory; runner writes receipt after verify
 - **Scientific impact** · A completed bundle can lose the figures and still receive successful audit output; no change to raw values demonstrated
 - **Proposed correction** · Distinct raw and completed scopes and validated phase transition; deterministic mapping and inventory/digest verification
 - **Regressions** · Every probe, plus valid legacy raw and valid completed official/dev cases
-- **Status** · Open F1.2
+- **Status** · Fixed in F1.2. Completed versus raw and official gates; version 2 receipt.
 
 ## F11-02 · Medium
 
@@ -63,12 +63,12 @@ The tested integration tree inherits RC1 executable source and frozen scientific
 - **Expected** · A completed receipt requires the derived tables
 - **Actual** · When all recognized derivatives are absent verification can fall through to raw success
 - **Reproduction** · .venv/Scripts/python.exe docs/qa/evidence/reproduce_f1_1.py data/s7-development/f11/probes-NEW
-- **Evidence** · evidence/probes.json
+- **Evidence** · evidence/probes.json; evidence/f1_2/; F1_2_FIX_REPORT.md
 - **Root cause** · Directory/CSV presence gates checks instead of receipt/explicit intent
 - **Scientific impact** · Evidence delivery can lose claims/tables as a group
 - **Proposed correction** · Require derived completeness by scope; preserve raw-only inspector
 - **Regressions** · Missing derivatives together and individually; explicit raw succeeds without verified-evaluation label
-- **Status** · Open F1.2 with T-002
+- **Status** · Fixed in F1.2. Whole-derivative absence is rejected.
 
 ## ENV-01 · High (QA)
 
@@ -85,7 +85,7 @@ The tested integration tree inherits RC1 executable source and frozen scientific
 - **Scientific impact** · Live validation incomplete for Hau and this audit
 - **Proposed correction** · Provision exact interpreter and isolated Engine/DB
 - **Regressions** · Execute F1.3 live prerequisites and cases
-- **Status** · Blocked live QA; F1.2 offline work available
+- **Status** · F1.2 environment operational. Hậu review remains historical. Owner technical QA remains F1.3.
 
 ## ART-01 · Low
 
@@ -102,7 +102,7 @@ The tested integration tree inherits RC1 executable source and frozen scientific
 - **Scientific impact** · Tracking confidence reduced; dry-run remains evidenced
 - **Proposed correction** · Quote field in subsequent reviewer export; recover original definitions
 - **Regressions** · Validate CSV shape and reconcile mapped IDs to Kit separately
-- **Status** · Interpreted locally; source artifact preserved
+- **Status** · Consolidated CSV field widths verified. Original reviewer file preserved. Missing original IDs remain unmapped.
 
 ## QA-01 · High (QA)
 
@@ -119,24 +119,24 @@ The tested integration tree inherits RC1 executable source and frozen scientific
 - **Scientific impact** · Release scope and confidence must remain explicit
 - **Proposed correction** · Run isolated technical matrix and independent scientific tests on fixed candidate
 - **Regressions** · Capture JUnit, command exits, live parity and portability evidence
-- **Status** · Planned F1.3/F1.4
+- **Status** · F1.2 verification complete in scoped tests. Owner technical and scientific coverage plans continue in F1.3/F1.4.
 
 ## SUS-01 · Medium
 
 - **Reviewer** · F1.1 audit
 - **Severity** · Medium
-- **Confidence** · Source inspection only
+- **Confidence** · Confirmed in controlled F1.2 tests
 - **Tested SHA** · 8c5895848ecdade7a9d7a6cb25a08e291c81d3a5
 - **Location** · measure/runner.py:94–115; measure/verify.py:110–114
 - **Expected** · Interrupted finalization cannot look completed
-- **Actual** · Raw execution success is written before evaluation; later failure marker may coexist
+- **Actual** · Faults during table/claim writes, plotting, receipt publication and marker removal retain pending state; completed verification rejects.
 - **Reproduction** · Later fault fixture: make evaluation fail after raw completion, verify both scopes
-- **Evidence** · F1_1_AUDIT_REPORT.md
+- **Evidence** · F1_1_AUDIT_REPORT.md; evidence/f1_2/; F1_2_FIX_REPORT.md
 - **Root cause** · Finalization markers represent different phases and verifier does not explicitly reconcile them
 - **Scientific impact** · Possible ambiguous delivery status after failure
 - **Proposed correction** · Define receipt precedence and transactional completion semantics
 - **Regressions** · Inject failures in aggregation/plots/verify; enforce raw-only visibility and reject completed verification
-- **Status** · Hypothesis; validate in F1.2
+- **Status** · Confirmed finalization loophole under fault injection. Fixed with exclusive pending marker and completed-scope rejection.
 
 ## SUS-02 · Medium
 
@@ -153,4 +153,4 @@ The tested integration tree inherits RC1 executable source and frozen scientific
 - **Scientific impact** · Potential counter attribution only if a guard fails
 - **Proposed correction** · Run live boundary and outage checks before proposing changes
 - **Regressions** · Controlled overlap, latency timeout, interrupted phase; compare generation and SQL deltas
-- **Status** · Hypothesis/coverage task F1.3
+- **Status** · Not reproduced with real blocked SQL and concurrent reset. No service implementation delta. Broader faults remain F1.3.

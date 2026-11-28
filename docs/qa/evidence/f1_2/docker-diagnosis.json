@@ -1,0 +1,105 @@
+{
+  "historical_error": "failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; check if the path is correct and if the daemon is running: open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified.",
+  "historical_cause": "Endpoint absent in prior F1.1 shell. The specific earlier startup state is unverified.",
+  "current": "Docker Engine already running at F1.2 entry. No restart or admin action needed.",
+  "commands": [
+    {
+      "argv": [
+        "docker",
+        "version"
+      ],
+      "exit_code": 0,
+      "stdout": "Client:\n Version:           29.6.1\n API version:       1.55\n Go version:        go1.26.4\n Git commit:        8900f1d\n Built:             Fri Jun 26 11:43:32 2026\n OS/Arch:           windows/amd64\n Context:           desktop-linux\n\nServer: Docker Desktop 4.82.0 (233772)\n Engine:\n  Version:          29.6.1\n  API version:      1.55 (minimum version 1.40)\n  Go version:       go1.26.4\n  Git commit:       8ec5ab3\n  Built:            Fri Jun 26 11:41:04 2026\n  OS/Arch:          linux/amd64\n  Experimental:     false\n containerd:\n  Version:          v2.2.5\n  GitCommit:        e53c7c1516c3b2bff98eb76f1f4117477e6f4e66\n runc:\n  Version:          1.3.6\n  GitCommit:        v1.3.6-0-g491b69ba\n docker-init:\n  Version:          0.19.0\n  GitCommit:        de40ad0",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "docker",
+        "info"
+      ],
+      "exit_code": 0,
+      "stdout": "Client:\n Version:    29.6.1\n Context:    desktop-linux\n Debug Mode: true\n Plugins:\n  agent: Docker AI Agent Runner (Docker Inc.)\n    Version:  v1.98.0\n    Path:     C:\\Program Files\\Docker\\cli-plugins\\docker-agent.exe\n  ai: Docker AI Agent - Ask Gordon (Docker Inc.)\n    Version:  v1.27.0\n    Path:     C:\\Program Files\\Docker\\cli-plugins\\docker-ai.exe\n  buildx: Docker Buildx (Docker Inc.)\n    Version:  v0.35.0-desktop.2\n    Path:     C:\\Program Files\\Docker\\cli-plugins\\docker-buildx.exe\n  compose: Docker Compose (Docker Inc.)\n    Version:  v5.3.0\n    Path:     C:\\Program Files\\Docker\\cli-plugins\\docker-compose.exe\n  debug: Get a shell into any image or container (Docker Inc.)\n    Version:  0.0.47\n    Path:     C:\\Program Files\\Docker\\cli-plugins\\docker-debug.exe\n  desktop: Docker Desktop commands (Docker Inc.)\n    Version:  v0.4.1\n    Path:     C:\\Program Files\\Docker\\cli-plugins\\docker-desktop.exe\n  dhi: CLI for managing Docker Hardened Images (Docker Inc.)\n    Version:  v0.0.5\n    Path:     C:\\Program Files\\Docker\\cli-plugins\\docker-dhi.exe\n  extension: Manages Docker extensions (Docker Inc.)\n    Version:  v0.2.31\n    Path:     C:\\Program Files\\Docker\\cli-plugins\\docker-extension.exe\n  init: Creates Docker-related starter files for your project (Docker Inc.)\n    Version:  v1.4.0\n    Path:     C:\\Program Files\\Docker\\cli-plugins\\docker-init.exe\n  mcp: Docker MCP Plugin (Docker Inc.)\n    Version:  v0.43.1\n    Path:     C:\\Program Files\\Docker\\cli-plugins\\docker-mcp.exe\n  model: Docker Model Runner (Docker Inc.)\n    Version:  v1.2.5\n    Path:     C:\\Program Files\\Docker\\cli-plugins\\docker-model.exe\n  offload: Docker Offload (Docker Inc.)\n    Version:  v0.6.7\n    Path:     C:\\Program Files\\Docker\\cli-plugins\\docker-offload.exe\n  pass: Docker Pass Secrets Manager Plugin (beta) (Docker Inc.)\n    Version:  v0.2.0\n    Path:     C:\\Program Files\\Docker\\cli-plugins\\docker-pass.exe\n  sandbox: \"docker sandbox\" is deprecated, use Docker Sandboxes instead (Docker Inc.)\n    Version:  v0.13.0\n    Path:     C:\\Program Files\\Docker\\cli-plugins\\docker-sandbox.exe\n  scout: Docker Scout (Docker Inc.)\n    Version:  v1.23.1\n    Path:     C:\\Program Files\\Docker\\cli-plugins\\docker-scout.exe\n\nServer:\n Containers: 11\n  Running: 1\n  Paused: 0\n  Stopped: 10\n Images: 30\n Server Version: 29.6.1\n Storage Driver: overlayfs\n  driver-type: io.containerd.snapshotter.v1\n Logging Driver: json-file\n Cgroup Driver: cgroupfs\n Cgroup Version: 2\n Plugins:\n  Volume: local\n  Network: bridge host ipvlan macvlan null overlay\n  Log: awslogs fluentd gcplogs gelf journald json-file local splunk syslog\n CDI spec directories:\n  /etc/cdi\n  /var/run/cdi\n Discovered Devices:\n  cdi: docker.com/gpu=webgpu\n Swarm: inactive\n Runtimes: io.containerd.runc.v2 nvidia runc\n Default Runtime: runc\n Init Binary: docker-init\n containerd version: e53c7c1516c3b2bff98eb76f1f4117477e6f4e66\n runc version: v1.3.6-0-g491b69ba\n init version: de40ad0\n Security Options:\n  seccomp\n   Profile: builtin\n  cgroupns\n Kernel Version: 6.6.87.2-microsoft-standard-WSL2\n Operating System: Docker Desktop\n OSType: linux\n Architecture: x86_64\n CPUs: 12\n Total Memory: 7.638GiB\n Name: docker-desktop\n ID: 9d86f09f-f95a-4f33-b85b-3cdea40372e7\n Docker Root Dir: /var/lib/docker\n Debug Mode: false\n  File Descriptors: 52\n  Goroutines: 87\n  System Time: 2026-11-28T16:13:04.36476122Z\n  EventsListeners: 12\n HTTP Proxy: http.docker.internal:3128\n HTTPS Proxy: http.docker.internal:3128\n No Proxy: hubproxy.docker.internal\n Labels:\n  com.docker.desktop.address=npipe://\\\\.\\pipe\\docker_cli\n Experimental: false\n Insecure Registries:\n  hubproxy.docker.internal:5555\n  ::1/128\n  127.0.0.0/8\n Live Restore Enabled: false\n Firewall Backend: iptables",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "docker",
+        "context",
+        "ls"
+      ],
+      "exit_code": 0,
+      "stdout": "NAME              DESCRIPTION                               DOCKER ENDPOINT                             ERROR\ndefault           Current DOCKER_HOST based configuration   npipe:////./pipe/docker_engine              \ndesktop-linux *   Docker Desktop                            npipe:////./pipe/dockerDesktopLinuxEngine",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "docker",
+        "context",
+        "show"
+      ],
+      "exit_code": 0,
+      "stdout": "desktop-linux",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "docker",
+        "compose",
+        "version"
+      ],
+      "exit_code": 0,
+      "stdout": "Docker Compose version v5.3.0",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "wsl",
+        "--status"
+      ],
+      "exit_code": 0,
+      "stdout": "Default Distribution: docker-desktop\r\nDefault Version: 2",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "wsl",
+        "-l",
+        "-v"
+      ],
+      "exit_code": 0,
+      "stdout": "NAME              STATE           VERSION\r\n* docker-desktop    Running         2",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "pwsh",
+        "-NoProfile",
+        "-Command",
+        "Get-Process | Where-Object ProcessName -Match 'Docker|wsl' | Format-Table ProcessName,Id; Get-Service com.docker.service,WslService -ErrorAction SilentlyContinue | Format-Table Name,Status,StartType"
+      ],
+      "exit_code": 0,
+      "stdout": "ProcessName           Id\r\n-----------           --\r\ncom.docker.backend 13232\r\ncom.docker.backend 13808\r\ncom.docker.build   20064\r\nDocker Desktop      2584\r\nDocker Desktop      6536\r\nDocker Desktop     18540\r\nDocker Desktop     27280\r\nDocker Desktop     36684\r\nvmmemWSL           30308\r\nwsl                18440\r\nwsl                24616\r\nwsl                31496\r\nwsl                35900\r\nwslhost             9488\r\nwslhost            15604\r\nwslhost            21776\r\nwslhost            30524\r\nwslrelay           15092\r\nwslservice          6428\r\n\r\n\r\nName                Status StartType\r\n----                ------ ---------\r\ncom.docker.service Stopped    Manual\r\nWslService         Running Automatic",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "C:\\Users\\ACER\\Desktop\\University\\web\\proposal\\SEMINAR_F4\\seminar-cache-pollution\\.venv\\Scripts\\python.exe",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "Python 3.12.5",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "C:\\Users\\ACER\\Desktop\\University\\web\\proposal\\SEMINAR_F4\\seminar-cache-pollution\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "exit_code": 0,
+      "stdout": "No broken requirements found.",
+      "stderr": ""
+    }
+  ]
+}

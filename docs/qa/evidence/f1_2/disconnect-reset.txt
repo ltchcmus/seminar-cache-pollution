@@ -1,0 +1,3 @@
+['C:\\Users\\ACER\\Desktop\\University\\web\\proposal\\SEMINAR_F4\\seminar-cache-pollution\\.venv\\Scripts\\python.exe', '-m', 'docs.qa.evidence.f1_2.check_reset_disconnect']
+exit_code=0
+[{"policy": "lru_all", "canceled_client": "ReadTimeout", "competing_reset": 409, "generation_before": 1, "generation_after": 2, "drained_completed_misses": 1, "admin_select_delta": 0, "application_select_delta": 2, "next_generation_result": "MISS"}, {"policy": "lru_twohit", "canceled_client": "ReadTimeout", "competing_reset": 409, "generation_before": 1, "generation_after": 2, "drained_completed_misses": 1, "admin_select_delta": 0, "application_select_delta": 2, "next_generation_result": "MISS"}]

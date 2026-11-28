@@ -1,0 +1,79 @@
+........................F............................................... [  9%]
+........................................................................ [ 19%]
+........................................................................ [ 28%]
+........................................................................ [ 38%]
+........................................................................ [ 47%]
+........................................................................ [ 57%]
+........................................................................ [ 67%]
+........................................................................ [ 76%]
+........................................................................ [ 86%]
+........................................................................ [ 95%]
+................................                                         [100%]
+================================== FAILURES ===================================
+________ test_full_12000_simulator_http_postgres_parity[lru_all-0.25] _________
+
+parity_root = WindowsPath('C:/Users/ACER/Desktop/University/web/proposal/SEMINAR_F4/seminar-cache-pollution/data/s5-development/pytest-parity-2537466c6182')
+fraction = 0.25, policy = 'lru_all'
+record_property = <function record_property.<locals>.append_property at 0x00000266B1F61800>
+
+    @pytest.mark.parametrize("fraction", [0, .25])
+    @pytest.mark.parametrize("policy", ["lru_all", "lru_twohit"])
+    def test_full_12000_simulator_http_postgres_parity(parity_root, fraction, policy, record_property):
+        descriptor = next(d for d in read_json(ROOT/"data/scenarios.json")["descriptors"] if d["layer"] == "db" and d["scan_fraction"] == fraction)
+        path = ROOT/"data"/descriptor["workload_path"]
+        case = parity_root/descriptor["scenario_id"]/policy
+        rows = _read_requests(path, descriptor)
+        provenance, control = _input_provenance(descriptor, path)
+        # Explicit DB-length model adapter, same S3 primitive; not a fabricated SIM descriptor.
+        modeled = _execute_replay(descriptor, rows, policy, 1, case/"model", fixture_only=True, matched_control=control)
+        started = time.perf_counter()
+>       actual = driver.run(descriptor, path, policy, 1, case/"http")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_benchmark_integration.py:37:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\cachepol\driver.py:274: in run
+    seed = admin.seed(items)  # idempotent, verifies all bytes; no workload counters
+           ^^^^^^^^^^^^^^^^^
+src\cachepol\db.py:176: in seed
+    with cursor.copy("COPY seed_input (key,payload) FROM STDIN") as copy:
+C:\Users\ACER\AppData\Local\Programs\Python\Python312\Lib\contextlib.py:144: in __exit__
+    next(self.gen)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <psycopg.Cursor [closed] [BAD] at 0x266b2757f50>
+statement = 'COPY seed_input (key,payload) FROM STDIN', params = None
+writer = None
+
+    @contextmanager
+    def copy(
+        self,
+        statement: Query,
+        params: Params | None = None,
+        *,
+        writer: Writer | None = None,
+    ) -> Iterator[Copy]:
+        """
+        Initiate a :sql:`COPY` operation and return an object to manage it.
+        """
+        try:
+            with self._conn.lock:
+                self._conn.wait(self._start_copy_gen(statement, params))
+
+                with Copy(self, writer=writer) as copy:
+                    yield copy
+        except e._NO_TRACEBACK as ex:
+>           raise ex.with_traceback(None)
+E           psycopg.errors.QueryCanceled: canceling statement due to statement timeout
+E           CONTEXT:  COPY seed_input, line 3585: "real:cluster052:yDqF:gY:1AJrnGAnGGxJrrxAC9G	\\x3daf4a630fa5305dae679b3ae9bd516fc79363f0981970f3fa2ad..."
+
+.venv\Lib\site-packages\psycopg\cursor.py:330: QueryCanceled
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\ACER\Desktop\University\web\proposal\SEMINAR_F4\seminar-cache-pollution\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_benchmark_integration.py::test_full_12000_simulator_http_postgres_parity[lru_all-0.25]
+1 failed, 751 passed, 1 warning in 976.76s (0:16:16)

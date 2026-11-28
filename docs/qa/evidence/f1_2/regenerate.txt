@@ -1,0 +1,3 @@
+['C:\\Users\\ACER\\Desktop\\University\\web\\proposal\\SEMINAR_F4\\seminar-cache-pollution\\.venv\\Scripts\\python.exe', '-m', 'measure', 'aggregate', '--results', 'data\\s7-development\\f12\\rc1-reevaluated', '--profile', 'development']
+exit_code=1
+Execution failed (ValueError); preserve evidence and inspect the documented checks.

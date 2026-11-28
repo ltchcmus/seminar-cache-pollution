@@ -1,0 +1,5 @@
+argv=['C:\\Users\\ACER\\Desktop\\University\\web\\proposal\\SEMINAR_F4\\seminar-cache-pollution\\.venv\\Scripts\\python.exe', '-m', 'pytest', '-q', '-p', 'no:cacheprovider', 'reviews/thinh/Thinh_RC1_Review_Result/tests/test_pilot.py', 'reviews/thinh/Thinh_RC1_Review_Result/tests/test_science.py', 'reviews/thinh/Thinh_RC1_Review_Result/tests/test_boundaries.py', '-k', 'not T28_T29_archive_damage']
+THINH_PILOT=data/s7-development/f12/rc1-reevaluated-02
+exit_code=0
+............................................................             [100%]
+60 passed, 3 deselected in 26.80s

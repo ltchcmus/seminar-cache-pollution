@@ -1,0 +1,2 @@
+2026-11-28 16:16:17.849 UTC [2378] ERROR:  canceling statement due to statement timeout
+2026-11-28 16:16:17.849 UTC [2378] STATEMENT:  COPY seed_input (key,payload) FROM STDIN

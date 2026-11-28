@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "C:\\Users\\ACER\\Desktop\\University\\web\\proposal\\SEMINAR_F4\\seminar-cache-pollution\\.venv\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "-q",
+    "-o",
+    "junit_family=legacy",
+    "--junitxml=data\\s7-development\\f12/full-retry.xml",
+    "--basetemp=data\\s7-development\\f12/full-retry-tests"
+  ],
+  "exit_code": 0,
+  "seconds": 793.890999999945,
+  "project": "cachepol-f12-qa",
+  "port": 55439
+}
