@@ -22,3 +22,9 @@ GitHub's documented ordinary Git file warning is above 50 MiB, with files larger
 Keep every immutable run and receipt under its original artifact path. Store per-run lossless gzip plus logical/stored SHA-256, retain all request-level records and publish checkable inventories. Check every file and prospective pack, then push ordinary fast-forward evidence batches below 512 MiB. Verify an anonymous public clone and complete ZIP with .git and member digests before submission. Never expand or duplicate the full logical dataset in Git. Classroom limit is **UNKNOWN** pending an authoritative course announcement or instructor confirmation. Resolve that external submission constraint before F2. Retain the complete validated dataset if a separate approved publication format becomes necessary.
 
 [Measured storage](evidence/f1_3/storage.json) · [Projection inputs and totals](evidence/f1_3/projection.json)
+
+## Permanent research-quality gate
+
+From F1.4 through final submission, scientific correctness, reproducibility, complete evidence and submission requirements take precedence over storage size, execution time and publication convenience. Preserve all 380 runs, five repeats, request counts, datasets, policies, conditions, metrics, precision, analyses, recovery observations, claims, required figures, meaningful tests and neutral or unfavorable results. Preserve Git history.
+
+Any storage transformation requires lossless round-trip verification with stored and logical checksums, record counts, schema checks, numerical equivalence and reproducibility. Verified redundant copies and reproducible environment/build caches may be removed only after complete authoritative evidence is retained. ZIP64 and lossless compression are permitted. A hosting or Classroom limit is a publication blocker requiring an instructor-approved compliant alternative. Scope reduction cannot resolve that blocker. The same conditions are mandatory at final release acceptance.

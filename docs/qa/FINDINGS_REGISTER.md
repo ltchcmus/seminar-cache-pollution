@@ -1,6 +1,6 @@
 # Consolidated findings
 
-The preserved F1.1 and F1.2 records are supplemented by the F1.3 reliability evidence.
+F1.4 revalidates previous scientific findings; no new confirmed production defect was established.
 
 ## T-001 · Medium
 
@@ -17,7 +17,7 @@ The preserved F1.1 and F1.2 records are supplemented by the F1.3 reliability evi
 - **Scientific impact** · Pilot arithmetic independently matched; claims are not independently traceable from their listed sources
 - **Proposed correction** · Propagate repeat-linked control provenance through each recovery summary; keep sample counts
 - **Regressions** · Five repeats; censoring, unavailable controls, zero self-controls; metrics unchanged
-- **Status** · Fixed in F1.2. Same-raw numerical comparison and original regression pass.
+- **Status** · Fixed in F1.2. Same-raw numerical comparison and original regression pass. F1.4 original reviewer publication assertions passed on immutable F1.3 pilot; multi-repeat lineage and integrity fixtures re-executed.
 
 ## F11-01 · Medium
 
@@ -34,7 +34,7 @@ The preserved F1.1 and F1.2 records are supplemented by the F1.3 reliability evi
 - **Scientific impact** · A reader cannot reproduce the recovery difference from the cited inputs alone
 - **Proposed correction** · Use shared recovery evidence construction for all claim families; handle both policies and every repeat
 - **Regressions** · Check paired treatment/control roles, path and ID dedup, sample counts independent of provenance cardinality
-- **Status** · Fixed in F1.2. All ordinary and paired recovery claims carry matched controls.
+- **Status** · Fixed in F1.2. All ordinary and paired recovery claims carry matched controls. F1.4 original reviewer publication assertions passed on immutable F1.3 pilot; multi-repeat lineage and integrity fixtures re-executed.
 
 ## T-002 · Medium
 
@@ -51,7 +51,7 @@ The preserved F1.1 and F1.2 records are supplemented by the F1.3 reliability evi
 - **Scientific impact** · A completed bundle can lose the figures and still receive successful audit output; no change to raw values demonstrated
 - **Proposed correction** · Distinct raw and completed scopes and validated phase transition; deterministic mapping and inventory/digest verification
 - **Regressions** · Every probe, plus valid legacy raw and valid completed official/dev cases
-- **Status** · Fixed in F1.2. Completed versus raw and official gates; version 2 receipt.
+- **Status** · Fixed in F1.2. Completed versus raw and official gates; version 2 receipt. F1.4 original reviewer publication assertions passed on immutable F1.3 pilot; multi-repeat lineage and integrity fixtures re-executed.
 
 ## F11-02 · Medium
 
@@ -68,7 +68,7 @@ The preserved F1.1 and F1.2 records are supplemented by the F1.3 reliability evi
 - **Scientific impact** · Evidence delivery can lose claims/tables as a group
 - **Proposed correction** · Require derived completeness by scope; preserve raw-only inspector
 - **Regressions** · Missing derivatives together and individually; explicit raw succeeds without verified-evaluation label
-- **Status** · Fixed in F1.2. Whole-derivative absence is rejected.
+- **Status** · Fixed in F1.2. Whole-derivative absence is rejected. F1.4 original reviewer publication assertions passed on immutable F1.3 pilot; multi-repeat lineage and integrity fixtures re-executed.
 
 ## ENV-01 · High (QA)
 

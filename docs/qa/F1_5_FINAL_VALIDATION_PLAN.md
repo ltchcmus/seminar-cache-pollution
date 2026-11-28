@@ -1,0 +1,11 @@
+# Final validation acceptance and permanent evidence gate
+
+The owner performs F1.5 using a clean public clone of the final candidate, exact CPython 3.12.5, locked dependencies, freshly acquired prefixes and a newly isolated PostgreSQL project. Prepare input before tests, run the eight-run pilot and set THINH_PILOT to its repository-relative output before the full maintained suite. This supplies the independent scientific tests with fresh evidence. Verify the candidate source hashes against the release checkout, all mandatory real integration cases, full JUnit and zero silent skips.
+
+Run independent replay and scientific corruption checks, both verifier scopes, fixture/counterexample and 380-run dry-run. Verify matched controls, sample counts, statistical fixtures, final claims, mappings, visual labels, raw/derived hashes and all historical RC1 file checksums. Verify security and public access, original reviewer ancestry, clean working tree and remote source identity. Keep receipts from failed attempts and use new output roots.
+
+Research quality and complete reproducibility take absolute precedence over size, runtime and submission convenience. The final release gate requires all 380 official runs, five repeats, full request coverage, all frozen datasets/policies/conditions, full-precision request-level raw evidence, metrics, recovery, statistical analyses, claims, figures and meaningful tests. Retain neutral and unfavorable outcomes and all Git history.
+
+Every storage optimization requires demonstrably lossless reconstruction with checksum, record-count, schema, numerical-equivalence and reproduction checks. ZIP64, lossless compression and verified removal of redundant copies or reproducible caches are allowed. No release or F2 approval may silently reduce scientific scope to fit a service limit. Hosting or Classroom limits that prevent complete publication must be recorded as blockers and resolved through an explicitly instructor-approved compliant arrangement. Classroom capacity remains UNKNOWN.
+
+Record final tested source SHA, documentary closure SHA if any, host identity/instrumentation and all remaining limitations. Only after final candidate acceptance and publication readiness can F2 official measurements be considered.

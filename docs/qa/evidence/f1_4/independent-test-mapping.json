@@ -1,0 +1,604 @@
+[
+  {
+    "node": "tests.independent_science.test_boundaries::test_T10_multiple_victims_and_touch",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_boundaries::test_T11_marker_removal_and_error",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_boundaries::test_T12_duplicate_touch_and_frequency_reset",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_boundaries::test_T23_median_of_matched_differences",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_boundaries::test_T28_T29_archive_damage[truncated_requests]",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_boundaries::test_T28_T29_archive_damage[missing_run]",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_boundaries::test_T28_T29_archive_damage[summary_cell]",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_boundaries::test_T32_predeclared_counterexample",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_inputs::test_T02_provenance[cluster052]",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_inputs::test_T02_provenance[cluster017]",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_inputs::test_T03_source_statistics[cluster052]",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_inputs::test_T03_source_statistics[cluster017]",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_inputs::test_T04_normalized[cluster017-60000]",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_inputs::test_T04_normalized[cluster052-12000]",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_inputs::test_T04_normalized[cluster052-60000]",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_inputs::test_T07_replacement_bytes[workloads/cluster017-sim-s00.csv]",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_inputs::test_T07_replacement_bytes[workloads/cluster017-sim-s10.csv]",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_inputs::test_T07_replacement_bytes[workloads/cluster017-sim-s25.csv]",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_inputs::test_T07_replacement_bytes[workloads/cluster017-sim-s50.csv]",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_inputs::test_T07_replacement_bytes[workloads/cluster052-db-s00.csv]",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_inputs::test_T07_replacement_bytes[workloads/cluster052-db-s25.csv]",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_inputs::test_T07_replacement_bytes[workloads/cluster052-sim-s00.csv]",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_inputs::test_T07_replacement_bytes[workloads/cluster052-sim-s10.csv]",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_inputs::test_T07_replacement_bytes[workloads/cluster052-sim-s25.csv]",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_inputs::test_T07_replacement_bytes[workloads/cluster052-sim-s50.csv]",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_inputs::test_T08_budget_and_controls[cluster017-60000]",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_inputs::test_T08_budget_and_controls[cluster052-12000]",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_inputs::test_T08_budget_and_controls[cluster052-60000]",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_inputs::test_T09_sharing",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_pilot::test_T16_raw_replay_and_recovery[lru_all-0-db]",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_pilot::test_T16_raw_replay_and_recovery[lru_all-0-sim]",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_pilot::test_T16_raw_replay_and_recovery[lru_all-25-db]",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_pilot::test_T16_raw_replay_and_recovery[lru_all-25-sim]",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_pilot::test_T16_raw_replay_and_recovery[lru_twohit-0-db]",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_pilot::test_T16_raw_replay_and_recovery[lru_twohit-0-sim]",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_pilot::test_T16_raw_replay_and_recovery[lru_twohit-25-db]",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_pilot::test_T16_raw_replay_and_recovery[lru_twohit-25-sim]",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_pilot::test_T26_fairness",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_pilot::test_T23_paired_exports",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_pilot::test_T30_claim_values",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_pilot::test_T31_plot_mapping",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_pilot::test_T37_storage",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_publication::test_T001_recovery_claim_inputs",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_publication::test_T002_completed_figure_inventory",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_science::test_T13_fixtures[aabbxyabab-2500-2-expected0-lru_all]",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_science::test_T13_fixtures[aabbxyabab-2500-2-expected0-lru_twohit]",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_science::test_T13_fixtures[aabbxyabab-2500-2-expected0-lfu_all]",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_science::test_T13_fixtures[aabbaabb-2200-0-expected1-lru_all]",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_science::test_T13_fixtures[aabbaabb-2200-0-expected1-lru_twohit]",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_science::test_T13_fixtures[aabbaabb-2200-0-expected1-lfu_all]",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_science::test_T14_seeded_state[100-lru_all]",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_science::test_T14_seeded_state[100-lru_twohit]",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_science::test_T14_seeded_state[100-lfu_all]",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_science::test_T14_seeded_state[330-lru_all]",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_science::test_T14_seeded_state[330-lru_twohit]",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_science::test_T14_seeded_state[330-lfu_all]",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_science::test_T14_seeded_state[800-lru_all]",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_science::test_T14_seeded_state[800-lru_twohit]",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_science::test_T14_seeded_state[800-lfu_all]",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_science::test_T14_seeded_state[2400-lru_all]",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_science::test_T14_seeded_state[2400-lru_twohit]",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_science::test_T14_seeded_state[2400-lfu_all]",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_science::test_T21_distribution[values0]",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_science::test_T21_distribution[values1]",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_science::test_T21_distribution[values2]",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_science::test_T21_distribution[values3]",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_science::test_T21_distribution[values4]",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_science::test_T21_distribution[values5]",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_science::test_T21_distribution[values6]",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_science::test_T22_within_run_p95",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_science::test_T23_signs[0-1-expected0]",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_science::test_T23_signs[0.5-0.25-expected1]",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_science::test_T23_signs[0.25-0.5-expected2]",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_science::test_T23_signs[0.5-0.5-expected3]",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_science::test_T24_matched_windows[200-111-3]",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_science::test_T24_matched_windows[200-110111-6]",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_science::test_T24_matched_windows[200-000000000000000000000000000111-30]",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_science::test_T24_matched_windows[200-110110110110110110110110110110-None]",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_science::test_T24_matched_windows[1000-111-3]",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_science::test_T24_matched_windows[1000-110111-6]",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_science::test_T24_matched_windows[1000-000000000000000000000000000111-30]",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_science::test_T24_matched_windows[1000-110110110110110110110110110110-None]",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_science::test_T25_zero_missing_and_censored",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_science::test_T05_trace_boundaries[False]",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_science::test_T05_trace_boundaries[True]",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  },
+  {
+    "node": "tests.independent_science.test_science::test_T27_plan",
+    "attribution": "Thinh / oppaii230205, adapted by Cong",
+    "disposition": "NEWLY_INTEGRATED",
+    "adaptations": "package imports; repository-relative F1.3 pilot; explicit legacy table verification when appropriate",
+    "result": "PASS"
+  }
+]

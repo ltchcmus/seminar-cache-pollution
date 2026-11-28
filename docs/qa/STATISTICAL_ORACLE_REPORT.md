@@ -1,0 +1,9 @@
+# Statistical oracle validation
+
+Independent reviewer expectations use direct sorted order and integer quartile arithmetic for Type 7, and integer percentile ranks. Additional owner tests use Fraction, handwritten five-repeat observations, signed paired deltas, conditional recovery medians and counts. These expected values do not call the production statistics implementation.
+
+Per-run nearest-rank percentiles are aggregated across five repeats. They are not a percentile of pooled HTTP requests. A five-repeat latency fixture establishes 1/2/5/9/10 p95 values, median 5 and IQR 7. Zero-spread deterministic observations stay zero. Missing values preserve missing counts and undefined relative effects stay null. Paired changes are computed within repeat first, and median deltas may differ from difference of marginal medians.
+
+Four five-repeat recovery arrangements cover varying recovery offsets, mixed censoring, all-censored and identical recovered observations. Conditional median uses recovered values only, counts remain five total observations and each nonzero summary cites ten treatment/control paths. Existing tests cover missing and mismatched controls and policy/repeat associations. Earliest completion is the end of the third window, at 600 DB or 3000 SIM requests, and the final possible completion is 6000 DB or 30000 SIM.
+
+An initial owner test mistakenly asserted matched-control evidence for every ordinary metric rather than recovery metrics. It failed and was narrowed to the intended recovery categories. An initially predicted scan advantage was actually neutral; that expected outcome was corrected to retain neutrality. The separate hand-designed recurrent small scan case illustrates the expected admission benefit. All three result directions remain in the test fixtures. Original failure log is retained in evidence/f1_4/statistics.txt.

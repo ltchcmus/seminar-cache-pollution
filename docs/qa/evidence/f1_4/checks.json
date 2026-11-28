@@ -1,0 +1,44 @@
+[
+  {
+    "argv": [
+      ".venv/Scripts/python.exe",
+      "--version"
+    ],
+    "exit": 0,
+    "stdout": "Python 3.12.5",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      ".venv/Scripts/python.exe",
+      "-m",
+      "pip",
+      "check"
+    ],
+    "exit": 0,
+    "stdout": "No broken requirements found.",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      ".venv/Scripts/python.exe",
+      "-m",
+      "measure",
+      "reproduce",
+      "--profile",
+      "core",
+      "--dry-run"
+    ],
+    "exit": 0,
+    "stdout": {
+      "counts": {
+        "sim": 360,
+        "db": 20
+      },
+      "total_runs": 380,
+      "total_requests": 21840000,
+      "config_sha256": "d1a845a230b03d0a0aabe73efcee16f814f70384eec4103b2bdf61f75aa5ff3a"
+    },
+    "stderr": ""
+  }
+]

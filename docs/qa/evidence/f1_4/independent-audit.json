@@ -1,0 +1,23 @@
+{
+  "original_pilot_files_match": 142,
+  "decisions_independently_replayed": 288000,
+  "independent_cases": 86,
+  "reviewer_operation_checks": 6000,
+  "core_expected": 380,
+  "model_method": "OrderedDict serial independent oracle; integer recovery comparison 100*h >= 95*c; CSV-derived payload and budget arithmetic",
+  "audited_scientific_production_unchanged": true,
+  "visual_inspection": [
+    "db_actual_selects.png: scan axis 0/25%, SELECT per1000, both policies, QA label and unfavorable Twohit retained",
+    "sim_recovery.png: both scan facets, matched controls, 30 windows, recovery counts, QA label; visual sample, not pixel proof"
+  ],
+  "source_and_format_review": "test_inputs parser processes pinned complete prefix rows independently; production parser separately tested for malformed and case-normalized operations",
+  "source_sha256": {
+    "tests\\independent_science\\reference.py": "5b5f5861e75957f7e79dd1dde96508b4756d3905e1b3ec043c5a796cdc0d9b46",
+    "tests\\independent_science\\test_boundaries.py": "c6da5efb5ed051794b72d23964a3f8b9344edd604ad2c2025cd62f52b9ec2799",
+    "tests\\independent_science\\test_inputs.py": "98733ab6660fc0509f25e956b8a97c96e13f0e01eb0bb28eeb0c0de451a35ee5",
+    "tests\\independent_science\\test_pilot.py": "801128fd67d55900a2b76aa9d3ed9240033cb6d889f66c2899c20e2a291c0f27",
+    "tests\\independent_science\\test_publication.py": "3bd05aa61fa68a78773aa1d193547fae1194b05a9d439e5ea62743a4a99cc761",
+    "tests\\independent_science\\test_science.py": "6cf16baafc52a512a664dc0bc65de27d8df063af6cd51941a8144e63242025d2",
+    "tests\\independent_science\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

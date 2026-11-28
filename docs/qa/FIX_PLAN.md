@@ -26,3 +26,7 @@ Recovery lineage and completed-evaluation integrity corrections are implemented.
 ## F1.3 technical QA closure
 
 The 45 original groups supersede the earlier reconstructed H placeholders. The F1.2 version of the ledger remains available at commit 0bf58263030b4b7a1d48be6029bc4930e5be69c0, and the original reviewer files remain in reviews/hau. F13-01 corrects unclear Docker startup diagnostics. F13-02 establishes the PostgreSQL server cancellation mechanism and successful rollback without changing timeouts. The F1.4 handoff lists remaining scientific work. Use the actual F1.3 report and subcase ledger for the acceptance result.
+
+## F1.4 closure
+
+Independent reviewer tests are maintained with attribution and original source preservation. See the scientific report and F1_5_FINAL_VALIDATION_PLAN.md for final candidate validation. Permanent research-quality acceptance prohibits storage-driven scope reduction and requires instructor-approved alternatives for publication limits.
