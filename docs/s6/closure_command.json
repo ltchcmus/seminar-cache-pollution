@@ -1,0 +1,14 @@
+{
+  "argv": [
+    ".venv/Scripts/python.exe",
+    "-m",
+    "pytest",
+    "-q",
+    "-o",
+    "junit_family=legacy",
+    "--junitxml=docs/s6/closure.xml",
+    "--basetemp=data/s6-development/closure-evidence"
+  ],
+  "exit_code": 0,
+  "elapsed_s": 575.5735043000896
+}

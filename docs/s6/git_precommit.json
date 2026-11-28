@@ -1,0 +1,68 @@
+[
+  {
+    "argv": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "argv": [
+      "git",
+      "diff",
+      "--cached",
+      "--check"
+    ],
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "argv": [
+      "git",
+      "branch",
+      "--show-current"
+    ],
+    "exit_code": 0,
+    "output": "feat/research-core\n"
+  },
+  {
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD",
+      "main",
+      "origin/main"
+    ],
+    "exit_code": 0,
+    "output": "67996078eb4130c51961477a48d99208efac4dd0\n70fa2f0452de932a786d9eeeb71fe71dceb4acbf\n70fa2f0452de932a786d9eeeb71fe71dceb4acbf\n"
+  },
+  {
+    "argv": [
+      "git",
+      "config",
+      "user.name"
+    ],
+    "exit_code": 0,
+    "output": "LeThanhCong\n"
+  },
+  {
+    "argv": [
+      "git",
+      "config",
+      "user.email"
+    ],
+    "exit_code": 0,
+    "output": "ltchcmus@gmail.com\n"
+  },
+  {
+    "argv": [
+      "git",
+      "remote",
+      "-v"
+    ],
+    "exit_code": 0,
+    "output": "origin\thttps://github.com/ltchcmus/seminar-cache-pollution.git (fetch)\norigin\thttps://github.com/ltchcmus/seminar-cache-pollution.git (push)\n"
+  }
+]

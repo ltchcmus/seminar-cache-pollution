@@ -1,0 +1,10 @@
+{
+  "argv": [
+    ".venv/Scripts/python.exe",
+    "scripts/evaluate_development.py",
+    "evaluate",
+    "--output",
+    "data/s6-development/paired-sim-01"
+  ],
+  "exit_code": 0
+}

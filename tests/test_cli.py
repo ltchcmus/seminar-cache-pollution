@@ -74,8 +74,8 @@ def test_dry_run_no_prepare_replay_docker_or_output(tmp_path, monkeypatch, capsy
 
 @pytest.mark.parametrize("command", ["aggregate", "verify", "plots"])
 def test_s6_commands_explicitly_nonzero(command, capsys):
-    assert main([command, "--results", "results"]) == 3
-    assert "not implemented" in capsys.readouterr().err
+    assert main([command, "--results", "results"]) != 0
+    assert "Execution failed" in capsys.readouterr().err
 
 
 def test_invalid_profile_rejected():

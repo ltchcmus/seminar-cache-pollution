@@ -1,0 +1,64 @@
+{
+  "baseline": {
+    "tests": 632,
+    "passed": 632,
+    "seconds": 330.89
+  },
+  "suites": {
+    "focused": {
+      "tests": 50.0,
+      "failures": 0.0,
+      "errors": 0.0,
+      "skipped": 0.0,
+      "time": 131.694
+    },
+    "cli_plots": {
+      "tests": 24.0,
+      "failures": 0.0,
+      "errors": 0.0,
+      "skipped": 0.0,
+      "time": 24.538
+    },
+    "full": {
+      "tests": 683.0,
+      "failures": 0.0,
+      "errors": 0.0,
+      "skipped": 0.0,
+      "time": 570.443
+    },
+    "final_focused": {
+      "tests": 80.0,
+      "failures": 0.0,
+      "errors": 0.0,
+      "skipped": 0.0,
+      "time": 188.045
+    },
+    "final": {
+      "tests": 690.0,
+      "failures": 0.0,
+      "errors": 0.0,
+      "skipped": 0.0,
+      "time": 639.776
+    },
+    "source_final": {
+      "tests": 81.0,
+      "failures": 0.0,
+      "errors": 0.0,
+      "skipped": 0.0,
+      "time": 226.788
+    },
+    "closure": {
+      "tests": 690.0,
+      "failures": 0.0,
+      "errors": 0.0,
+      "skipped": 0.0,
+      "time": 574.167
+    }
+  },
+  "negative_cases": 27,
+  "source_final_tests": 81,
+  "full_tests": 690,
+  "official": false,
+  "final_full_tests": 690,
+  "final_full_seconds": 574.23
+}

@@ -1,0 +1,18 @@
+{
+  "public_collection": "results/development/s6-db-parity",
+  "public_raw_files": 44,
+  "public_raw_bytes": 6180161,
+  "local_import_duplicate_raw_bytes": 6180161,
+  "public_copy_additional_duplicate_raw_bytes": 6180161,
+  "public_tree_bytes": 9001379,
+  "compact_sim_exports_bytes": 1680361,
+  "raw_copy_identity": "all files SHA256 equal; historical copy, no new execution",
+  "git_directory_bytes": 6242942,
+  "sim_raw_content_inventory": {
+    "files": 160,
+    "stored_bytes_all_execution_paths": 140517123,
+    "unique_content_bytes": 28368819,
+    "identical_content_bytes": 112148304,
+    "interpretation": "Native Git blob sharing can reduce object storage while retaining every execution path/receipt; no execution data was removed or deduplicated by the pipeline. Official Git/ZIP forecasts remain conservative until the real pack is measured."
+  }
+}

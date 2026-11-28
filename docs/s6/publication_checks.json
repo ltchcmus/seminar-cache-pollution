@@ -1,0 +1,26 @@
+[
+  {
+    "argv": [
+      "git",
+      "diff",
+      "--cached",
+      "--check"
+    ],
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      ".venv/Scripts/python.exe",
+      "scripts/review_evaluation.py"
+    ],
+    "exit_code": 0
+  }
+]

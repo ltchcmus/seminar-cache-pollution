@@ -1,0 +1,68 @@
+{
+  "status": "passed",
+  "starting_sha": "67996078eb4130c51961477a48d99208efac4dd0",
+  "frozen_artifacts_unchanged": [
+    "docs/CONTRACT.md",
+    "docs/EXPERIMENT_PROTOCOL.md",
+    "docs/CONTRACT_AUDIT.md",
+    "docs/CONTRACT_DECISIONS.md",
+    "docs/SCHEMA.md",
+    "docs/schemas/contract.schema.json",
+    "measure/scenarios.json"
+  ],
+  "baseline_test_files": 27,
+  "changed_baseline_tests": [
+    "tests/test_cli.py"
+  ],
+  "test_change_reason": "Three obsolete S6 stub assertions adapted to preserve missing-input nonzero coverage; all test cases retained.",
+  "producer_source_data_lock_unchanged": true,
+  "published_files": 393,
+  "published_bytes": 15515638,
+  "largest_files": [
+    [
+      925178,
+      "docs/s6/development/sim/claims.csv"
+    ],
+    [
+      708126,
+      "results/development/s6-db-parity/raw/db/cluster052-db-c05-s00/lru_all/run_1/requests.jsonl.gz"
+    ],
+    [
+      707643,
+      "results/development/s6-db-parity/raw/db/cluster052-db-c05-s00/lru_twohit/run_1/requests.jsonl.gz"
+    ],
+    [
+      706205,
+      "results/development/s6-db-parity/raw/db/cluster052-db-c05-s25/lru_all/run_1/requests.jsonl.gz"
+    ],
+    [
+      704888,
+      "results/development/s6-db-parity/raw/db/cluster052-db-c05-s25/lru_twohit/run_1/requests.jsonl.gz"
+    ],
+    [
+      552843,
+      "results/development/s6-db-parity/raw/db/cluster052-db-c05-s25/lru_twohit/run_1/outcomes.jsonl.gz"
+    ],
+    [
+      552843,
+      "results/development/s6-db-parity/raw/db/cluster052-db-c05-s25/lru_all/run_1/outcomes.jsonl.gz"
+    ],
+    [
+      547384,
+      "results/development/s6-db-parity/raw/db/cluster052-db-c05-s00/lru_twohit/run_1/outcomes.jsonl.gz"
+    ],
+    [
+      547384,
+      "results/development/s6-db-parity/raw/db/cluster052-db-c05-s00/lru_all/run_1/outcomes.jsonl.gz"
+    ],
+    [
+      488427,
+      "results/development/s6-db-parity/evaluation/claims.csv"
+    ]
+  ],
+  "security_findings": [],
+  "local_secret_values_checked": 1,
+  "compressed_logs_scanned": 8,
+  "logical_bytes_scanned": 46386361,
+  "history": "No force push, rebase or merge authorized/performed in S6."
+}

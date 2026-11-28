@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "docker",
+    "compose",
+    "stop",
+    "postgres"
+  ],
+  "exit_code": 0,
+  "output": " Container cachepol-s4-postgres-1 Stopping \n Container cachepol-s4-postgres-1 Stopped \n",
+  "retention": "Only owned PostgreSQL stopped; named volume retained.",
+  "text_copy": "trailing terminal spaces removed for publication; exact text preserved in output field"
+}

@@ -1,0 +1,19 @@
+{
+  "argv": [
+    ".venv/Scripts/python.exe",
+    "-m",
+    "pytest",
+    "tests/test_aggregate.py",
+    "tests/test_verify.py",
+    "tests/test_plots.py",
+    "tests/test_evaluation_integration.py",
+    "tests/test_cli.py",
+    "-q",
+    "-o",
+    "junit_family=legacy",
+    "--junitxml=docs/s6/source_final.xml",
+    "--basetemp=data/s6-development/source-final-evidence"
+  ],
+  "exit_code": 0,
+  "elapsed_s": 228.96017109998502
+}

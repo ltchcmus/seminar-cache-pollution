@@ -1,0 +1,60 @@
+[
+  {
+    "argv": [
+      ".venv/Scripts/python.exe",
+      "-m",
+      "measure",
+      "aggregate",
+      "--results",
+      "results/development/s6-db-parity",
+      "--profile",
+      "development"
+    ],
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "elapsed_s": 14.963686600094661
+  },
+  {
+    "argv": [
+      ".venv/Scripts/python.exe",
+      "-m",
+      "measure",
+      "verify",
+      "--results",
+      "results/development/s6-db-parity",
+      "--profile",
+      "development"
+    ],
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "elapsed_s": 6.71428630000446
+  },
+  {
+    "argv": [
+      ".venv/Scripts/python.exe",
+      "-m",
+      "measure",
+      "plots",
+      "--results",
+      "results/development/s6-db-parity",
+      "--profile",
+      "development"
+    ],
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "elapsed_s": 15.90376630006358
+  },
+  {
+    "argv": [
+      ".venv/Scripts/python.exe",
+      "-m",
+      "measure",
+      "verify",
+      "--results",
+      "results/development/s6-db-parity"
+    ],
+    "exit_code": 1,
+    "expected_exit_code": 1,
+    "elapsed_s": 0.3680513999424875
+  }
+]

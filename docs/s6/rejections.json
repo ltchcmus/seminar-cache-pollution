@@ -1,0 +1,167 @@
+{
+  "rejected_cases": 27,
+  "cases": [
+    {
+      "attack": "base",
+      "error_type": "ValueError",
+      "reason": "input source/base provenance drift",
+      "rejected": true
+    },
+    {
+      "attack": "budget",
+      "error_type": "ValueError",
+      "reason": "run identity budget_bytes",
+      "rejected": true
+    },
+    {
+      "attack": "checksum",
+      "error_type": "ValueError",
+      "reason": "run identity workload_sha256",
+      "rejected": true
+    },
+    {
+      "attack": "commit",
+      "error_type": "ValueError",
+      "reason": "mixed source commits",
+      "rejected": true
+    },
+    {
+      "attack": "config",
+      "error_type": "ValueError",
+      "reason": "run identity config_sha256",
+      "rejected": true
+    },
+    {
+      "attack": "counters",
+      "error_type": "ValueError",
+      "reason": "boundary counter mismatch admissions",
+      "rejected": true
+    },
+    {
+      "attack": "database",
+      "error_type": "ValueError",
+      "reason": "prewarm/reset safety",
+      "rejected": true
+    },
+    {
+      "attack": "duplicate",
+      "error_type": "ValueError",
+      "reason": "missing/duplicate/unexpected raw runs",
+      "rejected": true
+    },
+    {
+      "attack": "machine",
+      "error_type": "ValueError",
+      "reason": "incompatible environment machine",
+      "rejected": true
+    },
+    {
+      "attack": "metrics",
+      "error_type": "ValueError",
+      "reason": "tampered metrics totals",
+      "rejected": true
+    },
+    {
+      "attack": "missing",
+      "error_type": "ValueError",
+      "reason": "missing/duplicate/unexpected raw runs",
+      "rejected": true
+    },
+    {
+      "attack": "null_reason",
+      "error_type": "ValueError",
+      "reason": "phase null lacks reason",
+      "rejected": true
+    },
+    {
+      "attack": "official",
+      "error_type": "ValueError",
+      "reason": "official evidence requires explicit official verification",
+      "rejected": true
+    },
+    {
+      "attack": "peak",
+      "error_type": "ValueError",
+      "reason": "DB boundary peak",
+      "rejected": true
+    },
+    {
+      "attack": "phase_count",
+      "error_type": "ValueError",
+      "reason": "raw vs phase summary: pre/request_count",
+      "rejected": true
+    },
+    {
+      "attack": "policy",
+      "error_type": "ValueError",
+      "reason": "wrong policy",
+      "rejected": true
+    },
+    {
+      "attack": "purpose",
+      "error_type": "ValueError",
+      "reason": "mixed purposes",
+      "rejected": true
+    },
+    {
+      "attack": "rate_summary",
+      "error_type": "ValueError",
+      "reason": "tampered convenience metric hit_rate_pct",
+      "rejected": true
+    },
+    {
+      "attack": "repeat",
+      "error_type": "ValueError",
+      "reason": "run path/identity mismatch",
+      "rejected": true
+    },
+    {
+      "attack": "request",
+      "error_type": "ValueError",
+      "reason": "SQL on hit or missing successful miss SQL",
+      "rejected": true
+    },
+    {
+      "attack": "retries",
+      "error_type": "ValueError",
+      "reason": "unexpected retries/concurrency",
+      "rejected": true
+    },
+    {
+      "attack": "schema",
+      "error_type": "ValidationError",
+      "reason": "2 was expected\n\nFailed validating 'const' in schema['properties']['schema_version']:\n    {'const': 2}\n\nOn instance['schema_version']:\n    1",
+      "rejected": true
+    },
+    {
+      "attack": "source",
+      "error_type": "ValueError",
+      "reason": "mixed source instrumentation",
+      "rejected": true
+    },
+    {
+      "attack": "summary",
+      "error_type": "ValueError",
+      "reason": "raw vs phase summary: pre/hits",
+      "rejected": true
+    },
+    {
+      "attack": "timing",
+      "error_type": "ValueError",
+      "reason": "phase duration",
+      "rejected": true
+    },
+    {
+      "attack": "truncated",
+      "error_type": "ValueError",
+      "reason": "stored checksum/size mismatch",
+      "rejected": true
+    },
+    {
+      "attack": "windows",
+      "error_type": "ValueError",
+      "reason": "post windows mismatch",
+      "rejected": true
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+"""Independent coverage, integrity, raw metric and derived table verification."""
+import hashlib
+import subprocess
+from collections import Counter
+from pathlib import Path
+from measure.reader import REPO, canonical, check_run, digest, read, require, safe, validate
+
+
+def expected(profile, descriptors, config):
+    result = set()
+    for d in descriptors.values():
+        layer = d['layer']
+        if profile == 'sim-only' and layer != 'sim': continue
+        if profile == 'development' and (d['trace_id'] != 'cluster052' or d['capacity_fraction'] != .05 or d['scan_fraction'] != .25): continue
+        if profile in ('paired-sim-development','db-parity-development') and (d['trace_id'] != 'cluster052' or d['capacity_fraction'] != .05 or d['scan_fraction'] not in (0,.25) or layer != ('sim' if profile == 'paired-sim-development' else 'db')): continue
+        if profile == 'pilot' and layer == 'sim' and (d['trace_id'] != 'cluster052' or d['capacity_fraction'] != .05 or d['scan_fraction'] != .25): continue
+        policies = ['lru_all'] if profile == 'development' else config[layer]['policies']
+        if profile == 'paired-sim-development': policies = ['lru_all','lru_twohit']
+        repeats = range(1,6) if profile in ('core','sim-only','paired-sim-development') else [1]
+        result.update((layer,d['scenario_id'],p,r) for p in policies for r in repeats)
+    return result
+
+
+def inspect(results_dir: Path, *, profile='core'):
+    require(profile in ('core','sim-only','development'), 'unknown verification profile')
+    root = Path(results_dir).resolve()
+    require(root.is_dir(), 'missing evidence directory')
+    for name,sha in read(REPO/'docs/s01/freeze_manifest.json')['artifacts_sha256'].items():
+        if name != 'README.md': require(digest(REPO/name) == sha, 'frozen scientific artifact drift')
+    config = read(REPO/'measure/scenarios.json')
+    cfg_sha = hashlib.sha256(canonical(config)).hexdigest()
+    descriptors = {d['scenario_id']:d for d in read(REPO/'data/scenarios.json')['descriptors']}
+    data_manifest = read(REPO/'data/manifest.json')
+    conditions = {(l,t,c,s) for l in ('sim','db') for t in config[l]['trace_ids'] for c in config[l].get('capacity_fractions',config['capacity_fractions']) for s in config[l].get('scan_fractions',config['scan_fractions'])}
+    require({(d['layer'],d['trace_id'],d['capacity_fraction'],d['scan_fraction']) for d in descriptors.values()} == conditions, 'trusted index coverage drift')
+    for d in descriptors.values():
+        validate('scenario_descriptor',d)
+        require(d['config_sha256'] == cfg_sha and d['repeats'] == 5 and d['policies'] == config[d['layer']]['policies'], 'configuration drift')
+    experiment_path = root/'manifests/experiment.json'
+    imported = not experiment_path.exists()
+    manifest = read(root/'manifests/collection.json') if imported else read(experiment_path)
+    require(manifest.get('collection_version' if imported else 'experiment_schema_version') == 1, 'manifest version')
+    plan = manifest['plan']
+    require(manifest['purpose'] in ('development','pilot','official'), 'invalid purpose')
+    require(hashlib.sha256(canonical(plan)).hexdigest() == manifest['plan_sha256'], 'plan checksum')
+    declared = plan['profile']
+    require(declared in ('core','sim-only','development','pilot','paired-sim-development','db-parity-development'), 'unknown plan profile')
+    if profile != 'development':
+        require(not imported and declared == profile and manifest['purpose'] == 'official', 'development/pilot contamination or wrong official scope')
+        require(not manifest['environment']['code_worktree_dirty'], 'dirty official candidate')
+    else: require(manifest['purpose'] != 'official', 'official evidence requires explicit official verification')
+    if manifest['purpose'] == 'official':
+        env = manifest['environment']
+        for name,sha in dict(env['source_sha256'], **{'requirements.lock':env['dependency_lock_sha256']}).items():
+            content = subprocess.check_output(['git','show',f"{env['commit']}:{name}"],cwd=REPO)
+            require(hashlib.sha256(content).hexdigest() == sha, 'official source differs from clean candidate commit')
+    target = expected(declared, descriptors, config)
+    entries = plan['runs']
+    require(plan['plan_version'] == 1 and plan['scientific_schema_version'] == 2 and plan['seed'] == config['seed'], 'plan version/seed')
+    ids = [(e['layer'],e['scenario_id'],e['policy'],e['repeat']) for e in entries]
+    require(len(ids) == len(set(ids)) and set(ids) == target and plan['total_runs'] == len(target), 'missing/duplicate/unexpected planned runs')
+    require(plan['config_sha256'] == cfg_sha, 'plan scientific config drift')
+    require(plan['counts'] == dict(Counter(e['layer'] for e in entries)) and plan['total_requests'] == sum(e['request_count'] for e in entries), 'plan counts')
+    actual_paths = list((root/'raw').rglob('run_*.json'))
+    require(len(actual_paths) == len(target), 'missing/duplicate/unexpected raw runs')
+    require(not any(root.rglob('*.failed.json')) and not any(root.rglob('*.partial')) and not any(root.rglob('*.lock')), 'failed/incomplete execution')
+    by_path = {p.relative_to(root).as_posix():p for p in actual_paths}
+    if imported:
+        origins = manifest['origins']
+        require(len(origins) == len(target) and len({o['copied'] for o in origins}) == len(target), 'import origin coverage')
+        require({o['copied'] for o in origins} == set(by_path), 'import origin paths')
+        for o in origins: require(digest(safe(root,o['copied'])) == o['sha256'], 'import origin checksum')
+    records = []
+    for order,e in enumerate(entries):
+        d = descriptors.get(e['scenario_id']); require(d is not None,'unexpected scenario')
+        rid = f"{d['scenario_id']}/{e['policy']}/run_{e['repeat']}"
+        require(e['run_id'] == rid and e['order'] == order and e['budget_bytes'] == d['budget_bytes'] and e['workload_sha256'] == d['workload_sha256'], 'plan entry identity')
+        require(e['request_count'] == sum(d['phase_lengths'].values()), 'planned request count')
+        name = f"raw/{e['layer']}/{rid}.json"
+        require(name in by_path, 'missing run')
+        if not imported:
+            receipt = read(root/f'manifests/run_{order:03d}.json')
+            require(receipt['status'] == 'ok' and receipt['run_id'] == rid and receipt['order'] == order and receipt['summary'] == name, 'run receipt identity')
+            require(receipt['summary_sha256'] == digest(by_path[name]) and receipt['storage_sha256'] == digest(by_path[name].with_suffix('')/'storage.json'), 'run receipt checksum')
+        record = check_run(root,by_path[name],d)
+        r = record['run']; m = r['system_measurements']
+        require(m.get('run_id') == rid, 'system run identity')
+        require((r['layer'],r['scenario_id'],r['policy'],r['repeat']) == ids[order], 'wrong run policy/repeat')
+        require(m.get('purpose') == manifest['purpose'], 'mixed purposes')
+        require(m.get('evidence_class') == ('OFFICIAL' if manifest['purpose'] == 'official' else 'DEVELOPMENT_ONLY'), 'evidence class contamination')
+        require(r['commit'] == manifest['environment']['commit'], 'mixed source commits')
+        if not imported:
+            require(m.get('machine_session_id') == manifest['machine_session_id'] and m.get('experiment_plan_sha256') == manifest['plan_sha256'] and m.get('run_order') == order, 'machine/session/plan identity')
+        env = manifest['environment']
+        for k,v in m['source_sha256'].items():
+            name = k if '/' in k else 'src/cachepol/'+k
+            require(env['source_sha256'].get(name) == v, 'mixed source instrumentation')
+        if r['layer'] == 'db':
+            for k in ('machine','platform','python','dependencies','dependency_lock_sha256'):
+                require(m[k] == env[k], f'incompatible environment {k}')
+        else:
+            require(m['hardware']['logical_cpus'] == env['machine']['logical_cpus'] and m['hardware']['total_ram_bytes'] == env['machine']['ram_bytes'] and m['hardware']['platform'] == env['platform'] and m['software_versions']['python'] == env['python'], 'incompatible SIM machine')
+        require(r['concurrency'] == 1 and r['offered_rps'] is None, 'unfair concurrency')
+        require(m['input_provenance']['status'] == 'linked_S2_manifest_and_index', 'unlinked workload provenance')
+        provenance = m['input_provenance']; source = data_manifest['datasets'][d['trace_id']]
+        base = data_manifest['bases'][data_manifest['scenario_metadata'][d['scenario_id']]['base_id']]
+        for key,value in dict(manifest_sha256=digest(REPO/'data/manifest.json'),descriptor_index_sha256=digest(REPO/'data/scenarios.json'),base_slice_sha256=base['sha256'],raw_prefix_sha256=source['sha256_source_or_prefix'],source_commit=source['source_commit_or_version'],source_url=source['source_url']).items():
+            require(provenance[key] == value, 'input source/base provenance drift')
+        records.append(record)
+    if not imported:
+        done = read(root/'manifests/execution.json')
+        require(done['status'] == 'ok' and done['planned_runs'] == done['executed_runs'] == len(target), 'incomplete execution marker')
+        require(len(list((root/'manifests').glob('run_*.json'))) == len(target), 'receipt coverage')
+    db = [x for x in records if x['lifecycle']]
+    if db:
+        require(all(x['lifecycle']['prewarm'] == db[0]['lifecycle']['prewarm'] and x['lifecycle']['http_configuration'] == db[0]['lifecycle']['http_configuration'] for x in db), 'database/prewarm/instrumentation drift')
+    from measure.recovery import recover
+    controls = {(x['run']['scenario_id'],x['run']['policy'],x['run']['repeat']):x for x in records}
+    for x in records:
+        r = x['run']; control_id = data_manifest['scenario_metadata'][r['scenario_id']]['matched_control_id']
+        control = controls.get((control_id,r['policy'],r['repeat']))
+        if r['recovery'] is not None:
+            result = recover(x['windows'],control['windows'] if control else None,window_size=r['scenario']['recovery_window'])
+            for key in ('recovery_requests','recovery_censored','zero_control_windows','post_window_hit_rate_gaps_pp'):
+                require(r['recovery'][key] == result[key], 'tampered matched-control recovery')
+    report = dict(verification_version=1,status='verified_development' if profile == 'development' else 'verified_official_'+profile,
+                  official_core_pass=profile == 'core',profile=profile,declared_profile=declared,purpose=manifest['purpose'],
+                  expected_runs=len(target),verified_runs=len(records),config_sha256=cfg_sha,
+                  raw=[dict(path=r['path'],sha256=r['raw_sha256'],integrity=r['integrity_level']) for r in records],
+                  limitations=sorted({r['limitation'] for r in records}) + (['Imported historical collection: machine identity is a producer hardware description, not cryptographically attested. No new execution or official plan is inferred.'] if imported else []))
+    return records,report
+
+
+def inferred_profile(root):
+    p = Path(root)/'manifests/experiment.json'
+    m = read(p if p.exists() else Path(root)/'manifests/collection.json')
+    return m['plan']['profile'] if m['purpose'] == 'official' else 'development'
+
+
+def run(results_dir: Path, *, profile: str = 'core') -> None:
+    records, report = inspect(results_dir,profile=profile)
+    # Check all published CSV/claims against a fresh raw recomputation. Rendering is
+    # shared, evidence inspection is independent of the producer summaries.
+    from measure.aggregate import tables, csv_bytes, publish
+    out = Path(results_dir)/'evaluation'
+    if any((Path(results_dir)/n).exists() for n in ('summary.csv','phase_windows.csv','claims.csv')):
+        require(out.is_dir(), 'partial derived exports: missing evaluation directory')
+    if out.exists():
+        for name, rows in tables(records,report).items():
+            require((out/name).read_bytes() == csv_bytes(rows), f'tampered derived table {name}')
+            if name in ('summary.csv','phase_windows.csv','claims.csv'):
+                require((Path(results_dir)/name).read_bytes() == csv_bytes(rows), f'tampered frozen export {name}')
+    publish(Path(results_dir)/'verification.json',canonical(report))

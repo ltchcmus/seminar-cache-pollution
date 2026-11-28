@@ -1,0 +1,17 @@
+{
+  "argv": [
+    ".venv/Scripts/python.exe",
+    "-m",
+    "measure",
+    "reproduce",
+    "--profile",
+    "development",
+    "--purpose",
+    "development",
+    "--offline",
+    "--output",
+    "data/s6-development/cli-02"
+  ],
+  "exit_code": 0,
+  "elapsed_s": 113.11654610000551
+}

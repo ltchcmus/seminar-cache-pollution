@@ -1,0 +1,52 @@
+[
+  {
+    "argv": [
+      ".venv/Scripts/python.exe",
+      "scripts/audit_evaluation_storage.py"
+    ],
+    "exit_code": 0,
+    "elapsed_s": 9.818538999999873
+  },
+  {
+    "argv": [
+      ".venv/Scripts/python.exe",
+      "-m",
+      "pip",
+      "check"
+    ],
+    "exit_code": 0,
+    "elapsed_s": 0.9717574999667704
+  },
+  {
+    "argv": [
+      "docker",
+      "compose",
+      "stop",
+      "postgres"
+    ],
+    "exit_code": 0,
+    "elapsed_s": 0.6324910999974236
+  },
+  {
+    "argv": [
+      ".venv/Scripts/python.exe",
+      "-m",
+      "measure",
+      "verify",
+      "--results",
+      "results/development/s6-db-parity",
+      "--profile",
+      "development"
+    ],
+    "exit_code": 0,
+    "elapsed_s": 5.083500299951993
+  },
+  {
+    "argv": [
+      ".venv/Scripts/python.exe",
+      "scripts/review_evaluation.py"
+    ],
+    "exit_code": 0,
+    "elapsed_s": 2.404214399983175
+  }
+]

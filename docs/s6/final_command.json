@@ -1,0 +1,13 @@
+{
+  "argv": [
+    ".venv/Scripts/python.exe",
+    "-m",
+    "pytest",
+    "-q",
+    "-o",
+    "junit_family=legacy",
+    "--junitxml=docs/s6/final.xml",
+    "--basetemp=data/s6-development/final-full-evidence"
+  ],
+  "exit_code": 0
+}

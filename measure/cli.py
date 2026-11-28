@@ -1,4 +1,4 @@
-"""S5 execution commands. S6 aggregate/verify/plots deliberately return nonzero."""
+"""Execution and independent evaluation commands."""
 import argparse
 import json
 from pathlib import Path
@@ -25,6 +25,7 @@ def main(argv=None):
     for name in ("aggregate", "verify", "plots"):
         p = sub.add_parser(name)
         p.add_argument("--results", type=Path, default=Path("results"))
+        p.add_argument("--profile", choices=("core", "sim-only", "development"), default="core")
     args = parser.parse_args(argv)
     try:
         if args.command == "prepare":
@@ -44,8 +45,16 @@ def main(argv=None):
                 from measure.runner import execute
                 print(json.dumps(execute(args.data_dir, args.output, args.profile, offline=args.offline, purpose=args.purpose)))
         else:
-            print(f"{args.command}: not implemented until S6; no verification/aggregation performed", file=sys.stderr)
-            return 3
+            from measure import aggregate, plots, verify
+            verify.inspect(args.results, profile=args.profile)
+            if args.command == "aggregate":
+                aggregate.run(args.results)
+                plots.run(args.results)
+            elif args.command == "plots":
+                plots.run(args.results)
+            verify.run(args.results, profile=args.profile)
+            report = json.loads((args.results/"verification.json").read_text(encoding="utf-8"))
+            print(json.dumps({k: report[k] for k in ("status", "profile", "declared_profile", "verified_runs", "expected_runs", "official_core_pass")}))
         return 0
     except KeyboardInterrupt:
         print("Interrupted: evidence preserved; restart with a fresh output root.", file=sys.stderr)

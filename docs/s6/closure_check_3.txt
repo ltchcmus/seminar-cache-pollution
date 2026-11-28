@@ -1,0 +1,1 @@
+{"status": "verified_development", "profile": "development", "declared_profile": "db-parity-development", "verified_runs": 4, "expected_runs": 4, "official_core_pass": false}

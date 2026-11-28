@@ -1,0 +1,9 @@
+{
+  "argv": [
+    ".venv/Scripts/python.exe",
+    "-c",
+    "from pathlib import Path; from measure.aggregate import run; from measure.verify import run as verify; p=Path('data/s6-development/paired-sim-01'); print(run(p)); verify(p,profile='development'); print('Final claims and tables verified against raw')"
+  ],
+  "exit_code": 0,
+  "elapsed_s": 214.2442221000092
+}

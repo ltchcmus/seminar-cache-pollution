@@ -1,0 +1,44 @@
+[
+  {
+    "argv": [
+      ".venv/Scripts/python.exe",
+      "scripts/audit_evaluation_storage.py"
+    ],
+    "exit_code": 0,
+    "elapsed_s": 9.780897399992682
+  },
+  {
+    "argv": [
+      ".venv/Scripts/python.exe",
+      "-m",
+      "pip",
+      "check"
+    ],
+    "exit_code": 0,
+    "elapsed_s": 1.0455007000127807
+  },
+  {
+    "argv": [
+      ".venv/Scripts/python.exe",
+      "-m",
+      "compileall",
+      "-q",
+      "measure",
+      "scripts/review_evaluation.py",
+      "scripts/evaluate_development.py",
+      "scripts/audit_evaluation_storage.py",
+      "scripts/check_evaluation_oracles.py"
+    ],
+    "exit_code": 0,
+    "elapsed_s": 0.1469968999736011
+  },
+  {
+    "argv": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "exit_code": 0,
+    "elapsed_s": 0.06935880007222295
+  }
+]
