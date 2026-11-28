@@ -1,0 +1,28 @@
+Unable to find image 'python:3.12.5-slim' locally
+3.12.5-slim: Pulling from library/python
+a2318d6c47ec: Pulling fs layer
+467daa3d4c8b: Pulling fs layer
+96d51d0de90c: Pulling fs layer
+e5e6c34f2b20: Pulling fs layer
+7ab50b4ae943: Pulling fs layer
+e5e6c34f2b20: Waiting
+7ab50b4ae943: Waiting
+467daa3d4c8b: Verifying Checksum
+467daa3d4c8b: Download complete
+96d51d0de90c: Verifying Checksum
+96d51d0de90c: Download complete
+e5e6c34f2b20: Download complete
+7ab50b4ae943: Verifying Checksum
+7ab50b4ae943: Download complete
+a2318d6c47ec: Verifying Checksum
+a2318d6c47ec: Download complete
+a2318d6c47ec: Pull complete
+467daa3d4c8b: Pull complete
+96d51d0de90c: Pull complete
+e5e6c34f2b20: Pull complete
+7ab50b4ae943: Pull complete
+Digest: sha256:c24c34b502635f1f7c4e99dc09a2cbd85d480b7dcfd077198c6b5af138906390
+Status: Downloaded newer image for python:3.12.5-slim
+tar: This does not look like a tar archive
+tar: Exiting with failure status due to previous errors
+Exit 2

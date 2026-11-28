@@ -1,0 +1,18 @@
+cluster052-db-c05-s00 lru_all total 12000 measured 10000 misses 7380 reads/1000 738.0
+.cluster052-sim-c05-s00 lru_all total 60000 measured 50000 misses 30696 reads/1000 613.92
+.cluster052-db-c05-s25 lru_all total 12000 measured 10000 misses 7588 reads/1000 758.8
+.cluster052-sim-c05-s25 lru_all total 60000 measured 50000 misses 32095 reads/1000 641.9
+.cluster052-db-c05-s00 lru_twohit total 12000 measured 10000 misses 7681 reads/1000 768.1
+.cluster052-sim-c05-s00 lru_twohit total 60000 measured 50000 misses 34077 reads/1000 681.54
+.cluster052-db-c05-s25 lru_twohit total 12000 measured 10000 misses 7821 reads/1000 782.1
+.cluster052-sim-c05-s25 lru_twohit total 60000 measured 50000 misses 34907 reads/1000 698.14
+...Linked claims 1024
+..Verified storage entries 60
+.
+============================== warnings summary ===============================
+Thinh_RC1_Review_Result/tests/test_pilot.py: 1680 warnings
+  <workspace>\Thinh_RC1_Review_Result\tests\test_pilot.py:168: DeprecationWarning: support for supplying more than one positional argument to pathlib.PurePath.relative_to() is deprecated and scheduled for removal in Python 3.14
+    assert json.loads(c['source_run_ids'])==[Path(p).with_suffix('').relative_to('raw',c['layer']).as_posix() for p in paths]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+13 passed, 1680 warnings in 14.84s

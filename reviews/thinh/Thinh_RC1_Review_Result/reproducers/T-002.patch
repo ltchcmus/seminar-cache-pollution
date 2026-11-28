@@ -1,0 +1,23 @@
+--- a/measure/verify.py
++++ b/measure/verify.py
+@@ -151,4 +151,19 @@
+             require((out/name).read_bytes() == csv_bytes(rows), f'tampered derived table {name}')
+             if name in ('summary.csv','phase_windows.csv','claims.csv'):
+                 require((Path(results_dir)/name).read_bytes() == csv_bytes(rows), f'tampered frozen export {name}')
+-    publish(Path(results_dir)/'verification.json',canonical(report))
++    root = Path(results_dir)
++    receipt = root/'manifests/evaluation.json'
++    if receipt.exists():
++        from measure.plots import SPECS
++        layers = {record['run']['layer'] for record in records}
++        figures = root/'figures'
++        expected = {(layer, spec[0]) for layer in layers for spec in SPECS}
++        mapping = read(figures/'plot_data.json')['figures']
++        require(len(mapping) == len(expected) and
++                {(entry['layer'], entry['figure']) for entry in mapping} == expected,
++                'completed evaluation figure mapping incomplete')
++        require(read(receipt)['figures'] == 2 * len(expected), 'completed figure count mismatch')
++        for layer, name in expected:
++            for ext in ('png', 'svg'):
++                require((figures/f'{layer}_{name}.{ext}').is_file(), 'missing completed figure')
++    publish(root/'verification.json',canonical(report))

@@ -1,0 +1,14 @@
+--- a/measure/aggregate.py
++++ b/measure/aggregate.py
+@@ -109,7 +109,10 @@
+     for row in recoveries: rg[tuple(row[k] for k in IDENTITY)].append(row)
+     for _,rows in sorted(rg.items()):
+         s = summarize(rows); dist = s.pop('conditional_recovered')
+-        recovery_summary.append(dict(**{k:rows[0][k] for k in (*IDENTITY,'scenario_id')},unit='post requests',**s,**{'conditional_'+k:v for k,v in dist.items()},conditional_unavailable_reason='no recovered runs' if not dist['n'] else '',raw_paths=[r['raw_path'] for r in rows]))
++        evidence_paths = list(dict.fromkeys(
++            path for row in rows for path in (row['raw_path'], row['control_path']) if path
++        ))
++        recovery_summary.append(dict(**{k:rows[0][k] for k in (*IDENTITY,'scenario_id')},unit='post requests',**s,**{'conditional_'+k:v for k,v in dist.items()},conditional_unavailable_reason='no recovered runs' if not dist['n'] else '',raw_paths=evidence_paths))
+     for claim in claims: claim['summary_file'] = 'evaluation/summary.csv'
+     limits = ('DEVELOPMENT ONLY; not research conclusions; ' if report['purpose'] != 'official' else '')+'; '.join(report['limitations'])
+     for i,row in enumerate(paired_summary,1):

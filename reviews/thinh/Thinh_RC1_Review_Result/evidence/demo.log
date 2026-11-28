@@ -1,0 +1,15 @@
+INFO:     Started server process [12912]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:53493 (Press CTRL+C to quit)
+INFO:     Started server process [5380]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:53493 (Press CTRL+C to quit)
+PG 16.15
+{"policy": "lru_all", "expected": "MISS", "status": 200, "header": "MISS", "size": 1024, "body_sha256": "1c2900dd8cbab845bf91e0ec91ca05bbb8916e184e9bf464bc6c67446a822068", "sql_calls": 1}
+{"policy": "lru_all", "expected": "HIT", "status": 200, "header": "HIT", "size": 1024, "body_sha256": "1c2900dd8cbab845bf91e0ec91ca05bbb8916e184e9bf464bc6c67446a822068", "sql_calls": 0}
+{"policy": "lru_all", "expected": "HIT", "status": 200, "header": "HIT", "size": 1024, "body_sha256": "1c2900dd8cbab845bf91e0ec91ca05bbb8916e184e9bf464bc6c67446a822068", "sql_calls": 0}
+{"policy": "lru_twohit", "expected": "MISS", "status": 200, "header": "MISS", "size": 1024, "body_sha256": "1c2900dd8cbab845bf91e0ec91ca05bbb8916e184e9bf464bc6c67446a822068", "sql_calls": 1}
+{"policy": "lru_twohit", "expected": "MISS", "status": 200, "header": "MISS", "size": 1024, "body_sha256": "1c2900dd8cbab845bf91e0ec91ca05bbb8916e184e9bf464bc6c67446a822068", "sql_calls": 1}
+{"policy": "lru_twohit", "expected": "HIT", "status": 200, "header": "HIT", "size": 1024, "body_sha256": "1c2900dd8cbab845bf91e0ec91ca05bbb8916e184e9bf464bc6c67446a822068", "sql_calls": 0}

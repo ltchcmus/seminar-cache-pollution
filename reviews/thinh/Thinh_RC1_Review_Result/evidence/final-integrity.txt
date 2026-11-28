@@ -1,0 +1,5 @@
+Detached HEAD 132ccb00fdb5b8e23de74c6311f6d23aada715b0
+git status --porcelain: empty
+git diff --exit-code: 0
+All 39 matrix dispositions present; unique case IDs and ledger evidence paths checked.
+Archive membership and bytes are rechecked against each extracted-file manifest by the packager.

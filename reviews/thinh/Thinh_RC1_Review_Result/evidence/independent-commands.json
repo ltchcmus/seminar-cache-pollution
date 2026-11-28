@@ -1,0 +1,47 @@
+[
+  {
+    "name": "oracles",
+    "pytest_seconds": 5.604,
+    "exit": 0,
+    "pytest_targets": "tests/test_science.py tests/test_inputs.py",
+    "invocation": "python -m pytest -q -p no:cacheprovider",
+    "scope": "fresh normalized/workload bytes",
+    "results": "evidence/oracles.xml"
+  },
+  {
+    "name": "first-boundaries",
+    "pytest_seconds": 18.413,
+    "exit": 1,
+    "pytest_targets": "tests/test_boundaries.py",
+    "invocation": "python -m pytest -q -p no:cacheprovider",
+    "scope": "first QA harness; three CLI diagnostic assertions failed",
+    "results": "evidence/boundaries.xml"
+  },
+  {
+    "name": "final-boundaries",
+    "pytest_seconds": 25.908,
+    "exit": 0,
+    "pytest_targets": "tests/test_boundaries.py",
+    "invocation": "python -m pytest -q -p no:cacheprovider",
+    "scope": "corrected CLI/API diagnostic checks",
+    "results": "evidence/boundaries-final.xml"
+  },
+  {
+    "name": "tagged-pilot-oracle",
+    "pytest_seconds": 14.63,
+    "exit": 0,
+    "pytest_targets": "tests/test_pilot.py",
+    "invocation": "python -m pytest -q -p no:cacheprovider",
+    "scope": "THINH_PILOT=results/pilot/s7-rc1",
+    "results": "evidence/historical-oracle.xml"
+  },
+  {
+    "name": "tagged-regressions",
+    "pytest_seconds": 108.114,
+    "exit": 1,
+    "pytest_targets": "reproducers/test_publication.py",
+    "invocation": "python -m pytest -q -p no:cacheprovider",
+    "scope": "THINH_PILOT=results/pilot/s7-rc1",
+    "results": "evidence/regressions.xml"
+  }
+]
