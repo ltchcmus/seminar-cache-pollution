@@ -1,0 +1,113 @@
+{
+  "Hau_RC1_Review_Result": {
+    "checksums": 14,
+    "invalid": [],
+    "malformed_rows": [
+      [
+        15,
+        16
+      ]
+    ],
+    "xml": {
+      "unit-core.xml": [
+        {
+          "tests": "412",
+          "failures": "0",
+          "errors": "0",
+          "skipped": "0"
+        }
+      ]
+    }
+  },
+  "Thinh_RC1_Review_Result": {
+    "checksums": 80,
+    "invalid": [],
+    "malformed_rows": [],
+    "xml": {
+      "boundaries-final.xml": [
+        {
+          "tests": "8",
+          "failures": "0",
+          "errors": "0",
+          "skipped": "0"
+        }
+      ],
+      "boundaries.xml": [
+        {
+          "tests": "8",
+          "failures": "3",
+          "errors": "0",
+          "skipped": "0"
+        }
+      ],
+      "fresh-regressions.xml": [
+        {
+          "tests": "2",
+          "failures": "2",
+          "errors": "0",
+          "skipped": "0"
+        }
+      ],
+      "historical-oracle.xml": [
+        {
+          "tests": "13",
+          "failures": "0",
+          "errors": "0",
+          "skipped": "0"
+        }
+      ],
+      "independent-final.xml": [
+        {
+          "tests": "71",
+          "failures": "0",
+          "errors": "0",
+          "skipped": "0"
+        }
+      ],
+      "oracles.xml": [
+        {
+          "tests": "63",
+          "failures": "0",
+          "errors": "0",
+          "skipped": "0"
+        }
+      ],
+      "pilot-oracle.xml": [
+        {
+          "tests": "13",
+          "failures": "0",
+          "errors": "0",
+          "skipped": "0"
+        }
+      ],
+      "regressions.xml": [
+        {
+          "tests": "2",
+          "failures": "2",
+          "errors": "0",
+          "skipped": "0"
+        }
+      ],
+      "suite.xml": [
+        {
+          "tests": "692",
+          "failures": "0",
+          "errors": "0",
+          "skipped": "0"
+        }
+      ]
+    }
+  },
+  "zip": {
+    "entries": 81,
+    "different_members": [],
+    "sha256": "8ec688d9fcd8377656e7fa4b17a819dd6b3cf0dc89e9d9e86b3f9e22cf882024"
+  },
+  "independent_distinct_nodes": {
+    "passing": 84,
+    "failing": 2,
+    "total": 86,
+    "fresh_and_historical_pilot_nodes_identical": true,
+    "fresh_and_historical_regression_nodes_identical": true
+  }
+}

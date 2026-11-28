@@ -1,0 +1,219 @@
+{
+  "paired": [
+    {
+      "claim": "OBS00625",
+      "sample_count": "1",
+      "value": "400.0",
+      "sources": [
+        "raw/db/cluster052-db-c05-s25/lru_all/run_1.json",
+        "raw/db/cluster052-db-c05-s25/lru_twohit/run_1.json"
+      ],
+      "missing_controls": [
+        "raw/db/cluster052-db-c05-s00/lru_all/run_1.json",
+        "raw/db/cluster052-db-c05-s00/lru_twohit/run_1.json"
+      ]
+    },
+    {
+      "claim": "OBS00626",
+      "sample_count": "0",
+      "value": "",
+      "sources": [
+        "raw/db/cluster052-db-c05-s25/lru_all/run_1.json",
+        "raw/db/cluster052-db-c05-s25/lru_twohit/run_1.json"
+      ],
+      "missing_controls": [
+        "raw/db/cluster052-db-c05-s00/lru_all/run_1.json",
+        "raw/db/cluster052-db-c05-s00/lru_twohit/run_1.json"
+      ]
+    },
+    {
+      "claim": "OBS00627",
+      "sample_count": "1",
+      "value": "50.0",
+      "sources": [
+        "raw/db/cluster052-db-c05-s25/lru_all/run_1.json",
+        "raw/db/cluster052-db-c05-s25/lru_twohit/run_1.json"
+      ],
+      "missing_controls": [
+        "raw/db/cluster052-db-c05-s00/lru_all/run_1.json",
+        "raw/db/cluster052-db-c05-s00/lru_twohit/run_1.json"
+      ]
+    },
+    {
+      "claim": "OBS00628",
+      "sample_count": "1",
+      "value": "-50.0",
+      "sources": [
+        "raw/db/cluster052-db-c05-s25/lru_all/run_1.json",
+        "raw/db/cluster052-db-c05-s25/lru_twohit/run_1.json"
+      ],
+      "missing_controls": [
+        "raw/db/cluster052-db-c05-s00/lru_all/run_1.json",
+        "raw/db/cluster052-db-c05-s00/lru_twohit/run_1.json"
+      ]
+    },
+    {
+      "claim": "OBS00953",
+      "sample_count": "1",
+      "value": "-1000.0",
+      "sources": [
+        "raw/sim/cluster052-sim-c05-s25/lru_all/run_1.json",
+        "raw/sim/cluster052-sim-c05-s25/lru_twohit/run_1.json"
+      ],
+      "missing_controls": [
+        "raw/sim/cluster052-sim-c05-s00/lru_all/run_1.json",
+        "raw/sim/cluster052-sim-c05-s00/lru_twohit/run_1.json"
+      ]
+    },
+    {
+      "claim": "OBS00954",
+      "sample_count": "0",
+      "value": "",
+      "sources": [
+        "raw/sim/cluster052-sim-c05-s25/lru_all/run_1.json",
+        "raw/sim/cluster052-sim-c05-s25/lru_twohit/run_1.json"
+      ],
+      "missing_controls": [
+        "raw/sim/cluster052-sim-c05-s00/lru_all/run_1.json",
+        "raw/sim/cluster052-sim-c05-s00/lru_twohit/run_1.json"
+      ]
+    },
+    {
+      "claim": "OBS00955",
+      "sample_count": "1",
+      "value": "-25.0",
+      "sources": [
+        "raw/sim/cluster052-sim-c05-s25/lru_all/run_1.json",
+        "raw/sim/cluster052-sim-c05-s25/lru_twohit/run_1.json"
+      ],
+      "missing_controls": [
+        "raw/sim/cluster052-sim-c05-s00/lru_all/run_1.json",
+        "raw/sim/cluster052-sim-c05-s00/lru_twohit/run_1.json"
+      ]
+    },
+    {
+      "claim": "OBS00956",
+      "sample_count": "1",
+      "value": "25.0",
+      "sources": [
+        "raw/sim/cluster052-sim-c05-s25/lru_all/run_1.json",
+        "raw/sim/cluster052-sim-c05-s25/lru_twohit/run_1.json"
+      ],
+      "missing_controls": [
+        "raw/sim/cluster052-sim-c05-s00/lru_all/run_1.json",
+        "raw/sim/cluster052-sim-c05-s00/lru_twohit/run_1.json"
+      ]
+    }
+  ],
+  "mixed_repeat_oracle": {
+    "total_runs": 3,
+    "recovered_runs": 1,
+    "censored_runs": 1,
+    "unavailable_runs": 1,
+    "recovery_rate": 0.5,
+    "conditional_recovered": {
+      "n_total": 1,
+      "n": 1,
+      "n_missing": 0,
+      "median": 600.0,
+      "minimum": 600,
+      "maximum": 600,
+      "q1": 600.0,
+      "q3": 600.0,
+      "iqr": 0.0,
+      "spread": 0
+    },
+    "denominator": "runs with matched controls"
+  },
+  "zero_self_control": {
+    "recovery_requests": 600,
+    "recovery_censored": false,
+    "censor_limit": 6000,
+    "status": "recovered",
+    "zero_control_windows": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29
+    ],
+    "post_window_hit_rate_gaps_pp": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "reason": "zero control implies trivial zero threshold"
+  },
+  "exact_threshold_count_pairs_checked": 62,
+  "patch_apply_check": {
+    "T-001": {
+      "exit": 0,
+      "stderr": ""
+    },
+    "T-002": {
+      "exit": 0,
+      "stderr": ""
+    }
+  },
+  "core_plan": {
+    "counts": {
+      "sim": 360,
+      "db": 20
+    },
+    "total_runs": 380,
+    "total_requests": 21840000,
+    "config_sha256": "d1a845a230b03d0a0aabe73efcee16f814f70384eec4103b2bdf61f75aa5ff3a"
+  }
+}

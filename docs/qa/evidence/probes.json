@@ -1,0 +1,1573 @@
+{
+  "head": "8c5895848ecdade7a9d7a6cb25a08e291c81d3a5",
+  "source": "RC1-equivalent executable and frozen inputs",
+  "pilot_files_unchanged": 142,
+  "recovery_claims": [
+    {
+      "claim": "OBS00034",
+      "metric": "recovery_requests",
+      "scan": "0",
+      "statistic": "median",
+      "value": "600.0",
+      "sample_count": "1",
+      "paths": [
+        "raw/db/cluster052-db-c05-s00/lru_all/run_1.json"
+      ],
+      "run_ids": [
+        "cluster052-db-c05-s00/lru_all/run_1"
+      ],
+      "missing_controls": [],
+      "missing_control_ids": [],
+      "runs": [
+        {
+          "repeat": "1",
+          "raw_path": "raw/db/cluster052-db-c05-s00/lru_all/run_1.json",
+          "control_path": "raw/db/cluster052-db-c05-s00/lru_all/run_1.json",
+          "status": "recovered",
+          "recovery_requests": "600"
+        }
+      ]
+    },
+    {
+      "claim": "OBS00075",
+      "metric": "recovery_requests",
+      "scan": "0",
+      "statistic": "median",
+      "value": "600.0",
+      "sample_count": "1",
+      "paths": [
+        "raw/db/cluster052-db-c05-s00/lru_twohit/run_1.json"
+      ],
+      "run_ids": [
+        "cluster052-db-c05-s00/lru_twohit/run_1"
+      ],
+      "missing_controls": [],
+      "missing_control_ids": [],
+      "runs": [
+        {
+          "repeat": "1",
+          "raw_path": "raw/db/cluster052-db-c05-s00/lru_twohit/run_1.json",
+          "control_path": "raw/db/cluster052-db-c05-s00/lru_twohit/run_1.json",
+          "status": "recovered",
+          "recovery_requests": "600"
+        }
+      ]
+    },
+    {
+      "claim": "OBS00116",
+      "metric": "recovery_requests",
+      "scan": "0.25",
+      "statistic": "median",
+      "value": "800.0",
+      "sample_count": "1",
+      "paths": [
+        "raw/db/cluster052-db-c05-s25/lru_all/run_1.json"
+      ],
+      "run_ids": [
+        "cluster052-db-c05-s25/lru_all/run_1"
+      ],
+      "missing_controls": [
+        "raw/db/cluster052-db-c05-s00/lru_all/run_1.json"
+      ],
+      "missing_control_ids": [
+        "cluster052-db-c05-s00/lru_all/run_1"
+      ],
+      "runs": [
+        {
+          "repeat": "1",
+          "raw_path": "raw/db/cluster052-db-c05-s25/lru_all/run_1.json",
+          "control_path": "raw/db/cluster052-db-c05-s00/lru_all/run_1.json",
+          "status": "recovered",
+          "recovery_requests": "800"
+        }
+      ]
+    },
+    {
+      "claim": "OBS00157",
+      "metric": "recovery_requests",
+      "scan": "0.25",
+      "statistic": "median",
+      "value": "1200.0",
+      "sample_count": "1",
+      "paths": [
+        "raw/db/cluster052-db-c05-s25/lru_twohit/run_1.json"
+      ],
+      "run_ids": [
+        "cluster052-db-c05-s25/lru_twohit/run_1"
+      ],
+      "missing_controls": [
+        "raw/db/cluster052-db-c05-s00/lru_twohit/run_1.json"
+      ],
+      "missing_control_ids": [
+        "cluster052-db-c05-s00/lru_twohit/run_1"
+      ],
+      "runs": [
+        {
+          "repeat": "1",
+          "raw_path": "raw/db/cluster052-db-c05-s25/lru_twohit/run_1.json",
+          "control_path": "raw/db/cluster052-db-c05-s00/lru_twohit/run_1.json",
+          "status": "recovered",
+          "recovery_requests": "1200"
+        }
+      ]
+    },
+    {
+      "claim": "OBS00198",
+      "metric": "recovery_requests",
+      "scan": "0",
+      "statistic": "median",
+      "value": "3000.0",
+      "sample_count": "1",
+      "paths": [
+        "raw/sim/cluster052-sim-c05-s00/lru_all/run_1.json"
+      ],
+      "run_ids": [
+        "cluster052-sim-c05-s00/lru_all/run_1"
+      ],
+      "missing_controls": [],
+      "missing_control_ids": [],
+      "runs": [
+        {
+          "repeat": "1",
+          "raw_path": "raw/sim/cluster052-sim-c05-s00/lru_all/run_1.json",
+          "control_path": "raw/sim/cluster052-sim-c05-s00/lru_all/run_1.json",
+          "status": "recovered",
+          "recovery_requests": "3000"
+        }
+      ]
+    },
+    {
+      "claim": "OBS00239",
+      "metric": "recovery_requests",
+      "scan": "0",
+      "statistic": "median",
+      "value": "3000.0",
+      "sample_count": "1",
+      "paths": [
+        "raw/sim/cluster052-sim-c05-s00/lru_twohit/run_1.json"
+      ],
+      "run_ids": [
+        "cluster052-sim-c05-s00/lru_twohit/run_1"
+      ],
+      "missing_controls": [],
+      "missing_control_ids": [],
+      "runs": [
+        {
+          "repeat": "1",
+          "raw_path": "raw/sim/cluster052-sim-c05-s00/lru_twohit/run_1.json",
+          "control_path": "raw/sim/cluster052-sim-c05-s00/lru_twohit/run_1.json",
+          "status": "recovered",
+          "recovery_requests": "3000"
+        }
+      ]
+    },
+    {
+      "claim": "OBS00280",
+      "metric": "recovery_requests",
+      "scan": "0.25",
+      "statistic": "median",
+      "value": "4000.0",
+      "sample_count": "1",
+      "paths": [
+        "raw/sim/cluster052-sim-c05-s25/lru_all/run_1.json"
+      ],
+      "run_ids": [
+        "cluster052-sim-c05-s25/lru_all/run_1"
+      ],
+      "missing_controls": [
+        "raw/sim/cluster052-sim-c05-s00/lru_all/run_1.json"
+      ],
+      "missing_control_ids": [
+        "cluster052-sim-c05-s00/lru_all/run_1"
+      ],
+      "runs": [
+        {
+          "repeat": "1",
+          "raw_path": "raw/sim/cluster052-sim-c05-s25/lru_all/run_1.json",
+          "control_path": "raw/sim/cluster052-sim-c05-s00/lru_all/run_1.json",
+          "status": "recovered",
+          "recovery_requests": "4000"
+        }
+      ]
+    },
+    {
+      "claim": "OBS00321",
+      "metric": "recovery_requests",
+      "scan": "0.25",
+      "statistic": "median",
+      "value": "3000.0",
+      "sample_count": "1",
+      "paths": [
+        "raw/sim/cluster052-sim-c05-s25/lru_twohit/run_1.json"
+      ],
+      "run_ids": [
+        "cluster052-sim-c05-s25/lru_twohit/run_1"
+      ],
+      "missing_controls": [
+        "raw/sim/cluster052-sim-c05-s00/lru_twohit/run_1.json"
+      ],
+      "missing_control_ids": [
+        "cluster052-sim-c05-s00/lru_twohit/run_1"
+      ],
+      "runs": [
+        {
+          "repeat": "1",
+          "raw_path": "raw/sim/cluster052-sim-c05-s25/lru_twohit/run_1.json",
+          "control_path": "raw/sim/cluster052-sim-c05-s00/lru_twohit/run_1.json",
+          "status": "recovered",
+          "recovery_requests": "3000"
+        }
+      ]
+    },
+    {
+      "claim": "OBS00985",
+      "metric": "recovered_runs",
+      "scan": "0",
+      "statistic": "matched-control count/rate",
+      "value": "1",
+      "sample_count": "1",
+      "paths": [
+        "raw/db/cluster052-db-c05-s00/lru_all/run_1.json"
+      ],
+      "run_ids": [
+        "cluster052-db-c05-s00/lru_all/run_1"
+      ],
+      "missing_controls": [],
+      "missing_control_ids": [],
+      "runs": [
+        {
+          "repeat": "1",
+          "raw_path": "raw/db/cluster052-db-c05-s00/lru_all/run_1.json",
+          "control_path": "raw/db/cluster052-db-c05-s00/lru_all/run_1.json",
+          "status": "recovered",
+          "recovery_requests": "600"
+        }
+      ]
+    },
+    {
+      "claim": "OBS00986",
+      "metric": "censored_runs",
+      "scan": "0",
+      "statistic": "matched-control count/rate",
+      "value": "0",
+      "sample_count": "1",
+      "paths": [
+        "raw/db/cluster052-db-c05-s00/lru_all/run_1.json"
+      ],
+      "run_ids": [
+        "cluster052-db-c05-s00/lru_all/run_1"
+      ],
+      "missing_controls": [],
+      "missing_control_ids": [],
+      "runs": [
+        {
+          "repeat": "1",
+          "raw_path": "raw/db/cluster052-db-c05-s00/lru_all/run_1.json",
+          "control_path": "raw/db/cluster052-db-c05-s00/lru_all/run_1.json",
+          "status": "recovered",
+          "recovery_requests": "600"
+        }
+      ]
+    },
+    {
+      "claim": "OBS00987",
+      "metric": "unavailable_runs",
+      "scan": "0",
+      "statistic": "matched-control count/rate",
+      "value": "0",
+      "sample_count": "1",
+      "paths": [
+        "raw/db/cluster052-db-c05-s00/lru_all/run_1.json"
+      ],
+      "run_ids": [
+        "cluster052-db-c05-s00/lru_all/run_1"
+      ],
+      "missing_controls": [],
+      "missing_control_ids": [],
+      "runs": [
+        {
+          "repeat": "1",
+          "raw_path": "raw/db/cluster052-db-c05-s00/lru_all/run_1.json",
+          "control_path": "raw/db/cluster052-db-c05-s00/lru_all/run_1.json",
+          "status": "recovered",
+          "recovery_requests": "600"
+        }
+      ]
+    },
+    {
+      "claim": "OBS00988",
+      "metric": "recovery_rate",
+      "scan": "0",
+      "statistic": "matched-control count/rate",
+      "value": "1.0",
+      "sample_count": "1",
+      "paths": [
+        "raw/db/cluster052-db-c05-s00/lru_all/run_1.json"
+      ],
+      "run_ids": [
+        "cluster052-db-c05-s00/lru_all/run_1"
+      ],
+      "missing_controls": [],
+      "missing_control_ids": [],
+      "runs": [
+        {
+          "repeat": "1",
+          "raw_path": "raw/db/cluster052-db-c05-s00/lru_all/run_1.json",
+          "control_path": "raw/db/cluster052-db-c05-s00/lru_all/run_1.json",
+          "status": "recovered",
+          "recovery_requests": "600"
+        }
+      ]
+    },
+    {
+      "claim": "OBS00989",
+      "metric": "conditional_median",
+      "scan": "0",
+      "statistic": "recovered-only median",
+      "value": "600.0",
+      "sample_count": "1",
+      "paths": [
+        "raw/db/cluster052-db-c05-s00/lru_all/run_1.json"
+      ],
+      "run_ids": [
+        "cluster052-db-c05-s00/lru_all/run_1"
+      ],
+      "missing_controls": [],
+      "missing_control_ids": [],
+      "runs": [
+        {
+          "repeat": "1",
+          "raw_path": "raw/db/cluster052-db-c05-s00/lru_all/run_1.json",
+          "control_path": "raw/db/cluster052-db-c05-s00/lru_all/run_1.json",
+          "status": "recovered",
+          "recovery_requests": "600"
+        }
+      ]
+    },
+    {
+      "claim": "OBS00990",
+      "metric": "recovered_runs",
+      "scan": "0",
+      "statistic": "matched-control count/rate",
+      "value": "1",
+      "sample_count": "1",
+      "paths": [
+        "raw/db/cluster052-db-c05-s00/lru_twohit/run_1.json"
+      ],
+      "run_ids": [
+        "cluster052-db-c05-s00/lru_twohit/run_1"
+      ],
+      "missing_controls": [],
+      "missing_control_ids": [],
+      "runs": [
+        {
+          "repeat": "1",
+          "raw_path": "raw/db/cluster052-db-c05-s00/lru_twohit/run_1.json",
+          "control_path": "raw/db/cluster052-db-c05-s00/lru_twohit/run_1.json",
+          "status": "recovered",
+          "recovery_requests": "600"
+        }
+      ]
+    },
+    {
+      "claim": "OBS00991",
+      "metric": "censored_runs",
+      "scan": "0",
+      "statistic": "matched-control count/rate",
+      "value": "0",
+      "sample_count": "1",
+      "paths": [
+        "raw/db/cluster052-db-c05-s00/lru_twohit/run_1.json"
+      ],
+      "run_ids": [
+        "cluster052-db-c05-s00/lru_twohit/run_1"
+      ],
+      "missing_controls": [],
+      "missing_control_ids": [],
+      "runs": [
+        {
+          "repeat": "1",
+          "raw_path": "raw/db/cluster052-db-c05-s00/lru_twohit/run_1.json",
+          "control_path": "raw/db/cluster052-db-c05-s00/lru_twohit/run_1.json",
+          "status": "recovered",
+          "recovery_requests": "600"
+        }
+      ]
+    },
+    {
+      "claim": "OBS00992",
+      "metric": "unavailable_runs",
+      "scan": "0",
+      "statistic": "matched-control count/rate",
+      "value": "0",
+      "sample_count": "1",
+      "paths": [
+        "raw/db/cluster052-db-c05-s00/lru_twohit/run_1.json"
+      ],
+      "run_ids": [
+        "cluster052-db-c05-s00/lru_twohit/run_1"
+      ],
+      "missing_controls": [],
+      "missing_control_ids": [],
+      "runs": [
+        {
+          "repeat": "1",
+          "raw_path": "raw/db/cluster052-db-c05-s00/lru_twohit/run_1.json",
+          "control_path": "raw/db/cluster052-db-c05-s00/lru_twohit/run_1.json",
+          "status": "recovered",
+          "recovery_requests": "600"
+        }
+      ]
+    },
+    {
+      "claim": "OBS00993",
+      "metric": "recovery_rate",
+      "scan": "0",
+      "statistic": "matched-control count/rate",
+      "value": "1.0",
+      "sample_count": "1",
+      "paths": [
+        "raw/db/cluster052-db-c05-s00/lru_twohit/run_1.json"
+      ],
+      "run_ids": [
+        "cluster052-db-c05-s00/lru_twohit/run_1"
+      ],
+      "missing_controls": [],
+      "missing_control_ids": [],
+      "runs": [
+        {
+          "repeat": "1",
+          "raw_path": "raw/db/cluster052-db-c05-s00/lru_twohit/run_1.json",
+          "control_path": "raw/db/cluster052-db-c05-s00/lru_twohit/run_1.json",
+          "status": "recovered",
+          "recovery_requests": "600"
+        }
+      ]
+    },
+    {
+      "claim": "OBS00994",
+      "metric": "conditional_median",
+      "scan": "0",
+      "statistic": "recovered-only median",
+      "value": "600.0",
+      "sample_count": "1",
+      "paths": [
+        "raw/db/cluster052-db-c05-s00/lru_twohit/run_1.json"
+      ],
+      "run_ids": [
+        "cluster052-db-c05-s00/lru_twohit/run_1"
+      ],
+      "missing_controls": [],
+      "missing_control_ids": [],
+      "runs": [
+        {
+          "repeat": "1",
+          "raw_path": "raw/db/cluster052-db-c05-s00/lru_twohit/run_1.json",
+          "control_path": "raw/db/cluster052-db-c05-s00/lru_twohit/run_1.json",
+          "status": "recovered",
+          "recovery_requests": "600"
+        }
+      ]
+    },
+    {
+      "claim": "OBS00995",
+      "metric": "recovered_runs",
+      "scan": "0.25",
+      "statistic": "matched-control count/rate",
+      "value": "1",
+      "sample_count": "1",
+      "paths": [
+        "raw/db/cluster052-db-c05-s25/lru_all/run_1.json"
+      ],
+      "run_ids": [
+        "cluster052-db-c05-s25/lru_all/run_1"
+      ],
+      "missing_controls": [
+        "raw/db/cluster052-db-c05-s00/lru_all/run_1.json"
+      ],
+      "missing_control_ids": [
+        "cluster052-db-c05-s00/lru_all/run_1"
+      ],
+      "runs": [
+        {
+          "repeat": "1",
+          "raw_path": "raw/db/cluster052-db-c05-s25/lru_all/run_1.json",
+          "control_path": "raw/db/cluster052-db-c05-s00/lru_all/run_1.json",
+          "status": "recovered",
+          "recovery_requests": "800"
+        }
+      ]
+    },
+    {
+      "claim": "OBS00996",
+      "metric": "censored_runs",
+      "scan": "0.25",
+      "statistic": "matched-control count/rate",
+      "value": "0",
+      "sample_count": "1",
+      "paths": [
+        "raw/db/cluster052-db-c05-s25/lru_all/run_1.json"
+      ],
+      "run_ids": [
+        "cluster052-db-c05-s25/lru_all/run_1"
+      ],
+      "missing_controls": [
+        "raw/db/cluster052-db-c05-s00/lru_all/run_1.json"
+      ],
+      "missing_control_ids": [
+        "cluster052-db-c05-s00/lru_all/run_1"
+      ],
+      "runs": [
+        {
+          "repeat": "1",
+          "raw_path": "raw/db/cluster052-db-c05-s25/lru_all/run_1.json",
+          "control_path": "raw/db/cluster052-db-c05-s00/lru_all/run_1.json",
+          "status": "recovered",
+          "recovery_requests": "800"
+        }
+      ]
+    },
+    {
+      "claim": "OBS00997",
+      "metric": "unavailable_runs",
+      "scan": "0.25",
+      "statistic": "matched-control count/rate",
+      "value": "0",
+      "sample_count": "1",
+      "paths": [
+        "raw/db/cluster052-db-c05-s25/lru_all/run_1.json"
+      ],
+      "run_ids": [
+        "cluster052-db-c05-s25/lru_all/run_1"
+      ],
+      "missing_controls": [
+        "raw/db/cluster052-db-c05-s00/lru_all/run_1.json"
+      ],
+      "missing_control_ids": [
+        "cluster052-db-c05-s00/lru_all/run_1"
+      ],
+      "runs": [
+        {
+          "repeat": "1",
+          "raw_path": "raw/db/cluster052-db-c05-s25/lru_all/run_1.json",
+          "control_path": "raw/db/cluster052-db-c05-s00/lru_all/run_1.json",
+          "status": "recovered",
+          "recovery_requests": "800"
+        }
+      ]
+    },
+    {
+      "claim": "OBS00998",
+      "metric": "recovery_rate",
+      "scan": "0.25",
+      "statistic": "matched-control count/rate",
+      "value": "1.0",
+      "sample_count": "1",
+      "paths": [
+        "raw/db/cluster052-db-c05-s25/lru_all/run_1.json"
+      ],
+      "run_ids": [
+        "cluster052-db-c05-s25/lru_all/run_1"
+      ],
+      "missing_controls": [
+        "raw/db/cluster052-db-c05-s00/lru_all/run_1.json"
+      ],
+      "missing_control_ids": [
+        "cluster052-db-c05-s00/lru_all/run_1"
+      ],
+      "runs": [
+        {
+          "repeat": "1",
+          "raw_path": "raw/db/cluster052-db-c05-s25/lru_all/run_1.json",
+          "control_path": "raw/db/cluster052-db-c05-s00/lru_all/run_1.json",
+          "status": "recovered",
+          "recovery_requests": "800"
+        }
+      ]
+    },
+    {
+      "claim": "OBS00999",
+      "metric": "conditional_median",
+      "scan": "0.25",
+      "statistic": "recovered-only median",
+      "value": "800.0",
+      "sample_count": "1",
+      "paths": [
+        "raw/db/cluster052-db-c05-s25/lru_all/run_1.json"
+      ],
+      "run_ids": [
+        "cluster052-db-c05-s25/lru_all/run_1"
+      ],
+      "missing_controls": [
+        "raw/db/cluster052-db-c05-s00/lru_all/run_1.json"
+      ],
+      "missing_control_ids": [
+        "cluster052-db-c05-s00/lru_all/run_1"
+      ],
+      "runs": [
+        {
+          "repeat": "1",
+          "raw_path": "raw/db/cluster052-db-c05-s25/lru_all/run_1.json",
+          "control_path": "raw/db/cluster052-db-c05-s00/lru_all/run_1.json",
+          "status": "recovered",
+          "recovery_requests": "800"
+        }
+      ]
+    },
+    {
+      "claim": "OBS01000",
+      "metric": "recovered_runs",
+      "scan": "0.25",
+      "statistic": "matched-control count/rate",
+      "value": "1",
+      "sample_count": "1",
+      "paths": [
+        "raw/db/cluster052-db-c05-s25/lru_twohit/run_1.json"
+      ],
+      "run_ids": [
+        "cluster052-db-c05-s25/lru_twohit/run_1"
+      ],
+      "missing_controls": [
+        "raw/db/cluster052-db-c05-s00/lru_twohit/run_1.json"
+      ],
+      "missing_control_ids": [
+        "cluster052-db-c05-s00/lru_twohit/run_1"
+      ],
+      "runs": [
+        {
+          "repeat": "1",
+          "raw_path": "raw/db/cluster052-db-c05-s25/lru_twohit/run_1.json",
+          "control_path": "raw/db/cluster052-db-c05-s00/lru_twohit/run_1.json",
+          "status": "recovered",
+          "recovery_requests": "1200"
+        }
+      ]
+    },
+    {
+      "claim": "OBS01001",
+      "metric": "censored_runs",
+      "scan": "0.25",
+      "statistic": "matched-control count/rate",
+      "value": "0",
+      "sample_count": "1",
+      "paths": [
+        "raw/db/cluster052-db-c05-s25/lru_twohit/run_1.json"
+      ],
+      "run_ids": [
+        "cluster052-db-c05-s25/lru_twohit/run_1"
+      ],
+      "missing_controls": [
+        "raw/db/cluster052-db-c05-s00/lru_twohit/run_1.json"
+      ],
+      "missing_control_ids": [
+        "cluster052-db-c05-s00/lru_twohit/run_1"
+      ],
+      "runs": [
+        {
+          "repeat": "1",
+          "raw_path": "raw/db/cluster052-db-c05-s25/lru_twohit/run_1.json",
+          "control_path": "raw/db/cluster052-db-c05-s00/lru_twohit/run_1.json",
+          "status": "recovered",
+          "recovery_requests": "1200"
+        }
+      ]
+    },
+    {
+      "claim": "OBS01002",
+      "metric": "unavailable_runs",
+      "scan": "0.25",
+      "statistic": "matched-control count/rate",
+      "value": "0",
+      "sample_count": "1",
+      "paths": [
+        "raw/db/cluster052-db-c05-s25/lru_twohit/run_1.json"
+      ],
+      "run_ids": [
+        "cluster052-db-c05-s25/lru_twohit/run_1"
+      ],
+      "missing_controls": [
+        "raw/db/cluster052-db-c05-s00/lru_twohit/run_1.json"
+      ],
+      "missing_control_ids": [
+        "cluster052-db-c05-s00/lru_twohit/run_1"
+      ],
+      "runs": [
+        {
+          "repeat": "1",
+          "raw_path": "raw/db/cluster052-db-c05-s25/lru_twohit/run_1.json",
+          "control_path": "raw/db/cluster052-db-c05-s00/lru_twohit/run_1.json",
+          "status": "recovered",
+          "recovery_requests": "1200"
+        }
+      ]
+    },
+    {
+      "claim": "OBS01003",
+      "metric": "recovery_rate",
+      "scan": "0.25",
+      "statistic": "matched-control count/rate",
+      "value": "1.0",
+      "sample_count": "1",
+      "paths": [
+        "raw/db/cluster052-db-c05-s25/lru_twohit/run_1.json"
+      ],
+      "run_ids": [
+        "cluster052-db-c05-s25/lru_twohit/run_1"
+      ],
+      "missing_controls": [
+        "raw/db/cluster052-db-c05-s00/lru_twohit/run_1.json"
+      ],
+      "missing_control_ids": [
+        "cluster052-db-c05-s00/lru_twohit/run_1"
+      ],
+      "runs": [
+        {
+          "repeat": "1",
+          "raw_path": "raw/db/cluster052-db-c05-s25/lru_twohit/run_1.json",
+          "control_path": "raw/db/cluster052-db-c05-s00/lru_twohit/run_1.json",
+          "status": "recovered",
+          "recovery_requests": "1200"
+        }
+      ]
+    },
+    {
+      "claim": "OBS01004",
+      "metric": "conditional_median",
+      "scan": "0.25",
+      "statistic": "recovered-only median",
+      "value": "1200.0",
+      "sample_count": "1",
+      "paths": [
+        "raw/db/cluster052-db-c05-s25/lru_twohit/run_1.json"
+      ],
+      "run_ids": [
+        "cluster052-db-c05-s25/lru_twohit/run_1"
+      ],
+      "missing_controls": [
+        "raw/db/cluster052-db-c05-s00/lru_twohit/run_1.json"
+      ],
+      "missing_control_ids": [
+        "cluster052-db-c05-s00/lru_twohit/run_1"
+      ],
+      "runs": [
+        {
+          "repeat": "1",
+          "raw_path": "raw/db/cluster052-db-c05-s25/lru_twohit/run_1.json",
+          "control_path": "raw/db/cluster052-db-c05-s00/lru_twohit/run_1.json",
+          "status": "recovered",
+          "recovery_requests": "1200"
+        }
+      ]
+    },
+    {
+      "claim": "OBS01005",
+      "metric": "recovered_runs",
+      "scan": "0",
+      "statistic": "matched-control count/rate",
+      "value": "1",
+      "sample_count": "1",
+      "paths": [
+        "raw/sim/cluster052-sim-c05-s00/lru_all/run_1.json"
+      ],
+      "run_ids": [
+        "cluster052-sim-c05-s00/lru_all/run_1"
+      ],
+      "missing_controls": [],
+      "missing_control_ids": [],
+      "runs": [
+        {
+          "repeat": "1",
+          "raw_path": "raw/sim/cluster052-sim-c05-s00/lru_all/run_1.json",
+          "control_path": "raw/sim/cluster052-sim-c05-s00/lru_all/run_1.json",
+          "status": "recovered",
+          "recovery_requests": "3000"
+        }
+      ]
+    },
+    {
+      "claim": "OBS01006",
+      "metric": "censored_runs",
+      "scan": "0",
+      "statistic": "matched-control count/rate",
+      "value": "0",
+      "sample_count": "1",
+      "paths": [
+        "raw/sim/cluster052-sim-c05-s00/lru_all/run_1.json"
+      ],
+      "run_ids": [
+        "cluster052-sim-c05-s00/lru_all/run_1"
+      ],
+      "missing_controls": [],
+      "missing_control_ids": [],
+      "runs": [
+        {
+          "repeat": "1",
+          "raw_path": "raw/sim/cluster052-sim-c05-s00/lru_all/run_1.json",
+          "control_path": "raw/sim/cluster052-sim-c05-s00/lru_all/run_1.json",
+          "status": "recovered",
+          "recovery_requests": "3000"
+        }
+      ]
+    },
+    {
+      "claim": "OBS01007",
+      "metric": "unavailable_runs",
+      "scan": "0",
+      "statistic": "matched-control count/rate",
+      "value": "0",
+      "sample_count": "1",
+      "paths": [
+        "raw/sim/cluster052-sim-c05-s00/lru_all/run_1.json"
+      ],
+      "run_ids": [
+        "cluster052-sim-c05-s00/lru_all/run_1"
+      ],
+      "missing_controls": [],
+      "missing_control_ids": [],
+      "runs": [
+        {
+          "repeat": "1",
+          "raw_path": "raw/sim/cluster052-sim-c05-s00/lru_all/run_1.json",
+          "control_path": "raw/sim/cluster052-sim-c05-s00/lru_all/run_1.json",
+          "status": "recovered",
+          "recovery_requests": "3000"
+        }
+      ]
+    },
+    {
+      "claim": "OBS01008",
+      "metric": "recovery_rate",
+      "scan": "0",
+      "statistic": "matched-control count/rate",
+      "value": "1.0",
+      "sample_count": "1",
+      "paths": [
+        "raw/sim/cluster052-sim-c05-s00/lru_all/run_1.json"
+      ],
+      "run_ids": [
+        "cluster052-sim-c05-s00/lru_all/run_1"
+      ],
+      "missing_controls": [],
+      "missing_control_ids": [],
+      "runs": [
+        {
+          "repeat": "1",
+          "raw_path": "raw/sim/cluster052-sim-c05-s00/lru_all/run_1.json",
+          "control_path": "raw/sim/cluster052-sim-c05-s00/lru_all/run_1.json",
+          "status": "recovered",
+          "recovery_requests": "3000"
+        }
+      ]
+    },
+    {
+      "claim": "OBS01009",
+      "metric": "conditional_median",
+      "scan": "0",
+      "statistic": "recovered-only median",
+      "value": "3000.0",
+      "sample_count": "1",
+      "paths": [
+        "raw/sim/cluster052-sim-c05-s00/lru_all/run_1.json"
+      ],
+      "run_ids": [
+        "cluster052-sim-c05-s00/lru_all/run_1"
+      ],
+      "missing_controls": [],
+      "missing_control_ids": [],
+      "runs": [
+        {
+          "repeat": "1",
+          "raw_path": "raw/sim/cluster052-sim-c05-s00/lru_all/run_1.json",
+          "control_path": "raw/sim/cluster052-sim-c05-s00/lru_all/run_1.json",
+          "status": "recovered",
+          "recovery_requests": "3000"
+        }
+      ]
+    },
+    {
+      "claim": "OBS01010",
+      "metric": "recovered_runs",
+      "scan": "0",
+      "statistic": "matched-control count/rate",
+      "value": "1",
+      "sample_count": "1",
+      "paths": [
+        "raw/sim/cluster052-sim-c05-s00/lru_twohit/run_1.json"
+      ],
+      "run_ids": [
+        "cluster052-sim-c05-s00/lru_twohit/run_1"
+      ],
+      "missing_controls": [],
+      "missing_control_ids": [],
+      "runs": [
+        {
+          "repeat": "1",
+          "raw_path": "raw/sim/cluster052-sim-c05-s00/lru_twohit/run_1.json",
+          "control_path": "raw/sim/cluster052-sim-c05-s00/lru_twohit/run_1.json",
+          "status": "recovered",
+          "recovery_requests": "3000"
+        }
+      ]
+    },
+    {
+      "claim": "OBS01011",
+      "metric": "censored_runs",
+      "scan": "0",
+      "statistic": "matched-control count/rate",
+      "value": "0",
+      "sample_count": "1",
+      "paths": [
+        "raw/sim/cluster052-sim-c05-s00/lru_twohit/run_1.json"
+      ],
+      "run_ids": [
+        "cluster052-sim-c05-s00/lru_twohit/run_1"
+      ],
+      "missing_controls": [],
+      "missing_control_ids": [],
+      "runs": [
+        {
+          "repeat": "1",
+          "raw_path": "raw/sim/cluster052-sim-c05-s00/lru_twohit/run_1.json",
+          "control_path": "raw/sim/cluster052-sim-c05-s00/lru_twohit/run_1.json",
+          "status": "recovered",
+          "recovery_requests": "3000"
+        }
+      ]
+    },
+    {
+      "claim": "OBS01012",
+      "metric": "unavailable_runs",
+      "scan": "0",
+      "statistic": "matched-control count/rate",
+      "value": "0",
+      "sample_count": "1",
+      "paths": [
+        "raw/sim/cluster052-sim-c05-s00/lru_twohit/run_1.json"
+      ],
+      "run_ids": [
+        "cluster052-sim-c05-s00/lru_twohit/run_1"
+      ],
+      "missing_controls": [],
+      "missing_control_ids": [],
+      "runs": [
+        {
+          "repeat": "1",
+          "raw_path": "raw/sim/cluster052-sim-c05-s00/lru_twohit/run_1.json",
+          "control_path": "raw/sim/cluster052-sim-c05-s00/lru_twohit/run_1.json",
+          "status": "recovered",
+          "recovery_requests": "3000"
+        }
+      ]
+    },
+    {
+      "claim": "OBS01013",
+      "metric": "recovery_rate",
+      "scan": "0",
+      "statistic": "matched-control count/rate",
+      "value": "1.0",
+      "sample_count": "1",
+      "paths": [
+        "raw/sim/cluster052-sim-c05-s00/lru_twohit/run_1.json"
+      ],
+      "run_ids": [
+        "cluster052-sim-c05-s00/lru_twohit/run_1"
+      ],
+      "missing_controls": [],
+      "missing_control_ids": [],
+      "runs": [
+        {
+          "repeat": "1",
+          "raw_path": "raw/sim/cluster052-sim-c05-s00/lru_twohit/run_1.json",
+          "control_path": "raw/sim/cluster052-sim-c05-s00/lru_twohit/run_1.json",
+          "status": "recovered",
+          "recovery_requests": "3000"
+        }
+      ]
+    },
+    {
+      "claim": "OBS01014",
+      "metric": "conditional_median",
+      "scan": "0",
+      "statistic": "recovered-only median",
+      "value": "3000.0",
+      "sample_count": "1",
+      "paths": [
+        "raw/sim/cluster052-sim-c05-s00/lru_twohit/run_1.json"
+      ],
+      "run_ids": [
+        "cluster052-sim-c05-s00/lru_twohit/run_1"
+      ],
+      "missing_controls": [],
+      "missing_control_ids": [],
+      "runs": [
+        {
+          "repeat": "1",
+          "raw_path": "raw/sim/cluster052-sim-c05-s00/lru_twohit/run_1.json",
+          "control_path": "raw/sim/cluster052-sim-c05-s00/lru_twohit/run_1.json",
+          "status": "recovered",
+          "recovery_requests": "3000"
+        }
+      ]
+    },
+    {
+      "claim": "OBS01015",
+      "metric": "recovered_runs",
+      "scan": "0.25",
+      "statistic": "matched-control count/rate",
+      "value": "1",
+      "sample_count": "1",
+      "paths": [
+        "raw/sim/cluster052-sim-c05-s25/lru_all/run_1.json"
+      ],
+      "run_ids": [
+        "cluster052-sim-c05-s25/lru_all/run_1"
+      ],
+      "missing_controls": [
+        "raw/sim/cluster052-sim-c05-s00/lru_all/run_1.json"
+      ],
+      "missing_control_ids": [
+        "cluster052-sim-c05-s00/lru_all/run_1"
+      ],
+      "runs": [
+        {
+          "repeat": "1",
+          "raw_path": "raw/sim/cluster052-sim-c05-s25/lru_all/run_1.json",
+          "control_path": "raw/sim/cluster052-sim-c05-s00/lru_all/run_1.json",
+          "status": "recovered",
+          "recovery_requests": "4000"
+        }
+      ]
+    },
+    {
+      "claim": "OBS01016",
+      "metric": "censored_runs",
+      "scan": "0.25",
+      "statistic": "matched-control count/rate",
+      "value": "0",
+      "sample_count": "1",
+      "paths": [
+        "raw/sim/cluster052-sim-c05-s25/lru_all/run_1.json"
+      ],
+      "run_ids": [
+        "cluster052-sim-c05-s25/lru_all/run_1"
+      ],
+      "missing_controls": [
+        "raw/sim/cluster052-sim-c05-s00/lru_all/run_1.json"
+      ],
+      "missing_control_ids": [
+        "cluster052-sim-c05-s00/lru_all/run_1"
+      ],
+      "runs": [
+        {
+          "repeat": "1",
+          "raw_path": "raw/sim/cluster052-sim-c05-s25/lru_all/run_1.json",
+          "control_path": "raw/sim/cluster052-sim-c05-s00/lru_all/run_1.json",
+          "status": "recovered",
+          "recovery_requests": "4000"
+        }
+      ]
+    },
+    {
+      "claim": "OBS01017",
+      "metric": "unavailable_runs",
+      "scan": "0.25",
+      "statistic": "matched-control count/rate",
+      "value": "0",
+      "sample_count": "1",
+      "paths": [
+        "raw/sim/cluster052-sim-c05-s25/lru_all/run_1.json"
+      ],
+      "run_ids": [
+        "cluster052-sim-c05-s25/lru_all/run_1"
+      ],
+      "missing_controls": [
+        "raw/sim/cluster052-sim-c05-s00/lru_all/run_1.json"
+      ],
+      "missing_control_ids": [
+        "cluster052-sim-c05-s00/lru_all/run_1"
+      ],
+      "runs": [
+        {
+          "repeat": "1",
+          "raw_path": "raw/sim/cluster052-sim-c05-s25/lru_all/run_1.json",
+          "control_path": "raw/sim/cluster052-sim-c05-s00/lru_all/run_1.json",
+          "status": "recovered",
+          "recovery_requests": "4000"
+        }
+      ]
+    },
+    {
+      "claim": "OBS01018",
+      "metric": "recovery_rate",
+      "scan": "0.25",
+      "statistic": "matched-control count/rate",
+      "value": "1.0",
+      "sample_count": "1",
+      "paths": [
+        "raw/sim/cluster052-sim-c05-s25/lru_all/run_1.json"
+      ],
+      "run_ids": [
+        "cluster052-sim-c05-s25/lru_all/run_1"
+      ],
+      "missing_controls": [
+        "raw/sim/cluster052-sim-c05-s00/lru_all/run_1.json"
+      ],
+      "missing_control_ids": [
+        "cluster052-sim-c05-s00/lru_all/run_1"
+      ],
+      "runs": [
+        {
+          "repeat": "1",
+          "raw_path": "raw/sim/cluster052-sim-c05-s25/lru_all/run_1.json",
+          "control_path": "raw/sim/cluster052-sim-c05-s00/lru_all/run_1.json",
+          "status": "recovered",
+          "recovery_requests": "4000"
+        }
+      ]
+    },
+    {
+      "claim": "OBS01019",
+      "metric": "conditional_median",
+      "scan": "0.25",
+      "statistic": "recovered-only median",
+      "value": "4000.0",
+      "sample_count": "1",
+      "paths": [
+        "raw/sim/cluster052-sim-c05-s25/lru_all/run_1.json"
+      ],
+      "run_ids": [
+        "cluster052-sim-c05-s25/lru_all/run_1"
+      ],
+      "missing_controls": [
+        "raw/sim/cluster052-sim-c05-s00/lru_all/run_1.json"
+      ],
+      "missing_control_ids": [
+        "cluster052-sim-c05-s00/lru_all/run_1"
+      ],
+      "runs": [
+        {
+          "repeat": "1",
+          "raw_path": "raw/sim/cluster052-sim-c05-s25/lru_all/run_1.json",
+          "control_path": "raw/sim/cluster052-sim-c05-s00/lru_all/run_1.json",
+          "status": "recovered",
+          "recovery_requests": "4000"
+        }
+      ]
+    },
+    {
+      "claim": "OBS01020",
+      "metric": "recovered_runs",
+      "scan": "0.25",
+      "statistic": "matched-control count/rate",
+      "value": "1",
+      "sample_count": "1",
+      "paths": [
+        "raw/sim/cluster052-sim-c05-s25/lru_twohit/run_1.json"
+      ],
+      "run_ids": [
+        "cluster052-sim-c05-s25/lru_twohit/run_1"
+      ],
+      "missing_controls": [
+        "raw/sim/cluster052-sim-c05-s00/lru_twohit/run_1.json"
+      ],
+      "missing_control_ids": [
+        "cluster052-sim-c05-s00/lru_twohit/run_1"
+      ],
+      "runs": [
+        {
+          "repeat": "1",
+          "raw_path": "raw/sim/cluster052-sim-c05-s25/lru_twohit/run_1.json",
+          "control_path": "raw/sim/cluster052-sim-c05-s00/lru_twohit/run_1.json",
+          "status": "recovered",
+          "recovery_requests": "3000"
+        }
+      ]
+    },
+    {
+      "claim": "OBS01021",
+      "metric": "censored_runs",
+      "scan": "0.25",
+      "statistic": "matched-control count/rate",
+      "value": "0",
+      "sample_count": "1",
+      "paths": [
+        "raw/sim/cluster052-sim-c05-s25/lru_twohit/run_1.json"
+      ],
+      "run_ids": [
+        "cluster052-sim-c05-s25/lru_twohit/run_1"
+      ],
+      "missing_controls": [
+        "raw/sim/cluster052-sim-c05-s00/lru_twohit/run_1.json"
+      ],
+      "missing_control_ids": [
+        "cluster052-sim-c05-s00/lru_twohit/run_1"
+      ],
+      "runs": [
+        {
+          "repeat": "1",
+          "raw_path": "raw/sim/cluster052-sim-c05-s25/lru_twohit/run_1.json",
+          "control_path": "raw/sim/cluster052-sim-c05-s00/lru_twohit/run_1.json",
+          "status": "recovered",
+          "recovery_requests": "3000"
+        }
+      ]
+    },
+    {
+      "claim": "OBS01022",
+      "metric": "unavailable_runs",
+      "scan": "0.25",
+      "statistic": "matched-control count/rate",
+      "value": "0",
+      "sample_count": "1",
+      "paths": [
+        "raw/sim/cluster052-sim-c05-s25/lru_twohit/run_1.json"
+      ],
+      "run_ids": [
+        "cluster052-sim-c05-s25/lru_twohit/run_1"
+      ],
+      "missing_controls": [
+        "raw/sim/cluster052-sim-c05-s00/lru_twohit/run_1.json"
+      ],
+      "missing_control_ids": [
+        "cluster052-sim-c05-s00/lru_twohit/run_1"
+      ],
+      "runs": [
+        {
+          "repeat": "1",
+          "raw_path": "raw/sim/cluster052-sim-c05-s25/lru_twohit/run_1.json",
+          "control_path": "raw/sim/cluster052-sim-c05-s00/lru_twohit/run_1.json",
+          "status": "recovered",
+          "recovery_requests": "3000"
+        }
+      ]
+    },
+    {
+      "claim": "OBS01023",
+      "metric": "recovery_rate",
+      "scan": "0.25",
+      "statistic": "matched-control count/rate",
+      "value": "1.0",
+      "sample_count": "1",
+      "paths": [
+        "raw/sim/cluster052-sim-c05-s25/lru_twohit/run_1.json"
+      ],
+      "run_ids": [
+        "cluster052-sim-c05-s25/lru_twohit/run_1"
+      ],
+      "missing_controls": [
+        "raw/sim/cluster052-sim-c05-s00/lru_twohit/run_1.json"
+      ],
+      "missing_control_ids": [
+        "cluster052-sim-c05-s00/lru_twohit/run_1"
+      ],
+      "runs": [
+        {
+          "repeat": "1",
+          "raw_path": "raw/sim/cluster052-sim-c05-s25/lru_twohit/run_1.json",
+          "control_path": "raw/sim/cluster052-sim-c05-s00/lru_twohit/run_1.json",
+          "status": "recovered",
+          "recovery_requests": "3000"
+        }
+      ]
+    },
+    {
+      "claim": "OBS01024",
+      "metric": "conditional_median",
+      "scan": "0.25",
+      "statistic": "recovered-only median",
+      "value": "3000.0",
+      "sample_count": "1",
+      "paths": [
+        "raw/sim/cluster052-sim-c05-s25/lru_twohit/run_1.json"
+      ],
+      "run_ids": [
+        "cluster052-sim-c05-s25/lru_twohit/run_1"
+      ],
+      "missing_controls": [
+        "raw/sim/cluster052-sim-c05-s00/lru_twohit/run_1.json"
+      ],
+      "missing_control_ids": [
+        "cluster052-sim-c05-s00/lru_twohit/run_1"
+      ],
+      "runs": [
+        {
+          "repeat": "1",
+          "raw_path": "raw/sim/cluster052-sim-c05-s25/lru_twohit/run_1.json",
+          "control_path": "raw/sim/cluster052-sim-c05-s00/lru_twohit/run_1.json",
+          "status": "recovered",
+          "recovery_requests": "3000"
+        }
+      ]
+    }
+  ],
+  "verification_cases": [
+    {
+      "case": "baseline",
+      "argv": [
+        "C:\\Users\\ACER\\Desktop\\University\\web\\proposal\\SEMINAR_F4\\seminar-cache-pollution\\.venv\\Scripts\\python.exe",
+        "-m",
+        "measure",
+        "verify",
+        "--results",
+        "data\\s7-development\\f11\\probes-01\\baseline",
+        "--profile",
+        "development"
+      ],
+      "exit": 0,
+      "seconds": 66.12,
+      "stdout": "{\"status\": \"verified_development\", \"profile\": \"development\", \"declared_profile\": \"pilot-paired\", \"verified_runs\": 8, \"expected_runs\": 8, \"official_core_pass\": false}",
+      "stderr": ""
+    },
+    {
+      "case": "missing_mapping",
+      "argv": [
+        "C:\\Users\\ACER\\Desktop\\University\\web\\proposal\\SEMINAR_F4\\seminar-cache-pollution\\.venv\\Scripts\\python.exe",
+        "-m",
+        "measure",
+        "verify",
+        "--results",
+        "data\\s7-development\\f11\\probes-01\\missing_mapping",
+        "--profile",
+        "development"
+      ],
+      "exit": 0,
+      "seconds": 66.14,
+      "stdout": "{\"status\": \"verified_development\", \"profile\": \"development\", \"declared_profile\": \"pilot-paired\", \"verified_runs\": 8, \"expected_runs\": 8, \"official_core_pass\": false}",
+      "stderr": ""
+    },
+    {
+      "case": "missing_png",
+      "argv": [
+        "C:\\Users\\ACER\\Desktop\\University\\web\\proposal\\SEMINAR_F4\\seminar-cache-pollution\\.venv\\Scripts\\python.exe",
+        "-m",
+        "measure",
+        "verify",
+        "--results",
+        "data\\s7-development\\f11\\probes-01\\missing_png",
+        "--profile",
+        "development"
+      ],
+      "exit": 0,
+      "seconds": 65.83,
+      "stdout": "{\"status\": \"verified_development\", \"profile\": \"development\", \"declared_profile\": \"pilot-paired\", \"verified_runs\": 8, \"expected_runs\": 8, \"official_core_pass\": false}",
+      "stderr": ""
+    },
+    {
+      "case": "missing_svg",
+      "argv": [
+        "C:\\Users\\ACER\\Desktop\\University\\web\\proposal\\SEMINAR_F4\\seminar-cache-pollution\\.venv\\Scripts\\python.exe",
+        "-m",
+        "measure",
+        "verify",
+        "--results",
+        "data\\s7-development\\f11\\probes-01\\missing_svg",
+        "--profile",
+        "development"
+      ],
+      "exit": 0,
+      "seconds": 66.59,
+      "stdout": "{\"status\": \"verified_development\", \"profile\": \"development\", \"declared_profile\": \"pilot-paired\", \"verified_runs\": 8, \"expected_runs\": 8, \"official_core_pass\": false}",
+      "stderr": ""
+    },
+    {
+      "case": "missing_receipt",
+      "argv": [
+        "C:\\Users\\ACER\\Desktop\\University\\web\\proposal\\SEMINAR_F4\\seminar-cache-pollution\\.venv\\Scripts\\python.exe",
+        "-m",
+        "measure",
+        "verify",
+        "--results",
+        "data\\s7-development\\f11\\probes-01\\missing_receipt",
+        "--profile",
+        "development"
+      ],
+      "exit": 0,
+      "seconds": 76.7,
+      "stdout": "{\"status\": \"verified_development\", \"profile\": \"development\", \"declared_profile\": \"pilot-paired\", \"verified_runs\": 8, \"expected_runs\": 8, \"official_core_pass\": false}",
+      "stderr": ""
+    },
+    {
+      "case": "duplicate_mapping",
+      "argv": [
+        "C:\\Users\\ACER\\Desktop\\University\\web\\proposal\\SEMINAR_F4\\seminar-cache-pollution\\.venv\\Scripts\\python.exe",
+        "-m",
+        "measure",
+        "verify",
+        "--results",
+        "data\\s7-development\\f11\\probes-01\\duplicate_mapping",
+        "--profile",
+        "development"
+      ],
+      "exit": 0,
+      "seconds": 76.91,
+      "stdout": "{\"status\": \"verified_development\", \"profile\": \"development\", \"declared_profile\": \"pilot-paired\", \"verified_runs\": 8, \"expected_runs\": 8, \"official_core_pass\": false}",
+      "stderr": ""
+    },
+    {
+      "case": "wrong_name",
+      "argv": [
+        "C:\\Users\\ACER\\Desktop\\University\\web\\proposal\\SEMINAR_F4\\seminar-cache-pollution\\.venv\\Scripts\\python.exe",
+        "-m",
+        "measure",
+        "verify",
+        "--results",
+        "data\\s7-development\\f11\\probes-01\\wrong_name",
+        "--profile",
+        "development"
+      ],
+      "exit": 0,
+      "seconds": 76.27,
+      "stdout": "{\"status\": \"verified_development\", \"profile\": \"development\", \"declared_profile\": \"pilot-paired\", \"verified_runs\": 8, \"expected_runs\": 8, \"official_core_pass\": false}",
+      "stderr": ""
+    },
+    {
+      "case": "wrong_layer",
+      "argv": [
+        "C:\\Users\\ACER\\Desktop\\University\\web\\proposal\\SEMINAR_F4\\seminar-cache-pollution\\.venv\\Scripts\\python.exe",
+        "-m",
+        "measure",
+        "verify",
+        "--results",
+        "data\\s7-development\\f11\\probes-01\\wrong_layer",
+        "--profile",
+        "development"
+      ],
+      "exit": 0,
+      "seconds": 76.2,
+      "stdout": "{\"status\": \"verified_development\", \"profile\": \"development\", \"declared_profile\": \"pilot-paired\", \"verified_runs\": 8, \"expected_runs\": 8, \"official_core_pass\": false}",
+      "stderr": ""
+    },
+    {
+      "case": "modified_values",
+      "argv": [
+        "C:\\Users\\ACER\\Desktop\\University\\web\\proposal\\SEMINAR_F4\\seminar-cache-pollution\\.venv\\Scripts\\python.exe",
+        "-m",
+        "measure",
+        "verify",
+        "--results",
+        "data\\s7-development\\f11\\probes-01\\modified_values",
+        "--profile",
+        "development"
+      ],
+      "exit": 0,
+      "seconds": 72.02,
+      "stdout": "{\"status\": \"verified_development\", \"profile\": \"development\", \"declared_profile\": \"pilot-paired\", \"verified_runs\": 8, \"expected_runs\": 8, \"official_core_pass\": false}",
+      "stderr": ""
+    },
+    {
+      "case": "corrupt_png",
+      "argv": [
+        "C:\\Users\\ACER\\Desktop\\University\\web\\proposal\\SEMINAR_F4\\seminar-cache-pollution\\.venv\\Scripts\\python.exe",
+        "-m",
+        "measure",
+        "verify",
+        "--results",
+        "data\\s7-development\\f11\\probes-01\\corrupt_png",
+        "--profile",
+        "development"
+      ],
+      "exit": 0,
+      "seconds": 71.31,
+      "stdout": "{\"status\": \"verified_development\", \"profile\": \"development\", \"declared_profile\": \"pilot-paired\", \"verified_runs\": 8, \"expected_runs\": 8, \"official_core_pass\": false}",
+      "stderr": ""
+    },
+    {
+      "case": "broken_claim",
+      "argv": [
+        "C:\\Users\\ACER\\Desktop\\University\\web\\proposal\\SEMINAR_F4\\seminar-cache-pollution\\.venv\\Scripts\\python.exe",
+        "-m",
+        "measure",
+        "verify",
+        "--results",
+        "data\\s7-development\\f11\\probes-01\\broken_claim",
+        "--profile",
+        "development"
+      ],
+      "exit": 1,
+      "seconds": 70.98,
+      "stdout": "",
+      "stderr": "Execution failed (ValueError); preserve evidence and inspect the documented checks."
+    },
+    {
+      "case": "stale_table",
+      "argv": [
+        "C:\\Users\\ACER\\Desktop\\University\\web\\proposal\\SEMINAR_F4\\seminar-cache-pollution\\.venv\\Scripts\\python.exe",
+        "-m",
+        "measure",
+        "verify",
+        "--results",
+        "data\\s7-development\\f11\\probes-01\\stale_table",
+        "--profile",
+        "development"
+      ],
+      "exit": 1,
+      "seconds": 71.31,
+      "stdout": "",
+      "stderr": "Execution failed (ValueError); preserve evidence and inspect the documented checks."
+    },
+    {
+      "case": "invalid_raw_digest",
+      "argv": [
+        "C:\\Users\\ACER\\Desktop\\University\\web\\proposal\\SEMINAR_F4\\seminar-cache-pollution\\.venv\\Scripts\\python.exe",
+        "-m",
+        "measure",
+        "verify",
+        "--results",
+        "data\\s7-development\\f11\\probes-01\\invalid_raw_digest",
+        "--profile",
+        "development"
+      ],
+      "exit": 1,
+      "seconds": 0.92,
+      "stdout": "",
+      "stderr": "Execution failed (ValueError); preserve evidence and inspect the documented checks."
+    },
+    {
+      "case": "invalid_receipt_digest",
+      "argv": [
+        "C:\\Users\\ACER\\Desktop\\University\\web\\proposal\\SEMINAR_F4\\seminar-cache-pollution\\.venv\\Scripts\\python.exe",
+        "-m",
+        "measure",
+        "verify",
+        "--results",
+        "data\\s7-development\\f11\\probes-01\\invalid_receipt_digest",
+        "--profile",
+        "development"
+      ],
+      "exit": 0,
+      "seconds": 120.89,
+      "stdout": "{\"status\": \"verified_development\", \"profile\": \"development\", \"declared_profile\": \"pilot-paired\", \"verified_runs\": 8, \"expected_runs\": 8, \"official_core_pass\": false}",
+      "stderr": ""
+    },
+    {
+      "case": "removed_derivatives",
+      "argv": [
+        "C:\\Users\\ACER\\Desktop\\University\\web\\proposal\\SEMINAR_F4\\seminar-cache-pollution\\.venv\\Scripts\\python.exe",
+        "-m",
+        "measure",
+        "verify",
+        "--results",
+        "data\\s7-development\\f11\\probes-01\\removed_derivatives",
+        "--profile",
+        "development"
+      ],
+      "exit": 0,
+      "seconds": 121.38,
+      "stdout": "{\"status\": \"verified_development\", \"profile\": \"development\", \"declared_profile\": \"pilot-paired\", \"verified_runs\": 8, \"expected_runs\": 8, \"official_core_pass\": false}",
+      "stderr": ""
+    },
+    {
+      "case": "explicit_raw_inspect",
+      "argv": [
+        "C:\\Users\\ACER\\Desktop\\University\\web\\proposal\\SEMINAR_F4\\seminar-cache-pollution\\.venv\\Scripts\\python.exe",
+        "-c",
+        "import sys,json;from measure.verify import inspect;_,report=inspect(sys.argv[1],profile='development');print(json.dumps({k:report[k] for k in ('status','verified_runs','official_core_pass')}))",
+        "data\\s7-development\\f11\\probes-01\\explicit_raw_inspect"
+      ],
+      "exit": 0,
+      "seconds": 45.41,
+      "stdout": "{\"status\": \"verified_development\", \"verified_runs\": 8, \"official_core_pass\": false}",
+      "stderr": ""
+    }
+  ]
+}
