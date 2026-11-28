@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "C:\\Users\\ACER\\Desktop\\University\\web\\proposal\\SEMINAR_F4\\s7-fresh-rc\\.venv\\Scripts\\python.exe",
+    "-m",
+    "pip",
+    "--isolated",
+    "install",
+    "-r",
+    "requirements.lock"
+  ],
+  "exit_code": 0,
+  "source": "independent --no-local clone; empty new venv; pip isolated public index"
+}

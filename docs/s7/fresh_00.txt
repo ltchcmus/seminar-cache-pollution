@@ -1,0 +1,16 @@
+Obtaining file:///C:/Users/ACER/Desktop/University/web/proposal/SEMINAR_F4/s7-fresh-rc
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: seminar-cache-pollution
+  Building editable for seminar-cache-pollution (pyproject.toml): started
+  Building editable for seminar-cache-pollution (pyproject.toml): finished with status 'done'
+  Created wheel for seminar-cache-pollution: filename=seminar_cache_pollution-0.0.0-0.editable-py3-none-any.whl size=3126 sha256=4f7c4df93dbbf060b69f6d349e0ddedb43b9fbf78161d259a9eeb61fb718a361
+  Stored in directory: C:\Users\ACER\AppData\Local\Temp\pip-ephem-wheel-cache-73axu7a_\wheels\ff\ae\89\55ed6af13e2ebdf9b9c86d1a6319dfd20fc787258ca8ec7afc
+Successfully built seminar-cache-pollution
+Installing collected packages: seminar-cache-pollution
+Successfully installed seminar-cache-pollution-0.0.0
+
+[notice] A new release of pip is available: 24.2 -> 26.3
+[notice] To update, run: C:\Users\ACER\Desktop\University\web\proposal\SEMINAR_F4\s7-fresh-rc\.venv\Scripts\python.exe -m pip install --upgrade pip

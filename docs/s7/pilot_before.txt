@@ -1,0 +1,47 @@
+FF                                                                       [100%]
+================================== FAILURES ===================================
+_______________ test_s7_pilot_contains_both_controls_and_pairs ________________
+
+    def test_s7_pilot_contains_both_controls_and_pairs():
+>       plan, descriptors=load_plan(REPO/'data','pilot-paired')
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_release_integration.py:11:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+measure\runner.py:34: in load_plan
+    return expand(configuration(), descriptors, profile), {d["scenario_id"]: d for d in descriptors}
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+config = {'schema_version': 2, 'status': 'scientific_contract_frozen_execution_freeze_pending_s7', 'seed': 20261127, 'repeats': 5, ...}
+descriptors = [{'ablation_id': None, 'actual_scan_fraction': 0.0, 'base_working_set_bytes': 29332513, 'budget_bytes': 293325, ...}, ...blation_id': None, 'actual_scan_fraction': 0.1, 'base_working_set_bytes': 29332513, 'budget_bytes': 1466625, ...}, ...]
+profile = 'pilot-paired'
+
+    def expand(config, descriptors, profile="core"):
+        if profile not in ("core", "sim-only", "development", "pilot"):
+>           raise ValueError("invalid execution profile")
+E           ValueError: invalid execution profile
+
+measure\planning.py:13: ValueError
+_____________________ test_pilot_dry_run_cli_is_read_only _____________________
+
+tmp_path = WindowsPath('C:/Users/ACER/AppData/Local/Temp/pytest-of-ACER/pytest-34/test_pilot_dry_run_cli_is_read0')
+
+    def test_pilot_dry_run_cli_is_read_only(tmp_path):
+        p=subprocess.run([sys.executable,'-m','measure','reproduce','--profile','pilot-paired','--dry-run'],cwd=REPO,capture_output=True,text=True)
+>       assert p.returncode==0,p.stderr
+E       AssertionError: usage: python -m measure reproduce [-h]
+E                                            [--profile {core,sim-only,development,pilot}]
+E                                            [--output OUTPUT] [--data-dir DATA_DIR]
+E                                            [--offline] [--dry-run]
+E                                            [--purpose {development,pilot,official}]
+E         python -m measure reproduce: error: argument --profile: invalid choice: 'pilot-paired' (choose from 'core', 'sim-only', 'development', 'pilot')
+E
+E       assert 2 == 0
+E        +  where 2 = CompletedProcess(args=['C:\\Users\\ACER\\Desktop\\University\\web\\proposal\\SEMINAR_F4\\seminar-cache-pollution\\.ven... error: argument --profile: invalid choice: 'pilot-paired' (choose from 'core', 'sim-only', 'development', 'pilot')\n").returncode
+
+tests\test_release_integration.py:25: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_release_integration.py::test_s7_pilot_contains_both_controls_and_pairs
+FAILED tests/test_release_integration.py::test_pilot_dry_run_cli_is_read_only
+2 failed in 1.46s

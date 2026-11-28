@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "starting_sha": "88a92dd73cde6aa952f824354d8bf376835f0adb",
+  "frozen_artifacts_unchanged": [
+    "docs/CONTRACT.md",
+    "docs/EXPERIMENT_PROTOCOL.md",
+    "docs/CONTRACT_AUDIT.md",
+    "docs/CONTRACT_DECISIONS.md",
+    "docs/SCHEMA.md",
+    "docs/schemas/contract.schema.json",
+    "measure/scenarios.json"
+  ],
+  "unchanged": "S1–S6 production cache/data/HTTP/driver source, data manifest/index, pins and fixtures",
+  "changed_baseline_test_files": [
+    "tests/test_service_integration.py"
+  ],
+  "reason": "Use current interpreter for portable test setup; no test case removed",
+  "published_files": 412,
+  "stored_bytes": 16445001,
+  "logical_bytes_scanned": 47315724,
+  "compressed_files_scanned": 8,
+  "largest_file": [
+    925178,
+    "docs/s6/development/sim/claims.csv"
+  ],
+  "secret_findings": []
+}

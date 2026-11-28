@@ -1,0 +1,9 @@
+{
+  "source_sha": "b64cc59250748c1524e519329b2d219ac9036bac",
+  "fresh_clone_head": "b64cc59250748c1524e519329b2d219ac9036bac",
+  "fresh_tree": "clean",
+  "clone_method": "--no-local; no alternates; origin reset to public URL",
+  "project": "cachepol-s7-pilot-b64cc592",
+  "port": 55438,
+  "new_volume_asserted": true
+}

@@ -1,0 +1,1 @@
+{"qa_extension": "pg_stat_statements", "schema": "items(key text PRIMARY KEY,payload bytea)"}

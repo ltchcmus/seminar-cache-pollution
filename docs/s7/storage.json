@@ -1,0 +1,36 @@
+{
+  "purpose": "S7 pilot packaging prototype, not final submission",
+  "layers": {
+    "sim": {
+      "stored_bytes": 28103398,
+      "logical_bytes": 530362145,
+      "gzip_bytes": 26434331,
+      "metadata_bytes": 1669067
+    },
+    "db": {
+      "stored_bytes": 6189780,
+      "logical_bytes": 37054058,
+      "gzip_bytes": 5034391,
+      "metadata_bytes": 1155389
+    }
+  },
+  "raw_unique_content_bytes": 33186511,
+  "largest_raw_file_bytes": 5394522,
+  "temporary_files": [],
+  "git_bytes": 5593364,
+  "archive_bytes": 60873368,
+  "archive_sha256": "7473f116d350ffde704aaad63f28f78af82e80cad0b44b2331f70a55066d39ae",
+  "archive_members": 620,
+  "archive_roundtrip": "all members SHA256 and CRC pass; .git included; .env/venv excluded",
+  "archive_elapsed_s": 4.530328700086102,
+  "free_disk_bytes": 85831548928,
+  "official_reference_stored_bytes": 2496002725,
+  "required_free_disk_bytes": 20000000000,
+  "official_zip_conservative_bytes": 5200000000,
+  "official_git_conservative_bytes": 2600000000,
+  "forecast_limit": "S5 2.50GB is already gzip1; pilot cannot establish every trace/capacity/LFU size. Git may share identical blobs without deleting execution paths.",
+  "github_file_block_MiB": 100,
+  "github_push_limit_GiB": 2,
+  "push_batch_ceiling_MiB": 512,
+  "classroom_upload_limit": "NOT VERIFIED: latest authenticated Classroom announcement unavailable"
+}

@@ -1,0 +1,8 @@
+{
+  "samples": 1024,
+  "sampling_seconds": 0.5,
+  "start_free_bytes": 85955719168,
+  "minimum_free_bytes": 85831540736,
+  "observed_peak_host_disk_delta_bytes": 124178432,
+  "scope": "Host-wide free-space delta during full pilot/parity/evaluation/ZIP; OS activity may contribute; no full logical logs materialized"
+}

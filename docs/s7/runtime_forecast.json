@@ -1,0 +1,62 @@
+{
+  "reader_timings": [
+    {
+      "layer": "db",
+      "scenario_id": "cluster052-db-c05-s00",
+      "policy": "lru_all",
+      "reader_audit_s": 0.5279937000013888
+    },
+    {
+      "layer": "db",
+      "scenario_id": "cluster052-db-c05-s00",
+      "policy": "lru_twohit",
+      "reader_audit_s": 0.6075609000399709
+    },
+    {
+      "layer": "db",
+      "scenario_id": "cluster052-db-c05-s25",
+      "policy": "lru_all",
+      "reader_audit_s": 0.5457312000216916
+    },
+    {
+      "layer": "db",
+      "scenario_id": "cluster052-db-c05-s25",
+      "policy": "lru_twohit",
+      "reader_audit_s": 0.5388926999876276
+    },
+    {
+      "layer": "sim",
+      "scenario_id": "cluster052-sim-c05-s00",
+      "policy": "lru_all",
+      "reader_audit_s": 4.161061400081962
+    },
+    {
+      "layer": "sim",
+      "scenario_id": "cluster052-sim-c05-s00",
+      "policy": "lru_twohit",
+      "reader_audit_s": 4.2413734999718145
+    },
+    {
+      "layer": "sim",
+      "scenario_id": "cluster052-sim-c05-s25",
+      "policy": "lru_all",
+      "reader_audit_s": 4.666947000077926
+    },
+    {
+      "layer": "sim",
+      "scenario_id": "cluster052-sim-c05-s25",
+      "policy": "lru_twohit",
+      "reader_audit_s": 4.502078399993479
+    }
+  ],
+  "pilot_raw_operational_seconds": {
+    "sim": 30.825595,
+    "db": 264.578661
+  },
+  "core_execution_forecast_seconds": 4097.196855,
+  "core_three_pass_reader_forecast_seconds": 4777.596958534559,
+  "core_execution_plus_audit_forecast_minutes": 147.913230225576,
+  "core_stored_bytes_mean_pilot_projection": 2560254720,
+  "reference_s5_stored_bytes": 2496002725,
+  "forecast_limitations": "One host,4 primary medium-capacity cases/layer,n1. No secondary-trace/capacity/LFU timing coverage; UTC receipt intervals operational only. Prepare/image pull/plot expansion and variance add overhead. CLI aggregate has4 raw passes, verify CLI2; default reproduce3. Not a confidence interval or official outcome."
+}

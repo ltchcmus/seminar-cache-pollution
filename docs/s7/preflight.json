@@ -1,0 +1,47 @@
+{
+  "starting_sha": "88a92dd73cde6aa952f824354d8bf376835f0adb",
+  "feature_remote": "88a92dd73cde6aa952f824354d8bf376835f0adb",
+  "main_sha": "70fa2f0452de932a786d9eeeb71fe71dceb4acbf",
+  "remote_main_sha": "70fa2f0452de932a786d9eeeb71fe71dceb4acbf",
+  "stage_ancestry": [
+    {
+      "sha": "f78506f10e9b90dc57f0d8fcddbb04e7902cf878",
+      "ancestor_exit": 0
+    },
+    {
+      "sha": "de783f424ad77dca3011681bfb50f34b661ed413",
+      "ancestor_exit": 0
+    },
+    {
+      "sha": "70fa2f0452de932a786d9eeeb71fe71dceb4acbf",
+      "ancestor_exit": 0
+    },
+    {
+      "sha": "497954284e20c521311525876315fbba2621ab93",
+      "ancestor_exit": 0
+    },
+    {
+      "sha": "acc9f52e2997454698ba7a4bcafc98ac4114dc2c",
+      "ancestor_exit": 0
+    },
+    {
+      "sha": "847b6723751886ca638bed576a673b10fa15d2df",
+      "ancestor_exit": 0
+    },
+    {
+      "sha": "79395718399a4a2d7890fa07881b3a5ae56c4084",
+      "ancestor_exit": 0
+    },
+    {
+      "sha": "67996078eb4130c51961477a48d99208efac4dd0",
+      "ancestor_exit": 0
+    },
+    {
+      "sha": "88a92dd73cde6aa952f824354d8bf376835f0adb",
+      "ancestor_exit": 0
+    }
+  ],
+  "rc_tag_preexisting": false,
+  "source_state": "initially clean at start; S7 changes now in progress",
+  "linux": "Only docker-desktop WSL appliance exists; Linux Python test environment NOT RUN"
+}
