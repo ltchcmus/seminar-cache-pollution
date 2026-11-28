@@ -34,11 +34,22 @@ def load_plan(data_dir, profile):
     return expand(configuration(), descriptors, profile), {d["scenario_id"]: d for d in descriptors}
 
 
+class DockerSetupError(RuntimeError):
+    """Safe setup guidance suitable for CLI output."""
+
+
 def postgres_up():
     if not (REPO/".env").exists():
         subprocess.run([os.sys.executable, "scripts/local_db.py", "init-env"], cwd=REPO, check=True, capture_output=True)
-    subprocess.run(["docker", "compose", "config", "--quiet"], cwd=REPO, check=True, capture_output=True)
-    subprocess.run(["docker", "compose", "up", "-d", "--wait", "postgres"], cwd=REPO, check=True, capture_output=True)
+    for args, message in (
+        (["info", "--format", "{{.ServerVersion}}"], "Docker Engine unavailable. Start Docker Desktop and check docker context show and docker info."),
+        (["compose", "config", "--quiet"], "Compose configuration invalid. Check docker compose config --quiet and the local database settings."),
+        (["compose", "up", "-d", "--wait", "postgres"], "PostgreSQL startup failed. Check the isolated project with docker compose ps and docker compose logs postgres."),
+    ):
+        try:
+            subprocess.run(["docker", *args], cwd=REPO, check=True, capture_output=True)
+        except (OSError, subprocess.CalledProcessError) as error:
+            raise DockerSetupError(message) from error
 
 
 def execute(data_dir, output, profile="core", *, offline=False, purpose="development"):

@@ -3,6 +3,7 @@ import argparse
 import json
 from pathlib import Path
 import sys
+from measure.runner import DockerSetupError
 
 
 def main(argv=None):
@@ -58,6 +59,9 @@ def main(argv=None):
     except KeyboardInterrupt:
         print("Interrupted: evidence preserved; restart with a fresh output root.", file=sys.stderr)
         return 130
+    except DockerSetupError as error:
+        print(str(error), file=sys.stderr)
+        return 1
     except Exception as error:
         # Exception type is enough for CLI status; details are structured raw evidence.
         print(f"Execution failed ({type(error).__name__}); preserve evidence and inspect the documented checks.", file=sys.stderr)
