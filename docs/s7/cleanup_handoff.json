@@ -1,0 +1,34 @@
+{
+  "status": "handoff_complete_cleanup_blocked_by_tool_policy",
+  "main_repository": "C:\\Users\\ACER\\Desktop\\University\\web\\proposal\\SEMINAR_F4\\seminar-cache-pollution",
+  "release_sha": "132ccb00fdb5b8e23de74c6311f6d23aada715b0",
+  "tested_source_sha": "0ede4621b0df8d2b042706fe6dc742c97f7bbc52",
+  "temporary_clones": [
+    "C:\\Users\\ACER\\Desktop\\University\\web\\proposal\\SEMINAR_F4\\s7-fresh-rc",
+    "C:\\Users\\ACER\\Desktop\\University\\web\\proposal\\SEMINAR_F4\\s7-anonymous-rc"
+  ],
+  "all_tracked_source_docs_evidence": "identical Git trees exist in main repository history; both clone worktrees clean",
+  "retained_local_only": "data/s7-development/fresh-clone-retained/ (Git-ignored; includes all fresh data, preserved stash/history bundle and private fresh env)",
+  "retained_data_files": 2455,
+  "retained_data_bytes": 483290942,
+  "all_retained_data_sha256_verified": true,
+  "retention_manifest_sha256": "8602134d9939f5d7b735694c5300665f7f44f60e2e6b2c0fa1c439ade16d643a",
+  "bundle_verified": true,
+  "anonymous_public_clone": {
+    "credentials": "disabled",
+    "sha": "132ccb00fdb5b8e23de74c6311f6d23aada715b0",
+    "pilot_files_byte_identical": 142,
+    "stored_bytes": 39557065,
+    "gzip_crc_eof_verified": 16
+  },
+  "docker": "daemon unavailable during cleanup preflight; no Docker mutation requested",
+  "database_volumes": "no remove/down/prune commands; all volumes preserved",
+  "cleanup": "Recursive exact-path removal rejected by automatic tool policy: blocked by policy. No alternate deletion attempted; both temporary clones remain.",
+  "temporary_clones_still_exist": {
+    "C:\\Users\\ACER\\Desktop\\University\\web\\proposal\\SEMINAR_F4\\s7-fresh-rc": true,
+    "C:\\Users\\ACER\\Desktop\\University\\web\\proposal\\SEMINAR_F4\\s7-anonymous-rc": true
+  },
+  "final_working_directory": "C:\\Users\\ACER\\Desktop\\University\\web\\proposal\\SEMINAR_F4\\seminar-cache-pollution",
+  "source_changes": false,
+  "tag_policy": "Existing seminar-rc1 remains immutable at 132ccb00fdb5b8e23de74c6311f6d23aada715b0; follow-up commit contains documentation/evidence only"
+}
