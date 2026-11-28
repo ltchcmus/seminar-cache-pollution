@@ -1,0 +1,17 @@
+case_id,matrix_id,priority,existing_or_new,tested_sha,command_or_script,seed_input,expected,actual,status,exit_code,duration_s,evidence_path,finding_id,notes
+H01,H01,P0,existing,132ccb00fdb5b8e23de74c6311f6d23aada715b0,git identity and diff commands,,tag matches pinned SHA; identify main delta,tag peeled correctly; no executable/config delta,PASS,0,,01_SOURCE_ENVIRONMENT.md,,RC1 isolated worktree created
+H02,H02,P0,existing,132ccb00fdb5b8e23de74c6311f6d23aada715b0,pip install/pip check,,CPython 3.12.5 and locked install,locked installation succeeded but available runtime is 3.12.10,BLOCKED,0,,01_SOURCE_ENVIRONMENT.md,,Exact runtime prerequisite not met
+H03,H03,P0,existing,132ccb00fdb5b8e23de74c6311f6d23aada715b0,pytest selected suites,,full suite with real PostgreSQL,412 core non-DB tests passed; real suite unavailable,BLOCKED,0,14.28,evidence/unit-core.xml,,Docker engine unavailable and exact Python guard
+H04,H04,P0,new,132ccb00fdb5b8e23de74c6311f6d23aada715b0,measure prepare,,verified fresh dataset prefixes,not run,BLOCKED,,,08_COVERAGE_GAPS.md,,Exact Python guard
+H08,H08,P0,existing,132ccb00fdb5b8e23de74c6311f6d23aada715b0,tests/test_policies.py,,factory validation,passed within 412 tests,PASS,0,14.28,evidence/unit-core.xml,,Covered by existing suite
+H09,H09,P0,existing,132ccb00fdb5b8e23de74c6311f6d23aada715b0,tests/test_policies.py,,LRU correctness,passed within 412 tests,PASS,0,14.28,evidence/unit-core.xml,,Covered by existing suite
+H10,H10,P0,existing,132ccb00fdb5b8e23de74c6311f6d23aada715b0,tests/test_policies.py,,two-hit correctness,passed within 412 tests,PASS,0,14.28,evidence/unit-core.xml,,Covered by existing suite
+H11,H11,P0,existing,132ccb00fdb5b8e23de74c6311f6d23aada715b0,tests/test_policies.py,,LFU correctness,passed within 412 tests,PASS,0,14.28,evidence/unit-core.xml,,Covered by existing suite
+H13,H13,P1,existing,132ccb00fdb5b8e23de74c6311f6d23aada715b0,tests/test_policy_differential.py,,independent policy differential oracle,passed within 412 tests,PASS,0,14.28,evidence/unit-core.xml,,150 test warnings retained
+H16,H16,P0,new,132ccb00fdb5b8e23de74c6311f6d23aada715b0,docker version,,isolated Compose PostgreSQL,engine unavailable,BLOCKED,,,08_COVERAGE_GAPS.md,,No Docker API connection
+H18,H18,P0,new,132ccb00fdb5b8e23de74c6311f6d23aada715b0,HTTP API QA,,actual HTTP responses,not run,BLOCKED,,,08_COVERAGE_GAPS.md,,Requires Docker/DB
+H21,H21,P0,new,132ccb00fdb5b8e23de74c6311f6d23aada715b0,PostgreSQL SQL probe,,independent hit/miss SELECT evidence,not run,BLOCKED,,,08_COVERAGE_GAPS.md,,Requires Docker/DB
+H30,H30,P0,new,132ccb00fdb5b8e23de74c6311f6d23aada715b0,DB parity,,four actual DB parity runs,not run,BLOCKED,,,08_COVERAGE_GAPS.md,,Requires exact Python and Docker
+H31,H31,P0,existing,132ccb00fdb5b8e23de74c6311f6d23aada715b0,measure reproduce --profile core --dry-run,,no replay and plan 380 runs,dry run passed: 360 SIM + 20 DB, 21840000 requests,PASS,0,,02_TEST_REPORT.md,,Official benchmark not run
+H39,H39,P0,new,132ccb00fdb5b8e23de74c6311f6d23aada715b0,pilot-paired,,dedicated 8-run QA pilot,not run,BLOCKED,,,08_COVERAGE_GAPS.md,,Requires exact Python and Docker
+H45,H45,P0,new,132ccb00fdb5b8e23de74c6311f6d23aada715b0,review package check,,self-contained package and unchanged source,pending final package assembly,BLOCKED,,,11_ARTIFACT_INDEX.md,,Will require retest completion for GO
