@@ -1,0 +1,36 @@
+{
+  "layer_weights": {
+    "sim": 90,
+    "db": 5
+  },
+  "pilot_stored_bytes": 34337199,
+  "pilot_logical_bytes": 567424375,
+  "pilot_derived_bytes": 5322156,
+  "pilot_figures_bytes": 3021958,
+  "projected_stored": {
+    "sim": 2529306450,
+    "db": 31168970
+  },
+  "projected_logical": {
+    "sim": 47732593680,
+    "db": 185311115
+  },
+  "projected_gzip": {
+    "sim": 2379089790,
+    "db": 25391955
+  },
+  "conservative_derived_budget_bytes": 252802410,
+  "current_git_bytes": 35530852,
+  "native_git_conservative_bytes": 2848808682,
+  "zip_conservative_bytes": 5760560432,
+  "poll_disk_observed_delta": 449945600,
+  "repeated_copy_bytes": 39679974,
+  "raw_execution_projection_s": 5565.643835,
+  "one_reader_projection_s": 2128.7653969341345,
+  "projected_combined_s": 7694.409231934134,
+  "available_bytes": 78264754176,
+  "minimum_free_bytes": 20000000000,
+  "comfortable_free_bytes": 30000000000,
+  "tested_pilot_elapsed_s": 481.2846413999796,
+  "classroom_limit": "UNKNOWN"
+}

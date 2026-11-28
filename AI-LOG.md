@@ -132,3 +132,9 @@ Codex used PowerShell, Git, CPython/pytest, Docker Compose, PostgreSQL/psql, Uvi
 Actual AI mistake during the plotting refactor: verification expected recovery figure groups in raw table insertion order while the renderer emitted sorted groups. The first scratch regeneration failed. Comparing figure point order isolated the mismatch. The fix uses the same sorted grouping while verifier reconstruction checks all plotted rows. A new scratch root passed and the failed root remains retained. Evidence is under docs/qa/evidence/f1_2/regenerate*.txt.
 
 The first full-suite attempt also hit a real PostgreSQL statement timeout during a seed COPY while verification processes ran. The event and failed artifact were retained. The concurrent workload is a potential contributor, not a proven root cause. The retry isolates the database suite from the verification probes without changing timeout or scientific settings.
+
+## F1.3 technical QA
+
+Công used PowerShell, Git, exact locked Python, pytest, Docker/WSL, local PostgreSQL and real Uvicorn/HTTP. The original H01–H45 matrix was available in the owner prompt. Rejected stopping the shared Engine, increasing the production timeout, and equating RSS with logical B. A process-only missing-pipe probe showed the generic diagnostic and verified the staged guidance. SQL-side fault injection reproduced COPY timeout and rollback without changing the experiment.
+
+Actual harness mistake. The first startup-failure QA case used the thread-based service test helper. Uvicorn correctly emitted its startup SystemExit, but pytest warned about the uncaught thread exception. The corrected test runs the actual launcher in a subprocess and checks its exit/status. The targeted runs are retained in docs/qa/evidence/f1_3. An initial shell command to write reports was also rejected by the tool parser because its Markdown quoting conflicted with the tool's string syntax. It wrote no files and the corrected command was used.

@@ -1,0 +1,28 @@
+[
+  {
+    "epoch": "before",
+    "argv": [
+      "reproduce",
+      "--profile",
+      "development",
+      "--output",
+      "data/s7-development/f13/unreachable-probe"
+    ],
+    "exit": 1,
+    "stderr": "Execution failed (CalledProcessError); preserve evidence and inspect the documented checks.",
+    "probe": "runner.execute delegates only to actual postgres_up; no workload or outputs created"
+  },
+  {
+    "epoch": "after",
+    "argv": [
+      "reproduce",
+      "--profile",
+      "development",
+      "--output",
+      "data/s7-development/f13/unreachable-probe"
+    ],
+    "exit": 1,
+    "stderr": "Docker Engine unavailable. Start Docker Desktop and check docker context show and docker info.",
+    "probe": "runner.execute delegates only to actual postgres_up; no workload or outputs created"
+  }
+]

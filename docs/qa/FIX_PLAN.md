@@ -22,3 +22,7 @@ Run the full suite and independent cases on exact final code, with Docker and a 
 ## F1.2 closure update
 
 Recovery lineage and completed-evaluation integrity corrections are implemented. See F1_2_FIX_REPORT.md and evidence/f1_2 for actual execution results. Docker and actual PostgreSQL/HTTP were exercised in F1.2. Owner carries forward the expanded technical coverage listed in F1_3_QA_PLAN.md. F1.4 and F1.5 retain their original scientific and final candidate scope.
+
+## F1.3 technical QA closure
+
+The 45 original groups supersede the earlier reconstructed H placeholders. The F1.2 version of the ledger remains available at commit 0bf58263030b4b7a1d48be6029bc4930e5be69c0, and the original reviewer files remain in reviews/hau. F13-01 corrects unclear Docker startup diagnostics. F13-02 establishes the PostgreSQL server cancellation mechanism and successful rollback without changing timeouts. The F1.4 handoff lists remaining scientific work. Use the actual F1.3 report and subcase ledger for the acceptance result.

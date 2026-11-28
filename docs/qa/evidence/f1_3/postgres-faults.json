@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "docker",
+    "logs",
+    "cachepol-f13-runtime-postgres-1"
+  ],
+  "exit": 0,
+  "filtered_server_log": [
+    "2026-11-28 16:50:08.364 UTC [70] ERROR:  canceling statement due to statement timeout",
+    "2026-11-28 16:50:08.364 UTC [70] STATEMENT:  COPY seed_input (key,payload) FROM STDIN",
+    "2026-11-28 16:50:10.168 UTC [77] ERROR:  canceling statement due to user request",
+    "2026-11-28 16:50:10.794 UTC [79] FATAL:  terminating connection due to administrator command at character 21"
+  ],
+  "prior": "See F1.2 first-full-postgres-log.txt",
+  "note": "QA COPY uses an isolated 10ms session timeout solely to force cancellation; production timeout is unchanged."
+}

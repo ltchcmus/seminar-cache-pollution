@@ -1,0 +1,59 @@
+{
+  "cases": [
+    {
+      "budget_bytes": 360473,
+      "http_sha256": "54cee1e974263a95f847e54dd5a8002a1c92b784b80975f4bb564552fc89b064",
+      "http_summary": "data/s7-development/f13/pilot with spaces/raw/db/cluster052-db-c05-s00/lru_all/run_1.json",
+      "latency_parity": "not applicable",
+      "model_log_sha256": "10aec90a821b0688b81071621ac2cd19b397654a63d0814d4ee191151fbac5ee",
+      "model_requests": "data/s7-development/f13/models/cluster052-db-c05-s00/lru_all/requests.jsonl.gz",
+      "parity": "PASS",
+      "policy": "lru_all",
+      "requests": 12000,
+      "scenario_id": "cluster052-db-c05-s00",
+      "workload_sha256": "07f94c38013d78037ecf9da18346c3eaf1d001dd42af8d8e4bc6d53187b1d0d9"
+    },
+    {
+      "budget_bytes": 360473,
+      "http_sha256": "18b79807cc53e29cf5f1837547cd9009acf5800f45a0f8cde6bd20a14a263a45",
+      "http_summary": "data/s7-development/f13/pilot with spaces/raw/db/cluster052-db-c05-s00/lru_twohit/run_1.json",
+      "latency_parity": "not applicable",
+      "model_log_sha256": "2f5f6b8809321d7b197b8c17c5bf173247d176a98dfd78072d495cb200717403",
+      "model_requests": "data/s7-development/f13/models/cluster052-db-c05-s00/lru_twohit/requests.jsonl.gz",
+      "parity": "PASS",
+      "policy": "lru_twohit",
+      "requests": 12000,
+      "scenario_id": "cluster052-db-c05-s00",
+      "workload_sha256": "07f94c38013d78037ecf9da18346c3eaf1d001dd42af8d8e4bc6d53187b1d0d9"
+    },
+    {
+      "budget_bytes": 360473,
+      "http_sha256": "483ffa12380d31727b8e7543651d418c1edde7f4fa0f88236c7c9856074ffedc",
+      "http_summary": "data/s7-development/f13/pilot with spaces/raw/db/cluster052-db-c05-s25/lru_all/run_1.json",
+      "latency_parity": "not applicable",
+      "model_log_sha256": "2168a764cd5983a3e1e3bd5b6041478992fb0757f4c79b721fb50ecd6691c877",
+      "model_requests": "data/s7-development/f13/models/cluster052-db-c05-s25/lru_all/requests.jsonl.gz",
+      "parity": "PASS",
+      "policy": "lru_all",
+      "requests": 12000,
+      "scenario_id": "cluster052-db-c05-s25",
+      "workload_sha256": "d5e2e516ad1a733d1185f35fca39c81bb2cda41c824a3388ab2424876ca37d79"
+    },
+    {
+      "budget_bytes": 360473,
+      "http_sha256": "78fbed1313d989bf3f0e13dcd3603db99de12ad9a6127b9868a7e1e9995881de",
+      "http_summary": "data/s7-development/f13/pilot with spaces/raw/db/cluster052-db-c05-s25/lru_twohit/run_1.json",
+      "latency_parity": "not applicable",
+      "model_log_sha256": "7845868bc15b0177fee8c0e3a85ee092bd67151137b7187ce98ad50944245429",
+      "model_requests": "data/s7-development/f13/models/cluster052-db-c05-s25/lru_twohit/requests.jsonl.gz",
+      "parity": "PASS",
+      "policy": "lru_twohit",
+      "requests": 12000,
+      "scenario_id": "cluster052-db-c05-s25",
+      "workload_sha256": "d5e2e516ad1a733d1185f35fca39c81bb2cda41c824a3388ab2424876ca37d79"
+    }
+  ],
+  "purpose": "pilot",
+  "scope": "Four DB-length fixture adapters; not core SIM runs or official results.",
+  "status": "PASS"
+}

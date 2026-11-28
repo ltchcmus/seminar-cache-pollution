@@ -1,0 +1,134 @@
+{
+  "platform": "Windows-11-10.0.26200-SP0",
+  "repo_head": {
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit": 0,
+    "stdout": "0bf58263030b4b7a1d48be6029bc4930e5be69c0",
+    "stderr": ""
+  },
+  "remote": {
+    "argv": [
+      "git",
+      "remote",
+      "get-url",
+      "origin"
+    ],
+    "exit": 0,
+    "stdout": "https://github.com/ltchcmus/seminar-cache-pollution.git",
+    "stderr": ""
+  },
+  "refs": {
+    "argv": [
+      "git",
+      "ls-remote",
+      "origin",
+      "refs/heads/main",
+      "refs/heads/fix/rc1-qa-findings",
+      "refs/tags/seminar-rc1^{}"
+    ],
+    "exit": 0,
+    "stdout": "0bf58263030b4b7a1d48be6029bc4930e5be69c0\trefs/heads/fix/rc1-qa-findings\n1702241aaeb4f839ea8be7bf2d3b1bee9686c18d\trefs/heads/main\n132ccb00fdb5b8e23de74c6311f6d23aada715b0\trefs/tags/seminar-rc1^{}",
+    "stderr": ""
+  },
+  "tested_missing_pipe": {
+    "argv": [
+      "docker",
+      "info",
+      "--format",
+      "{{.ServerVersion}}"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": "failed to connect to the docker API at npipe:////./pipe/cachepolF13Unavailable; check if the path is correct and if the daemon is running: open //./pipe/cachepolF13Unavailable: The system cannot find the file specified."
+  },
+  "commands": [
+    {
+      "argv": [
+        "docker",
+        "version",
+        "--format",
+        "{{.Client.Version}} {{.Server.Version}}"
+      ],
+      "exit": 0,
+      "stdout": "29.6.1 29.6.1",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "docker",
+        "info",
+        "--format",
+        "{{.ServerVersion}} {{.OSType}} {{.KernelVersion}}"
+      ],
+      "exit": 0,
+      "stdout": "29.6.1 linux 6.6.87.2-microsoft-standard-WSL2",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "docker",
+        "context",
+        "ls"
+      ],
+      "exit": 0,
+      "stdout": "NAME              DESCRIPTION                               DOCKER ENDPOINT                             ERROR\ndefault           Current DOCKER_HOST based configuration   npipe:////./pipe/docker_engine              \ndesktop-linux *   Docker Desktop                            npipe:////./pipe/dockerDesktopLinuxEngine",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "docker",
+        "context",
+        "show"
+      ],
+      "exit": 0,
+      "stdout": "desktop-linux",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "docker",
+        "compose",
+        "version"
+      ],
+      "exit": 0,
+      "stdout": "Docker Compose version v5.3.0",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "wsl",
+        "--status"
+      ],
+      "exit": 0,
+      "stdout": "Default Distribution: docker-desktop\r\nDefault Version: 2",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "wsl",
+        "-l",
+        "-v"
+      ],
+      "exit": 0,
+      "stdout": "NAME              STATE           VERSION\r\n* docker-desktop    Running         2",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "pwsh",
+        "-NoProfile",
+        "-Command",
+        "Get-Process | Where-Object ProcessName -Match 'Docker|wsl' | Group-Object ProcessName | Select-Object Name,Count; Get-Service com.docker.service,WslService -ErrorAction SilentlyContinue | Select-Object Name,Status,StartType"
+      ],
+      "exit": 0,
+      "stdout": "Name               Count\r\n----               -----\r\ncom.docker.backend     2\r\ncom.docker.build       1\r\nDocker Desktop         5\r\nvmmemWSL               1\r\nwsl                    4\r\nwslhost                4\r\nwslrelay               1\r\nwslservice             1\r\ncom.docker.service     1\r\nWslService             1",
+      "stderr": ""
+    }
+  ],
+  "historical_root_cause": "ROOT_CAUSE_UNKNOWN; F1.2 exact pipe error in ../f1_2/docker-diagnosis.json",
+  "free_disk_at_capture_bytes": 78818807808
+}

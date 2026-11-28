@@ -1,0 +1,278 @@
+[
+  {
+    "name": "fresh-imports",
+    "argv": [
+      "C:\\Users\\ACER\\Desktop\\University\\web\\proposal\\SEMINAR_F4\\seminar-cache-pollution\\data\\s7-development\\f13\\fresh env\\Scripts\\python.exe",
+      "-c",
+      "import sys,cachepol.db,measure.cli; assert sys.version_info[:3]==(3,12,5) and sys.prefix!=sys.base_prefix; print(sys.version);print(sys.prefix);print(cachepol.db.__file__)"
+    ],
+    "exit": 0,
+    "expected": 0,
+    "seconds": 1.3689605999970809,
+    "project": null,
+    "port": null
+  },
+  {
+    "name": "core-dry-run",
+    "argv": [
+      "C:\\Users\\ACER\\Desktop\\University\\web\\proposal\\SEMINAR_F4\\seminar-cache-pollution\\data\\s7-development\\f13\\fresh env\\Scripts\\python.exe",
+      "-m",
+      "measure",
+      "reproduce",
+      "--profile",
+      "core",
+      "--dry-run",
+      "--data-dir",
+      "data\\s7-development\\f13\\fresh inputs"
+    ],
+    "exit": 0,
+    "expected": 0,
+    "seconds": 0.90031210007146,
+    "project": null,
+    "port": null
+  },
+  {
+    "name": "invalid-cli",
+    "argv": [
+      "C:\\Users\\ACER\\Desktop\\University\\web\\proposal\\SEMINAR_F4\\seminar-cache-pollution\\data\\s7-development\\f13\\fresh env\\Scripts\\python.exe",
+      "-m",
+      "measure",
+      "reproduce",
+      "--profile",
+      "invalid",
+      "--dry-run"
+    ],
+    "exit": 2,
+    "expected": 2,
+    "seconds": 2.0159782000118867,
+    "project": null,
+    "port": null
+  },
+  {
+    "name": "real-smoke",
+    "argv": [
+      "C:\\Users\\ACER\\Desktop\\University\\web\\proposal\\SEMINAR_F4\\seminar-cache-pollution\\data\\s7-development\\f13\\fresh env\\Scripts\\python.exe",
+      "-m",
+      "measure",
+      "smoke",
+      "--output",
+      "data\\s7-development\\f13\\smoke"
+    ],
+    "exit": 0,
+    "expected": 0,
+    "seconds": 33.82360639993567,
+    "project": "cachepol-f13-runtime",
+    "port": "55440"
+  },
+  {
+    "name": "stop-runtime-before-pilot",
+    "argv": [
+      "docker",
+      "compose",
+      "stop",
+      "postgres"
+    ],
+    "exit": 0,
+    "expected": 0,
+    "seconds": 2.3576587000861764,
+    "project": "cachepol-f13-runtime",
+    "port": "55440"
+  },
+  {
+    "name": "compose-pilot-config",
+    "argv": [
+      "docker",
+      "compose",
+      "config",
+      "--quiet"
+    ],
+    "exit": 0,
+    "expected": 0,
+    "seconds": 0.7413735999725759,
+    "project": "cachepol-f13-pilot",
+    "port": "55441"
+  },
+  {
+    "name": "pilot",
+    "argv": [
+      "C:\\Users\\ACER\\Desktop\\University\\web\\proposal\\SEMINAR_F4\\seminar-cache-pollution\\data\\s7-development\\f13\\fresh env\\Scripts\\python.exe",
+      "-m",
+      "measure",
+      "reproduce",
+      "--profile",
+      "pilot-paired",
+      "--purpose",
+      "pilot",
+      "--offline",
+      "--data-dir",
+      "data\\s7-development\\f13\\fresh inputs",
+      "--output",
+      "data\\s7-development\\f13\\pilot with spaces"
+    ],
+    "exit": 0,
+    "expected": 0,
+    "seconds": 481.2846413999796,
+    "project": "cachepol-f13-pilot",
+    "port": "55441"
+  },
+  {
+    "name": "independent-pilot-db",
+    "argv": [
+      "docker",
+      "compose",
+      "exec",
+      "-T",
+      "postgres",
+      "psql",
+      "-U",
+      "cachepol",
+      "-d",
+      "cachepol",
+      "-Atc",
+      "SELECT current_setting('server_version'), count(*), sum(octet_length(payload)) FROM items"
+    ],
+    "exit": 0,
+    "expected": 0,
+    "seconds": 0.5073178999591619,
+    "project": "cachepol-f13-pilot",
+    "port": "55441"
+  },
+  {
+    "name": "stop-pilot",
+    "argv": [
+      "docker",
+      "compose",
+      "stop",
+      "postgres"
+    ],
+    "exit": 0,
+    "expected": 0,
+    "seconds": 0.6989829000085592,
+    "project": "cachepol-f13-pilot",
+    "port": "55441"
+  },
+  {
+    "name": "parity",
+    "argv": [
+      "C:\\Users\\ACER\\Desktop\\University\\web\\proposal\\SEMINAR_F4\\seminar-cache-pollution\\data\\s7-development\\f13\\fresh env\\Scripts\\python.exe",
+      "scripts/check_pilot_parity.py",
+      "--results",
+      "data\\s7-development\\f13\\pilot with spaces",
+      "--models",
+      "data\\s7-development\\f13\\models",
+      "--output",
+      "data\\s7-development\\f13\\parity.json"
+    ],
+    "exit": 0,
+    "expected": 0,
+    "seconds": 5.015266899950802,
+    "project": null,
+    "port": null
+  },
+  {
+    "name": "raw-verify",
+    "argv": [
+      "C:\\Users\\ACER\\Desktop\\University\\web\\proposal\\SEMINAR_F4\\seminar-cache-pollution\\data\\s7-development\\f13\\fresh env\\Scripts\\python.exe",
+      "-m",
+      "measure",
+      "verify",
+      "--results",
+      "data\\s7-development\\f13\\pilot with spaces",
+      "--profile",
+      "development",
+      "--scope",
+      "raw"
+    ],
+    "exit": 0,
+    "expected": 0,
+    "seconds": 25.207975600031205,
+    "project": null,
+    "port": null
+  },
+  {
+    "name": "completed-verify",
+    "argv": [
+      "C:\\Users\\ACER\\Desktop\\University\\web\\proposal\\SEMINAR_F4\\seminar-cache-pollution\\data\\s7-development\\f13\\fresh env\\Scripts\\python.exe",
+      "-m",
+      "measure",
+      "verify",
+      "--results",
+      "data\\s7-development\\f13\\pilot with spaces",
+      "--profile",
+      "development"
+    ],
+    "exit": 0,
+    "expected": 0,
+    "seconds": 22.784769000019878,
+    "project": null,
+    "port": null
+  },
+  {
+    "name": "official-rejected",
+    "argv": [
+      "C:\\Users\\ACER\\Desktop\\University\\web\\proposal\\SEMINAR_F4\\seminar-cache-pollution\\data\\s7-development\\f13\\fresh env\\Scripts\\python.exe",
+      "-m",
+      "measure",
+      "verify",
+      "--results",
+      "data\\s7-development\\f13\\pilot with spaces",
+      "--scope",
+      "official"
+    ],
+    "exit": 1,
+    "expected": 1,
+    "seconds": 0.414720100001432,
+    "project": null,
+    "port": null
+  },
+  {
+    "name": "storage",
+    "argv": [
+      "C:\\Users\\ACER\\Desktop\\University\\web\\proposal\\SEMINAR_F4\\seminar-cache-pollution\\data\\s7-development\\f13\\fresh env\\Scripts\\python.exe",
+      "scripts/audit_release_storage.py",
+      "--results",
+      "data\\s7-development\\f13\\pilot with spaces",
+      "--archive",
+      "data\\s7-development\\f13\\packaging.zip",
+      "--output",
+      "data\\s7-development\\f13\\storage.json"
+    ],
+    "exit": 0,
+    "expected": 0,
+    "seconds": 17.691711600054987,
+    "project": null,
+    "port": null
+  },
+  {
+    "name": "full",
+    "argv": [
+      "C:\\Users\\ACER\\Desktop\\University\\web\\proposal\\SEMINAR_F4\\seminar-cache-pollution\\data\\s7-development\\f13\\fresh env\\Scripts\\python.exe",
+      "-m",
+      "pytest",
+      "-q",
+      "-o",
+      "junit_family=legacy",
+      "--junitxml=data\\s7-development\\f13/full.xml",
+      "--basetemp=data\\s7-development\\f13/full-tests"
+    ],
+    "exit": 0,
+    "expected": 0,
+    "seconds": 644.6905679000774,
+    "project": "cachepol-f13-runtime",
+    "port": "55440"
+  },
+  {
+    "name": "stop-runtime-after-suite",
+    "argv": [
+      "docker",
+      "compose",
+      "stop",
+      "postgres"
+    ],
+    "exit": 0,
+    "expected": 0,
+    "seconds": 0.5880392999388278,
+    "project": "cachepol-f13-runtime",
+    "port": "55440"
+  }
+]

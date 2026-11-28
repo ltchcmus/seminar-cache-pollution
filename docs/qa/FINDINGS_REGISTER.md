@@ -1,6 +1,6 @@
 # Consolidated findings
 
-F1.1 tested the RC1-equivalent tree. F1.2 dispositions and evidence are listed below.
+The preserved F1.1 and F1.2 records are supplemented by the F1.3 reliability evidence.
 
 ## T-001 · Medium
 
@@ -85,7 +85,7 @@ F1.1 tested the RC1-equivalent tree. F1.2 dispositions and evidence are listed b
 - **Scientific impact** · Live validation incomplete for Hau and this audit
 - **Proposed correction** · Provision exact interpreter and isolated Engine/DB
 - **Regressions** · Execute F1.3 live prerequisites and cases
-- **Status** · F1.2 environment operational. Hậu review remains historical. Owner technical QA remains F1.3.
+- **Status** · F1.2 environment operational. Hậu review remains historical. Owner technical QA remains F1.3. F1.3 isolated Engine/PostgreSQL/HTTP startup passed.
 
 ## ART-01 · Low
 
@@ -102,7 +102,7 @@ F1.1 tested the RC1-equivalent tree. F1.2 dispositions and evidence are listed b
 - **Scientific impact** · Tracking confidence reduced; dry-run remains evidenced
 - **Proposed correction** · Quote field in subsequent reviewer export; recover original definitions
 - **Regressions** · Validate CSV shape and reconcile mapped IDs to Kit separately
-- **Status** · Consolidated CSV field widths verified. Original reviewer file preserved. Missing original IDs remain unmapped.
+- **Status** · Consolidated CSV field widths verified. Original reviewer file preserved. Missing original IDs remain unmapped. The owner supplied the 45 original groups in F1.3; the active ledger now uses those definitions.
 
 ## QA-01 · High (QA)
 
@@ -153,4 +153,38 @@ F1.1 tested the RC1-equivalent tree. F1.2 dispositions and evidence are listed b
 - **Scientific impact** · Potential counter attribution only if a guard fails
 - **Proposed correction** · Run live boundary and outage checks before proposing changes
 - **Regressions** · Controlled overlap, latency timeout, interrupted phase; compare generation and SQL deltas
-- **Status** · Not reproduced with real blocked SQL and concurrent reset. No service implementation delta. Broader faults remain F1.3.
+- **Status** · Not reproduced with real blocked SQL and concurrent reset. No service implementation delta. Broader faults remain F1.3. F1.3 real cancel, terminate, client timeout, mixed misses and reset generation checks found no defect.
+
+## F13-01 · Low
+
+- **Reviewer** · Công / F1.3
+- **Severity** · Low
+- **Confidence** · Confirmed
+- **Tested SHA** · 0bf58263030b4b7a1d48be6029bc4930e5be69c0
+- **Location** · measure/runner.py postgres_up and measure/cli.py
+- **Expected** · Distinguish unavailable Engine, invalid Compose and PostgreSQL startup without leaking secrets
+- **Actual** · Old CLI exposed only a generic CalledProcessError for the isolated absent named pipe
+- **Reproduction** · Process-scoped DOCKER_HOST missing named pipe; historical and new CLI delegation
+- **Evidence** · evidence/f1_3/docker-diagnostic-before-after.json
+- **Root cause** · Composition subprocess output is captured and generic CLI handler reports only an exception class
+- **Scientific impact** · Setup troubleshooting only
+- **Proposed correction** · Engine preflight and bounded stage-specific redacted guidance
+- **Regressions** · Three independent stage failures plus real missing-pipe retest
+- **Status** · Fixed in F1.3. Historical cause of Docker pipe loss remains ROOT_CAUSE_UNKNOWN.
+
+## F13-02 · Medium (runtime observation)
+
+- **Reviewer** · Công / F1.3
+- **Severity** · Medium (runtime observation)
+- **Confidence** · Confirmed server timeout mechanism
+- **Tested SHA** · 0bf58263030b4b7a1d48be6029bc4930e5be69c0
+- **Location** · src/cachepol/db.py Database.seed; historical COPY seed_input
+- **Expected** · Cancelled seed rolls back fully, no completed receipt, later explicit seed succeeds
+- **Actual** · Controlled SQLSTATE 57014 reproduced timeout; zero partial rows and 3000 successful verified rows after restore
+- **Reproduction** · pytest tests/test_f13_runtime.py -k copy_statement_timeout
+- **Evidence** · evidence/f1_3/postgres-faults.json; evidence/f1_3/full-junit.xml
+- **Root cause** · PostgreSQL server deadline; trigger of historical latency spike unknown
+- **Scientific impact** · An interrupted admin seed aborts its attempt without official results
+- **Proposed correction** · Preserve atomic rollback and run heavy QA sequentially; no timeout change justified
+- **Regressions** · Real timeout, cleanup, independent bytes, repeat seed and no workload SQL counters
+- **Status** · Investigated. No product defect found in rollback or reporting.

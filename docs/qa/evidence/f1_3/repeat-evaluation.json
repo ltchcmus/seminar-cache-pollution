@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "canonical_tables_and_mapping_byte_identical": true,
+  "duplicated_raw_bytes": 34337199,
+  "total_scratch_bytes": 39679974,
+  "commands": [
+    {
+      "argv": [
+        "C:\\Users\\ACER\\Desktop\\University\\web\\proposal\\SEMINAR_F4\\seminar-cache-pollution\\data\\s7-development\\f13\\fresh env\\Scripts\\python.exe",
+        "-m",
+        "measure",
+        "aggregate",
+        "--results",
+        "data\\s7-development\\f13\\repeat evaluation",
+        "--profile",
+        "development"
+      ],
+      "exit": 0,
+      "seconds": 34.008156300056726,
+      "stdout": "{\"status\": \"verified_development\", \"profile\": \"development\", \"declared_profile\": \"pilot-paired\", \"verified_runs\": 8, \"expected_runs\": 8, \"official_core_pass\": false, \"verification_scope\": \"completed\"}",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "C:\\Users\\ACER\\Desktop\\University\\web\\proposal\\SEMINAR_F4\\seminar-cache-pollution\\data\\s7-development\\f13\\fresh env\\Scripts\\python.exe",
+        "-m",
+        "measure",
+        "verify",
+        "--results",
+        "data\\s7-development\\f13\\repeat evaluation",
+        "--profile",
+        "development"
+      ],
+      "exit": 0,
+      "seconds": 21.76706570002716,
+      "stdout": "{\"status\": \"verified_development\", \"profile\": \"development\", \"declared_profile\": \"pilot-paired\", \"verified_runs\": 8, \"expected_runs\": 8, \"official_core_pass\": false, \"verification_scope\": \"completed\"}",
+      "stderr": ""
+    }
+  ]
+}

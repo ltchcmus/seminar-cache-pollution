@@ -1,0 +1,30 @@
+{
+  "starting_sha": "0bf58263030b4b7a1d48be6029bc4930e5be69c0",
+  "branch": "fix/rc1-qa-findings",
+  "protected_main": "1702241aaeb4f839ea8be7bf2d3b1bee9686c18d",
+  "protected_rc1": "132ccb00fdb5b8e23de74c6311f6d23aada715b0",
+  "reviewer_ancestor_checks": "exit 0",
+  "rc1_file_count_verified": 142,
+  "frozen_paths_no_diff": [
+    "src",
+    "scripts",
+    "data",
+    ".gitignore",
+    "requirements.lock",
+    "requirements.in",
+    "measure/scenarios.json",
+    "docs/schemas",
+    "docker-compose.yml",
+    "docs/CONTRACT.md",
+    "docs/CONTRACT_DECISIONS.md",
+    "docs/EXPERIMENT_PROTOCOL.md",
+    "results",
+    "reviews"
+  ],
+  "current_executable_deltas": [
+    "measure/cli.py",
+    "measure/runner.py"
+  ],
+  "f12_code_source": "eb8733ac636aeef629b2c5732744be35b74c24db",
+  "historical_claims_unchanged": "same 142 hashes independently rechecked after all tests"
+}

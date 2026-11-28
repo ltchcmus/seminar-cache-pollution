@@ -1,0 +1,264 @@
+{
+  "fresh_venv": "data\\s7-development\\f13\\fresh env\\Scripts\\python.exe",
+  "commands": [
+    {
+      "argv": [
+        "data\\s7-development\\f13\\fresh env\\Scripts\\python.exe",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "Python 3.12.5",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "data\\s7-development\\f13\\fresh env\\Scripts\\python.exe",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "exit": 0,
+      "stdout": "No broken requirements found.",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "data\\s7-development\\f13\\fresh env\\Scripts\\python.exe",
+        "-m",
+        "pip",
+        "list",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout": [
+        {
+          "name": "annotated-doc",
+          "version": "0.0.7"
+        },
+        {
+          "name": "annotated-types",
+          "version": "0.8.0"
+        },
+        {
+          "name": "anyio",
+          "version": "4.16.0"
+        },
+        {
+          "name": "attrs",
+          "version": "26.1.0"
+        },
+        {
+          "name": "certifi",
+          "version": "2026.11.20"
+        },
+        {
+          "name": "click",
+          "version": "8.5.1"
+        },
+        {
+          "name": "colorama",
+          "version": "0.4.6"
+        },
+        {
+          "name": "contourpy",
+          "version": "1.4.0"
+        },
+        {
+          "name": "cycler",
+          "version": "0.12.1"
+        },
+        {
+          "name": "fastapi",
+          "version": "0.165.0"
+        },
+        {
+          "name": "fonttools",
+          "version": "4.69.1"
+        },
+        {
+          "name": "h11",
+          "version": "0.16.0"
+        },
+        {
+          "name": "httpcore",
+          "version": "1.0.9"
+        },
+        {
+          "name": "httpx",
+          "version": "0.29.0"
+        },
+        {
+          "name": "idna",
+          "version": "3.20"
+        },
+        {
+          "name": "iniconfig",
+          "version": "2.3.1"
+        },
+        {
+          "name": "jsonschema",
+          "version": "4.26.0"
+        },
+        {
+          "name": "jsonschema-specifications",
+          "version": "2025.9.1"
+        },
+        {
+          "name": "kiwisolver",
+          "version": "1.5.1"
+        },
+        {
+          "name": "matplotlib",
+          "version": "3.11.2"
+        },
+        {
+          "name": "numpy",
+          "version": "2.5.5"
+        },
+        {
+          "name": "opentelemetry-api",
+          "version": "1.45.2"
+        },
+        {
+          "name": "packaging",
+          "version": "26.4"
+        },
+        {
+          "name": "pandas",
+          "version": "3.1.1"
+        },
+        {
+          "name": "pillow",
+          "version": "13.0.0"
+        },
+        {
+          "name": "pip",
+          "version": "24.2"
+        },
+        {
+          "name": "pluggy",
+          "version": "1.7.0"
+        },
+        {
+          "name": "psutil",
+          "version": "7.2.2"
+        },
+        {
+          "name": "psycopg",
+          "version": "3.3.9"
+        },
+        {
+          "name": "psycopg-binary",
+          "version": "3.3.9"
+        },
+        {
+          "name": "psycopg-pool",
+          "version": "3.3.3"
+        },
+        {
+          "name": "pydantic",
+          "version": "2.14.4"
+        },
+        {
+          "name": "pydantic_core",
+          "version": "2.50.5"
+        },
+        {
+          "name": "Pygments",
+          "version": "2.21.0"
+        },
+        {
+          "name": "pyparsing",
+          "version": "3.3.3"
+        },
+        {
+          "name": "pytest",
+          "version": "9.2.0"
+        },
+        {
+          "name": "python-dateutil",
+          "version": "4.0.0"
+        },
+        {
+          "name": "referencing",
+          "version": "0.37.0"
+        },
+        {
+          "name": "rpds-py",
+          "version": "2026.9.1"
+        },
+        {
+          "name": "seminar-cache-pollution",
+          "version": "0.0.0",
+          "editable_project_location": "C:\\Users\\ACER\\Desktop\\University\\web\\proposal\\SEMINAR_F4\\seminar-cache-pollution"
+        },
+        {
+          "name": "setuptools",
+          "version": "80.9.0"
+        },
+        {
+          "name": "starlette",
+          "version": "1.10.0"
+        },
+        {
+          "name": "typing_extensions",
+          "version": "4.16.0"
+        },
+        {
+          "name": "typing-inspection",
+          "version": "0.4.5"
+        },
+        {
+          "name": "tzdata",
+          "version": "2026.6"
+        },
+        {
+          "name": "uvicorn",
+          "version": "0.54.0"
+        },
+        {
+          "name": "wheel",
+          "version": "0.48.0"
+        },
+        {
+          "name": "zstandard",
+          "version": "0.25.0"
+        }
+      ],
+      "stderr": ""
+    }
+  ],
+  "install_command": [
+    "data\\s7-development\\f13\\fresh env\\Scripts\\python.exe",
+    "-m",
+    "pip",
+    "--isolated",
+    "install",
+    "-r",
+    "requirements.lock"
+  ],
+  "install_log_sha256": "db78ec80c10d7acac7aa49e2a5dbbc437987ad8cb700398f66dbcd60a0bb91bc",
+  "install_exit": 0,
+  "editable_install_exit": 0,
+  "new_online_prepare_exit": 0,
+  "offline_idempotency_exit": 0,
+  "prepare_input_root": "data\\s7-development\\f13\\fresh inputs",
+  "cache_note": "pip reused cached wheel bytes; fresh venv and fresh trace input acquisition",
+  "locked_version_matches": 47,
+  "reference_oracle_in_PATH": null,
+  "general_linux_wsl_status": "NOT_RUN: Docker Desktop appliance only",
+  "workload_hashes": {
+    "workloads/cluster052-sim-s00.csv": "158b924d93d289e85e669dcfdff7b835c126ce4240c8a3bd82ec9e13c03e148e",
+    "workloads/cluster052-sim-s10.csv": "939b1c51d03c22c77c228da77e76abd03a3b3abf64aa1b65a6da1dcb51ba5ec6",
+    "workloads/cluster052-sim-s25.csv": "8e0bac6f9ddf49bcb07cfa4fe512462b72abb4370e9e80c2cff097fd0b10e297",
+    "workloads/cluster052-sim-s50.csv": "37fe2059c1131ad724ab33e1474af36e2a071cf354f1cb6417e7e14c3bf0464b",
+    "workloads/cluster017-sim-s00.csv": "e0628e176226445f6301b092b1aabcdb1cccf95a438e434bd6efe732396edf30",
+    "workloads/cluster017-sim-s10.csv": "19a9da039abefb6bfe84684676e09fb62ae1103b028845e447b51f3c7391255a",
+    "workloads/cluster017-sim-s25.csv": "cf2861059d069144c0be328b6853781a055786f67a707b9f8959c84c256fdf4c",
+    "workloads/cluster017-sim-s50.csv": "c4084d2b2dcb1242d8eb32a84ba9376f855826defd1b433acddf48424464e286",
+    "workloads/cluster052-db-s00.csv": "07f94c38013d78037ecf9da18346c3eaf1d001dd42af8d8e4bc6d53187b1d0d9",
+    "workloads/cluster052-db-s25.csv": "d5e2e516ad1a733d1185f35fca39c81bb2cda41c824a3388ab2424876ca37d79"
+  },
+  "manifest_and_index_equal_to_frozen": true
+}

@@ -1,0 +1,7 @@
+{
+  "samples": 949,
+  "initial_free": 78827540480,
+  "min_free": 78377594880,
+  "observed_peak_delta": 449945600,
+  "scope": "host allocation change while the pilot ran, including background OS and Docker activity"
+}
