@@ -109,3 +109,14 @@ Actual test/CLI/storage outcomes and limitations are recorded in S6_REPORT.md an
 S6 publication checks: all three original S3 development bundles passed the independent legacy reader. Four full historical DB runs (6,180,161 raw bytes) are published as an explicit development collection; a fresh clone can verify them without a live DB. They are copied historical executions, not extra repeats. The final-source focused suite passed81 cases; full regression reached690 with the original deprecation warning. Publication review found Matplotlib SVG path-data trailing whitespace; only newly generated publication SVG copies were whitespace-normalized, then staged diff checks passed. Raw bundles and numeric mappings were unchanged. The test-edit helper's actual missing-UTF-8 failure was corrected explicitly; no application defect was inferred.
 
 S6 final locked-source closure:690 passed in574.23s, one existing deprecation warning, zero failures/errors/skips. Final ordinary development reproduction completed in113.12s with real PostgreSQL and40 figures; aggregate/verify/plots CLI succeeded on the public four-run development collection, and default core verification rejected it. No official matrix or S7 work.
+
+
+## S7 — final integration and release candidate
+
+Tools actually used: Codex with PowerShell/Python, pytest, Git, Docker Compose, isolated pip, standard zipfile/gzip/hashlib and official GitHub/Docker documentation. No generated benchmark media or independent teammate QA.
+
+Changed: added the exact eight-run matched-control pilot as a separate operational profile, preserving legacy7/core380 and frozen scientific config; corrected fresh-clone ordering and project/port/volume isolation; used sys.executable in real-test bootstrap; refreshed stale operational metadata. Actual new-profile tests failed before the fix and passed afterward (docs/s7/pilot_before.txt, pilot_after.xml). Independent new venv/public-index installation, own online data acquisition and isolated DB smoke/development evidence are recorded separately from later clean-commit pilot.
+
+Rejected: relabeling the seven-run pilot as eight, changing core repeats/scenarios, using old .venv/generated inputs/DB state, deleting old volumes, hiding deprecation by upgrading pins, interpreting pilot as official findings, and reusing Hậu's old repository.
+
+Actual AI error: first full-test harness did not create the parent for --basetemp;423 tests passed and267 errored at setup. Retained baseline_initial_failure logs; corrected parent creation and reran. Initial shell preflight accidentally ran Git from the workspace parent and a Kit print used a non-UTF8 console; both were corrected without modifying scientific artifacts. No invented application defect or human approval.

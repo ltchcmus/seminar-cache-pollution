@@ -9,7 +9,7 @@ from cachepol.simulator import _validate_scenario
 
 
 def expand(config, descriptors, profile="core"):
-    if profile not in ("core", "sim-only", "development", "pilot"):
+    if profile not in ("core", "sim-only", "development", "pilot", "pilot-paired"):
         raise ValueError("invalid execution profile")
     validate_config(config)
     cfg_hash = hashlib.sha256(canonical_json(config)).hexdigest()
@@ -44,6 +44,8 @@ def expand(config, descriptors, profile="core"):
             rng.shuffle(conditions)
             for key in conditions:
                 d = found[key]
+                if profile == "pilot-paired" and (d["trace_id"] != "cluster052" or d["capacity_fraction"] != .05 or d["scan_fraction"] not in (0, .25)):
+                    continue
                 if profile == "development" and (d["trace_id"] != "cluster052" or d["capacity_fraction"] != .05 or d["scan_fraction"] != .25):
                     continue
                 if profile == "pilot" and layer == "sim" and (d["trace_id"] != "cluster052" or d["capacity_fraction"] != .05 or d["scan_fraction"] != .25):
@@ -52,6 +54,7 @@ def expand(config, descriptors, profile="core"):
                 rng.shuffle(pair)
                 policies = pair + (["lfu_all"] if layer == "sim" else [])
                 if profile == "development": policies = ["lru_all"]
+                if profile == "pilot-paired": policies = pair
                 for policy in policies:
                     run_id = f"{d['scenario_id']}/{policy}/run_{repeat}"
                     runs.append(dict(order=len(runs), run_id=run_id, scenario_id=d["scenario_id"], layer=layer,

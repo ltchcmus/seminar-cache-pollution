@@ -1,4 +1,4 @@
-"""Sequential execution, not S6 aggregation/claims verification."""
+"""Sequential execution followed by independent evaluation and publication outputs."""
 import hashlib
 import json
 import os
@@ -58,7 +58,7 @@ def execute(data_dir, output, profile="core", *, offline=False, purpose="develop
     output.mkdir(parents=True)
     write_json(output/"manifests/experiment.json", dict(experiment_schema_version=1, purpose=purpose,
                started_utc=utc(), plan=plan, plan_sha256=plan_sha, machine_session_id=secrets.token_hex(16),
-               environment=env, aggregation_status="pending_S6", resume="unsupported: new root required"))
+               environment=env, aggregation_status="deferred_until_raw_completion", resume="unsupported: new root required"))
     receipts = []
     try:
         db_ready = False
@@ -93,7 +93,7 @@ def execute(data_dir, output, profile="core", *, offline=False, purpose="develop
         if len(receipts) != plan["total_runs"]:
             raise RuntimeError("incomplete matrix")
         status = dict(status="ok", planned_runs=plan["total_runs"], executed_runs=len(receipts),
-                      ended_utc=utc(), raw_execution_integrity="checked", scientific_verification="pending_S6")
+                      ended_utc=utc(), raw_execution_integrity="checked", scientific_verification="deferred_to_evaluation_receipt")
         write_json(output/"manifests/execution.json", status)
         from measure import aggregate, plots, verify as evaluation_verify
         aggregate.run(output)

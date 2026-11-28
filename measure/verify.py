@@ -13,9 +13,10 @@ def expected(profile, descriptors, config):
         if profile == 'sim-only' and layer != 'sim': continue
         if profile == 'development' and (d['trace_id'] != 'cluster052' or d['capacity_fraction'] != .05 or d['scan_fraction'] != .25): continue
         if profile in ('paired-sim-development','db-parity-development') and (d['trace_id'] != 'cluster052' or d['capacity_fraction'] != .05 or d['scan_fraction'] not in (0,.25) or layer != ('sim' if profile == 'paired-sim-development' else 'db')): continue
+        if profile == 'pilot-paired' and (d['trace_id'] != 'cluster052' or d['capacity_fraction'] != .05 or d['scan_fraction'] not in (0,.25)): continue
         if profile == 'pilot' and layer == 'sim' and (d['trace_id'] != 'cluster052' or d['capacity_fraction'] != .05 or d['scan_fraction'] != .25): continue
         policies = ['lru_all'] if profile == 'development' else config[layer]['policies']
-        if profile == 'paired-sim-development': policies = ['lru_all','lru_twohit']
+        if profile in ('paired-sim-development','pilot-paired'): policies = ['lru_all','lru_twohit']
         repeats = range(1,6) if profile in ('core','sim-only','paired-sim-development') else [1]
         result.update((layer,d['scenario_id'],p,r) for p in policies for r in repeats)
     return result
@@ -44,7 +45,7 @@ def inspect(results_dir: Path, *, profile='core'):
     require(manifest['purpose'] in ('development','pilot','official'), 'invalid purpose')
     require(hashlib.sha256(canonical(plan)).hexdigest() == manifest['plan_sha256'], 'plan checksum')
     declared = plan['profile']
-    require(declared in ('core','sim-only','development','pilot','paired-sim-development','db-parity-development'), 'unknown plan profile')
+    require(declared in ('core','sim-only','development','pilot','pilot-paired','paired-sim-development','db-parity-development'), 'unknown plan profile')
     if profile != 'development':
         require(not imported and declared == profile and manifest['purpose'] == 'official', 'development/pilot contamination or wrong official scope')
         require(not manifest['environment']['code_worktree_dirty'], 'dirty official candidate')

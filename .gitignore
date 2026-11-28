@@ -30,3 +30,5 @@ external-twitter/
 # Published measurement evidence in results/ is intentionally tracked.
 
 data/s6-development/
+
+data/s7-development/

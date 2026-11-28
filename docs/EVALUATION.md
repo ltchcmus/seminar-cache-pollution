@@ -68,3 +68,8 @@ At ~2.50GB raw +approximately2.50GB Git objects, final ZIP including both .git a
 
 
 The complete historical four-run DB development collection is versioned at `results/development/s6-db-parity/` (6,180,161 raw bytes plus derived files). A fresh clone can run `python -m measure verify --results results/development/s6-db-parity --profile development` after installing the lock; no live database/credentials are needed for this audit. This is an explicitly copied historical collection, not new executions. All20 new SIM runs remain retained locally; their compact exports, raw hashes and six example figures are in docs/s6. Full official raw publication remains a later gate.
+
+
+## S7 operational integration
+
+`pilot-paired` is an additional exact eight-run pilot selection: primary cluster052/c05/s00+s25/LRU+Two-hit/repeat1 in both layers. Use `--purpose pilot`, and evaluate/verify with `--profile development`; the legacy seven-run pilot remains supported and core380 is unchanged. New raw execution receipts say evaluation is deferred to the separate evaluation receipt, rather than pending an unimplemented S6. Historical receipts are immutable and remain readable. Fresh clones must prepare inputs before the full tests and isolate their Compose project/port/volume as documented in README and CORE_HANDOFF. No new scientific metrics/definitions or official runs are introduced.

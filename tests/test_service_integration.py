@@ -3,6 +3,7 @@ from dataclasses import asdict, replace
 import json
 from pathlib import Path
 import subprocess
+import sys
 import threading
 from urllib.parse import quote
 
@@ -22,7 +23,7 @@ from tests.simulator_support import ROOT, POLICIES, fixture, read_json, read_log
 def postgres():
     # Required real integration. Unavailable Docker/database FAILS, never skips.
     if not (ROOT/".env").exists():
-        subprocess.run([str(ROOT/".venv/Scripts/python.exe"), "scripts/local_db.py", "init-env"], cwd=ROOT, check=True)
+        subprocess.run([sys.executable, "scripts/local_db.py", "init-env"], cwd=ROOT, check=True)
     subprocess.run(["docker", "compose", "config", "--quiet"], cwd=ROOT, check=True, capture_output=True)
     subprocess.run(["docker", "compose", "up", "-d", "--wait", "postgres"], cwd=ROOT, check=True, capture_output=True)
     db = Database(DBConfig.from_env())

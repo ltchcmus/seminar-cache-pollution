@@ -16,7 +16,7 @@ def main(argv=None):
     smoke.add_argument("--output", type=Path, required=True)
     smoke.add_argument("--sim-only", action="store_true")
     reproduce = sub.add_parser("reproduce")
-    reproduce.add_argument("--profile", choices=("core", "sim-only", "development", "pilot"), default="core")
+    reproduce.add_argument("--profile", choices=("core", "sim-only", "development", "pilot", "pilot-paired"), default="core")
     reproduce.add_argument("--output", type=Path)
     reproduce.add_argument("--data-dir", type=Path, default=Path("data"))
     reproduce.add_argument("--offline", action="store_true")

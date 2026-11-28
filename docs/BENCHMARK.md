@@ -109,3 +109,8 @@ There is **no automatic resume**. Choose a new experiment root after a failure/s
 ## Hậu's later handoff checklist
 
 After S6/S7 approval: clone exact candidate SHA, install lock, verify versions and free disk, prepare/verify pinned data (or import verified cache), run unit/full integration tests and both smoke modes, inspect core dry-run380/order/hashes, run separately labeled pilot, then freeze host/config/source and run the authorized full core once with five repeats. Retain complete `results/`, failed attempts, receipts/checksums and measured environment; invoke S6 aggregate/verify only after they are actually implemented. Compare a sample of raw outcomes/counters yourself. This draft does not claim independent QA, fresh-clone handoff acceptance or official measurements.
+
+
+## S7 pilot and release runbook
+
+Use `python -m measure reproduce --profile pilot-paired --purpose pilot --offline --output data/s7-development/PILOT_ID` for the required eight runs (four SIM/four DB with both zero-scan controls and both primary policies). Legacy `pilot` still selects seven runs. README, CORE_HANDOFF and QA_RUNBOOK give current fresh-clone ordering, dedicated COMPOSE_PROJECT_NAME/port/volume, evaluation commands and no-resume workflow. Complete one-command execution now performs S6 aggregation/figures/verification and writes evaluation.json; old pending_S6 fields in historical raw receipts do not certify evaluation. Official core is code/dry-run audited at S7, not executed. Hậu must independently run the application/QA before official measurement. Scientific matrix/config/schema and S1–S6 producer algorithms remain unchanged.
