@@ -1,0 +1,11 @@
+{
+  "requirements.lock": "2be5e2f9063246054d61fd3d4109b821eb2d2c8f17fa7d9d27c467e736958756",
+  "pyproject.toml": "66bbfda39a60eb6f41447820fd2bf31d787dd959e29b45f3b18955513e3a0fe7",
+  "docker-compose.yml": "a91204df29c618206179f237c9714c5a584f3c5b5726ae97f032704ebb0bfeee",
+  "measure/scenarios.json": "e35a9214b289e88173602f7391671e94b90411c473292ff3d7e1b6cb81314f2e",
+  "data/scenarios.json": "255e84825d8de8f8657399878c19551ca4fa25d78dd92a7923dc16712bbbaea9",
+  "data/manifest.json": "5659efb3afac2f6fa578ce40d2f7115c945f3da7e668b6829725efbfdc9e950a",
+  "docs/schemas/contract.schema.json": "be1f276fd4815dc3c63eb99a1090027436773b4aa0d84e24df1f6118546a5586",
+  "docs/CONTRACT.md": "1c3361e084604ba38ddd5d8fd7be5458397162ced252c5ebfec3537bf3443876",
+  "docs/EXPERIMENT_PROTOCOL.md": "7a1c2bb6c6b8d586fa9f351286ebe5a5213cc9df5e3e2c72b6118ed692e5ca40"
+}

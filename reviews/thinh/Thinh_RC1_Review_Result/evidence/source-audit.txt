@@ -1,0 +1,40 @@
+Release source references, static inspection
+112:                policy, lookup = self.policy, self.policy.lookup(key)
+199:                    row = self.database.read(key)  # no policy lock held during pool wait / SQL
+209:                            policy.complete_miss(key, payload)
+16:READ_SQL = "SELECT payload FROM items WHERE key=%s"
+137:                    row = conn.execute(READ_SQL, (key,)).fetchone()
+192:                    cursor.execute('SELECT key,payload FROM items ORDER BY key COLLATE "C"')
+25:HTTP_CONFIG = dict(concurrency=1, max_connections=1, max_keepalive_connections=1,
+28:                   retries=0, redirects=False, http2=False, trust_env=False)
+38:    limits = httpx.Limits(max_connections=1, max_keepalive_connections=1, keepalive_expiry=30)
+39:    return httpx.AsyncClient(base_url=url, transport=httpx.AsyncHTTPTransport(retries=0, limits=limits),
+178:                    raise ReplayFailure("terminal workload failure; preserved evidence, no retries or further dispatch")
+298:                       concurrency=1, offered_rps=None, scenario=scenario, phase_summaries=replay["phase_summaries"], recovery=None,
+299:                        found = policy.lookup(row.key)
+304:                            policy.complete_miss(row.key, value)
+measure/aggregate.py:112:        recovery_summary.append(dict(**{k:rows[0][k] for k in (*IDENTITY,'scenario_id')},unit='post requests',**s,**{'conditional_'+k:v for k,v in dist.items()},conditional_unavailable_reason='no recovered runs' if not dist['n'] else '',raw_paths=[r['raw_path'] for r in rows]))
+measure/aggregate.py:137:def run(results_dir: Path) -> Path:
+measure/aggregate.py:151:    publish(out/'tables.md',text.encode()); publish(Path(results_dir)/'verification.json',canonical(report))
+measure/verify.py:141:def run(results_dir: Path, *, profile: str = 'core') -> None:
+measure/verify.py:154:    publish(Path(results_dir)/'verification.json',canonical(report))
+Pinned release instruction, handoff, and stage-document tree IDs
+100644 blob 07904582f168d999af0b564d5ce19ffd3e8169d9	AGENTS.md
+100644 blob 2c4e0df36487fdabcb42e49dbd9be598fb8fc100	README.md
+100644 blob 9d756a5a5f62ac4ed7e1fff9bbb57bbde430255a	docs/CONTRACT.md
+100644 blob 8a44acfc26405e8443afe59d544c211e9e95d57a	docs/CONTRACT_DECISIONS.md
+100644 blob c673901239d27ee4d408dfddea1fa4399c5992e6	docs/CORE_HANDOFF.md
+100644 blob bbf5958560d8c2471e80bb78b1747e5842369243	docs/EXPERIMENT_PROTOCOL.md
+100644 blob 7aca5b12efc58009901fbaad5e3ed9e27530e0b0	docs/QA_RUNBOOK.md
+100644 blob 289490bf11f9cc56e8440e7c14ce8e225084dfd2	docs/RESEARCH_HANDOFF.md
+100644 blob 9e7023e888fac258f853d7cf4e98cadc34c699df	docs/S01_REPORT.md
+100644 blob fc53f994ff2a7db298ac63d26bc1f1bd634803a4	docs/S0_REPORT.md
+100644 blob 719fb6c927dddd0dcf58cdd798e0622c43300587	docs/S1_REPORT.md
+100644 blob 2a66af5b0aef9de5b4445e90a337d82e7d2befa3	docs/S2_REPORT.md
+100644 blob c4c294251e0131d19351eb2d7a1d4eb775592c72	docs/S3_REPORT.md
+100644 blob 655e17661349e4ee563bd93e2a20c9e9e95b120c	docs/S4_REPORT.md
+100644 blob 20d21b90780736b020440dfdad3137a4d5f4a644	docs/S5_REPORT.md
+100644 blob 91472db36871bb56188b2df0bcca0dead4a7a56f	docs/S6_REPORT.md
+100644 blob 03519e43da00d6941c2d44600d6b0d9fabdfebc4	docs/S7_REPORT.md
+100644 blob 3444c45d6a78da117bd6ee2a1cc7521aa0709af1	docs/SCHEMA.md
+100644 blob 4b25779531a7cef4f7dd3c5a4e00d149379f3d06	docs/schemas/contract.schema.json

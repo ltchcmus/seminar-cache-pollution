@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="2" time="80.724" timestamp="2026-11-28T20:50:26.361710+07:00" hostname="review-host"><testcase classname="Thinh_RC1_Review_Result.reproducers.test_publication" name="test_T001_recovery_claim_inputs" time="0.026"><failure message="AssertionError: [('OBS00999', ['raw/db/cluster052-db-c05-s00/lru_all/run_1.json']), ('OBS01004', ['raw/db/cluster052-db-c05-s00/lru_tw...m/cluster052-sim-c05-s00/lru_all/run_1.json']), ('OBS01024', ['raw/sim/cluster052-sim-c05-s00/lru_twohit/run_1.json'])]&#10;[+1 more line; full report in element text]">def test_T001_recovery_claim_inputs():
+        with (BUNDLE/'claims.csv').open(encoding='utf8') as stream:
+            claims=list(csv.DictReader(stream))
+        with (BUNDLE/'evaluation/recovery.csv').open(encoding='utf8') as stream:
+            source=list(csv.DictReader(stream))
+        missing=[]
+        for claim in claims:
+            if claim['metric']!='conditional_median' or float(claim['scan_fraction'])==0:
+                continue
+            required={r['control_path'] for r in source if r['scenario_id']==claim['scenario_id'] and r['policy']==claim['policy']}
+            absent=required-set(json.loads(claim['source_artifact_paths']))
+            if absent: missing.append((claim['claim_id'],sorted(absent)))
+&gt;       assert not missing, missing
+E       AssertionError: [('OBS00999', ['raw/db/cluster052-db-c05-s00/lru_all/run_1.json']), ('OBS01004', ['raw/db/cluster052-db-c05-s00/lru_tw...m/cluster052-sim-c05-s00/lru_all/run_1.json']), ('OBS01024', ['raw/sim/cluster052-sim-c05-s00/lru_twohit/run_1.json'])]
+E       assert not [('OBS00999', ['raw/db/cluster052-db-c05-s00/lru_all/run_1.json']), ('OBS01004', ['raw/db/cluster052-db-c05-s00/lru_tw...m/cluster052-sim-c05-s00/lru_all/run_1.json']), ('OBS01024', ['raw/sim/cluster052-sim-c05-s00/lru_twohit/run_1.json'])]
+
+..\Thinh_RC1_Review_Result\reproducers\test_publication.py:25: AssertionError</failure></testcase><testcase classname="Thinh_RC1_Review_Result.reproducers.test_publication" name="test_T002_completed_figure_inventory" time="80.555"><failure message="AssertionError: Completed figure mapping missing; the published claims reference this exact file.&#10;assert 0 != 0&#10; +  where 0 = CompletedProcess(args=['&lt;workspace&gt;\\thinh-rc1-source\\.venv\\Scripts\\python.exe', '-m...&quot;declared_profile&quot;: &quot;pilot-paired&quot;, &quot;verified_runs&quot;: 8, &quot;expected_runs&quot;: 8, &quot;official_core_pass&quot;: false}\n', stderr='').returncode">tmp_path = WindowsPath('&lt;user-home&gt;/AppData/Local/Temp/pytest-review/pytest-11/test_T002_completed_figure_inv0')
+
+    def test_T002_completed_figure_inventory(tmp_path):
+        copy=tmp_path/'evidence'
+        shutil.copytree(BUNDLE,copy)
+        receipt=json.loads((copy/'manifests/evaluation.json').read_bytes())
+        assert receipt['status']=='evaluated' and receipt['figures']&gt;0
+        mapping=copy/'figures/plot_data.json'
+        assert mapping.is_file()
+        mapping.unlink()
+        proc=subprocess.run([sys.executable,'-m','measure','verify','--results',str(copy),'--profile','development'],capture_output=True,text=True)
+        print('verify exit',proc.returncode,proc.stdout[-500:],proc.stderr[-500:])
+&gt;       assert proc.returncode!=0, 'Completed figure mapping missing; the published claims reference this exact file.'
+E       AssertionError: Completed figure mapping missing; the published claims reference this exact file.
+E       assert 0 != 0
+E        +  where 0 = CompletedProcess(args=['&lt;workspace&gt;\\thinh-rc1-source\\.venv\\Scripts\\python.exe', '-m..."declared_profile": "pilot-paired", "verified_runs": 8, "expected_runs": 8, "official_core_pass": false}\n', stderr='').returncode
+
+..\Thinh_RC1_Review_Result\reproducers\test_publication.py:38: AssertionError</failure></testcase></testsuite></testsuites>

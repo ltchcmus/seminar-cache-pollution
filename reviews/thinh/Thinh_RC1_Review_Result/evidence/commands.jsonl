@@ -1,0 +1,24 @@
+{"name": "versions", "command": ["python", "--version"], "project": "cachepol-thinh-rc1-qa", "port": "55591", "exit": 0, "duration_s": 2.17}
+{"name": "pip-check", "command": ["python", "-m", "pip", "check"], "project": "cachepol-thinh-rc1-qa", "port": "55591", "exit": 0, "duration_s": 3.02}
+{"name": "lock", "command": ["python", "-m", "pip", "freeze", "--exclude-editable"], "project": "cachepol-thinh-rc1-qa", "port": "55591", "exit": 0, "duration_s": 6.73}
+{"name": "profile-help", "command": ["python", "-m", "measure", "reproduce", "--help"], "project": "cachepol-thinh-rc1-qa", "port": "55591", "exit": 0, "duration_s": 2.22}
+{"name": "init-env", "command": ["python", "scripts/local_db.py", "init-env"], "project": "cachepol-thinh-rc1-qa", "port": "55591", "exit": 0, "duration_s": 4.62}
+{"name": "compose-config", "command": ["docker", "compose", "config", "--quiet"], "project": "cachepol-thinh-rc1-qa", "port": "55591", "exit": 0, "duration_s": 1.66}
+{"name": "postgres-up", "command": ["docker", "compose", "up", "-d", "--wait", "postgres"], "project": "cachepol-thinh-rc1-qa", "port": "55591", "exit": 0, "duration_s": 25.81}
+{"name": "init", "command": ["python", "scripts/local_db.py", "init"], "project": "cachepol-thinh-rc1-qa", "port": "55591", "exit": 0, "duration_s": 3.31}
+{"name": "health", "command": ["python", "scripts/local_db.py", "health"], "project": "cachepol-thinh-rc1-qa", "port": "55591", "exit": 0, "duration_s": 2.89}
+{"name": "prepare", "command": ["python", "-m", "measure", "prepare"], "project": "cachepol-thinh-rc1-qa", "port": "55591", "exit": 0, "duration_s": 26.5}
+{"name": "prepared-audit", "command": ["python", "scripts/verify_prepared_data.py", "--data-dir", "data", "--output", "data/s7-development/thinh-prepared.json"], "project": "cachepol-thinh-rc1-qa", "port": "55591", "exit": 0, "duration_s": 6.62}
+{"name": "plan", "command": ["python", "-m", "measure", "reproduce", "--profile", "core", "--dry-run"], "project": "cachepol-thinh-rc1-qa", "port": "55591", "exit": 0, "duration_s": 2.8}
+{"name": "suite", "command": ["python", "-m", "pytest", "-q", "--junitxml=data/s7-development/thinh-suite.xml"], "project": "cachepol-thinh-rc1-qa", "port": "55591", "exit": 0, "duration_s": 1492.92}
+{"name": "smoke", "command": ["python", "-m", "measure", "smoke", "--output", "data/s7-development/thinh-smoke"], "project": "cachepol-thinh-rc1-qa", "port": "55591", "exit": 0, "duration_s": 21.95}
+{"name": "seed", "command": ["python", "scripts/local_db.py", "seed"], "project": "cachepol-thinh-rc1-qa", "port": "55591", "exit": 0, "duration_s": 1.7}
+{"name": "prewarm", "command": ["python", "scripts/local_db.py", "prewarm"], "project": "cachepol-thinh-rc1-qa", "port": "55591", "exit": 0, "duration_s": 1.25}
+{"name": "demo", "command": ["python", "<workspace>\\Thinh_RC1_Review_Result\\tests\\http_demo.py"], "project": "cachepol-thinh-rc1-qa", "port": "55591", "exit": 0, "duration_s": 4.95}
+{"name": "qa-stop", "command": ["docker", "compose", "stop", "postgres"], "project": "cachepol-thinh-rc1-qa", "port": "55591", "exit": 0, "duration_s": 1.22}
+{"name": "pilot", "command": ["python", "-m", "measure", "reproduce", "--profile", "pilot-paired", "--purpose", "pilot", "--offline", "--output", "data/s7-development/thinh-pilot"], "project": "cachepol-thinh-rc1-pilot", "port": "55592", "exit": 0, "duration_s": 515.83}
+{"name": "parity", "command": ["python", "scripts/check_pilot_parity.py", "--results", "data/s7-development/thinh-pilot", "--models", "data/s7-development/thinh-models", "--output", "data/s7-development/thinh-parity.json"], "project": "cachepol-thinh-rc1-pilot", "port": "55592", "exit": 0, "duration_s": 8.22}
+{"name": "verify", "command": ["python", "-m", "measure", "verify", "--results", "data/s7-development/thinh-pilot", "--profile", "development"], "project": "cachepol-thinh-rc1-pilot", "port": "55592", "exit": 0, "duration_s": 77.33}
+{"name": "pilot-stop", "command": ["docker", "compose", "stop", "postgres"], "project": "cachepol-thinh-rc1-pilot", "port": "55592", "exit": 0, "duration_s": 1.17}
+{"name": "pilot-oracle", "command": ["python", "-m", "pytest", "-q", "-s", "-p", "no:cacheprovider", "<review>/tests/test_pilot.py", "--junitxml=<review>/evidence/pilot-oracle.xml"], "exit": 0, "duration_s": 13.72, "bundle": "data/s7-development/thinh-pilot"}
+{"name": "fresh-regressions", "command": ["python", "-m", "pytest", "-q", "-s", "-p", "no:cacheprovider", "<review>/reproducers/test_publication.py", "--junitxml=<review>/evidence/fresh-regressions.xml"], "exit": 1, "duration_s": 86.03, "bundle": "data/s7-development/thinh-pilot"}

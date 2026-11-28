@@ -1,5 +1,5 @@
 Fverify exit 0 {"status": "verified_development", "profile": "development", "declared_profile": "pilot-paired", "verified_runs": 8, "expected_runs": 8, "official_core_pass": false}
- 
+
 F
 ================================== FAILURES ===================================
 _______________________ test_T001_recovery_claim_inputs _______________________

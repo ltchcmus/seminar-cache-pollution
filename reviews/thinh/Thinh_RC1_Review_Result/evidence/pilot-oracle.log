@@ -1,0 +1,12 @@
+cluster052-db-c05-s00 lru_all total 12000 measured 10000 misses 7380 reads/1000 738.0
+.cluster052-sim-c05-s00 lru_all total 60000 measured 50000 misses 30696 reads/1000 613.92
+.cluster052-db-c05-s25 lru_all total 12000 measured 10000 misses 7588 reads/1000 758.8
+.cluster052-sim-c05-s25 lru_all total 60000 measured 50000 misses 32095 reads/1000 641.9
+.cluster052-db-c05-s00 lru_twohit total 12000 measured 10000 misses 7681 reads/1000 768.1
+.cluster052-sim-c05-s00 lru_twohit total 60000 measured 50000 misses 34077 reads/1000 681.54
+.cluster052-db-c05-s25 lru_twohit total 12000 measured 10000 misses 7821 reads/1000 782.1
+.cluster052-sim-c05-s25 lru_twohit total 60000 measured 50000 misses 34907 reads/1000 698.14
+...Linked claims 1024
+..Verified storage entries 60
+.
+13 passed in 10.85s

@@ -1,0 +1,7 @@
+{
+  "verdict": "PASS",
+  "descriptors": 26,
+  "workloads": 10,
+  "budgets": 7,
+  "reproducibility": null
+}

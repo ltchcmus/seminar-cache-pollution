@@ -1,0 +1,14 @@
+usage: python -m measure reproduce [-h]
+                                   [--profile {core,sim-only,development,pilot,pilot-paired}]
+                                   [--output OUTPUT] [--data-dir DATA_DIR]
+                                   [--offline] [--dry-run]
+                                   [--purpose {development,pilot,official}]
+
+options:
+  -h, --help            show this help message and exit
+  --profile {core,sim-only,development,pilot,pilot-paired}
+  --output OUTPUT
+  --data-dir DATA_DIR
+  --offline
+  --dry-run
+  --purpose {development,pilot,official}

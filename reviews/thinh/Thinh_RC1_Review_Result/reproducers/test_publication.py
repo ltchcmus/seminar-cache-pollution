@@ -1,18 +1,19 @@
 """Regression expectations for completed evidence, using disposable local copies."""
 import csv
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
 import sys
 
-TAGGED = Path('results/pilot/s7-rc1')
+BUNDLE = Path(os.environ.get('THINH_PILOT', 'results/pilot/s7-rc1'))
 
 
 def test_T001_recovery_claim_inputs():
-    with (TAGGED/'claims.csv').open(encoding='utf8') as stream:
+    with (BUNDLE/'claims.csv').open(encoding='utf8') as stream:
         claims=list(csv.DictReader(stream))
-    with (TAGGED/'evaluation/recovery.csv').open(encoding='utf8') as stream:
+    with (BUNDLE/'evaluation/recovery.csv').open(encoding='utf8') as stream:
         source=list(csv.DictReader(stream))
     missing=[]
     for claim in claims:
@@ -26,11 +27,7 @@ def test_T001_recovery_claim_inputs():
 
 def test_T002_completed_figure_inventory(tmp_path):
     copy=tmp_path/'evidence'
-    shutil.copytree('results/development/s6-db-parity',copy)
-    # Use a complete evaluated tree that already carries the final receipt.
-    if not (copy/'manifests/evaluation.json').exists():
-        copy=tmp_path/'completed'
-        shutil.copytree(TAGGED,copy)
+    shutil.copytree(BUNDLE,copy)
     receipt=json.loads((copy/'manifests/evaluation.json').read_bytes())
     assert receipt['status']=='evaluated' and receipt['figures']>0
     mapping=copy/'figures/plot_data.json'

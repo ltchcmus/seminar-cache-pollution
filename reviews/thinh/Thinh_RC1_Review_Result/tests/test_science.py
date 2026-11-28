@@ -1,11 +1,8 @@
 """Run with python -m pytest from the detached release root."""
-from fractions import Fraction
 from itertools import product
 from pathlib import Path
-import csv
 import hashlib
 import json
-import math
 import random
 import pytest
 from cachepol.policies import create_policy

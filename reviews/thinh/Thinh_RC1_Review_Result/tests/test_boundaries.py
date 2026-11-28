@@ -1,6 +1,3 @@
-from pathlib import Path
-import csv
-import json
 import shutil
 import subprocess
 import sys
@@ -64,8 +61,7 @@ def test_T23_median_of_matched_differences():
             records.append(dict(run=run,windows=[0]*30,metrics={'hits':count},path=f'raw/sim/{sid}/{policy}/run_{repeat}.json'))
     output=tables(records,{'purpose':'development','limitations':[],'status':'fixture'})
     delta=next(r for r in output['paired_summary.csv'] if r['metric']=='hits' and r['statistic']=='delta')
-    # Paired differences 100, 1, -51 have median 1; change the middle value
-    # of the baseline to exercise a case distinct from marginal medians below.
+    # These repeat differences are 100, 1 and -51.
     assert delta['median']==1
     records[1]['metrics']['hits']=5
     output=tables(records,{'purpose':'development','limitations':[],'status':'fixture'})

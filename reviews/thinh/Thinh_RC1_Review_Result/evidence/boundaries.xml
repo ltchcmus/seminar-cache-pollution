@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="8" time="18.413" timestamp="2026-11-28T20:20:47.834312+07:00" hostname="review-host"><testcase classname="Thinh_RC1_Review_Result.tests.test_boundaries" name="test_T10_multiple_victims_and_touch" time="0.001" /><testcase classname="Thinh_RC1_Review_Result.tests.test_boundaries" name="test_T11_marker_removal_and_error" time="0.001" /><testcase classname="Thinh_RC1_Review_Result.tests.test_boundaries" name="test_T12_duplicate_touch_and_frequency_reset" time="0.000" /><testcase classname="Thinh_RC1_Review_Result.tests.test_boundaries" name="test_T23_median_of_matched_differences" time="0.186" /><testcase classname="Thinh_RC1_Review_Result.tests.test_boundaries" name="test_T28_T29_archive_damage[truncated_requests]" time="4.009"><failure message="AssertionError: assert (1 != 0 and False)&#10; +  where 1 = CompletedProcess(args=['&lt;workspace&gt;\\thinh-rc1-source\\.venv\\Scripts\\python.exe', '-m...eturncode=1, stdout='', stderr='Execution failed (ValueError); preserve evidence and inspect the documented checks.\n').returncode&#10; +  and   False = any(&lt;generator object test_T28_T29_archive_damage.&lt;locals&gt;.&lt;genexpr&gt; at 0x000002165ACD6960&gt;)">tmp_path = WindowsPath('&lt;user-home&gt;/AppData/Local/Temp/pytest-review/pytest-7/test_T28_T29_archive_damage_tr0')
+variant = 'truncated_requests'
+
+    @pytest.mark.parametrize('variant',['truncated_requests','missing_run','summary_cell'])
+    def test_T28_T29_archive_damage(tmp_path,variant):
+        bundle=tmp_path/'review'
+        shutil.copytree('results/development/s6-db-parity',bundle)
+        if variant=='truncated_requests':
+            f=next(bundle.rglob('requests.jsonl.gz'))
+            with f.open('r+b') as stream: stream.truncate(f.stat().st_size-15)
+        elif variant=='missing_run':
+            next((bundle/'raw').rglob('run_1.json')).unlink()
+        else:
+            with (bundle/'summary.csv').open('ab') as stream: stream.write(b'broken\n')
+        proc=subprocess.run([sys.executable,'-m','measure','verify','--results',str(bundle),'--profile','development'],capture_output=True,text=True)
+        print(variant,'exit',proc.returncode,(proc.stderr+proc.stdout)[-500:])
+&gt;       assert proc.returncode!=0 and any(t in (proc.stderr+proc.stdout).lower() for t in ('checksum','missing','tampered','storage','mismatch','digest','gzip','size','integrity'))
+E       AssertionError: assert (1 != 0 and False)
+E        +  where 1 = CompletedProcess(args=['&lt;workspace&gt;\\thinh-rc1-source\\.venv\\Scripts\\python.exe', '-m...eturncode=1, stdout='', stderr='Execution failed (ValueError); preserve evidence and inspect the documented checks.\n').returncode
+E        +  and   False = any(&lt;generator object test_T28_T29_archive_damage.&lt;locals&gt;.&lt;genexpr&gt; at 0x000002165ACD6960&gt;)
+
+..\Thinh_RC1_Review_Result\tests\test_boundaries.py:94: AssertionError</failure></testcase><testcase classname="Thinh_RC1_Review_Result.tests.test_boundaries" name="test_T28_T29_archive_damage[missing_run]" time="0.728"><failure message="AssertionError: assert (1 != 0 and False)&#10; +  where 1 = CompletedProcess(args=['&lt;workspace&gt;\\thinh-rc1-source\\.venv\\Scripts\\python.exe', '-m...eturncode=1, stdout='', stderr='Execution failed (ValueError); preserve evidence and inspect the documented checks.\n').returncode&#10; +  and   False = any(&lt;generator object test_T28_T29_archive_damage.&lt;locals&gt;.&lt;genexpr&gt; at 0x000002165AE37140&gt;)">tmp_path = WindowsPath('&lt;user-home&gt;/AppData/Local/Temp/pytest-review/pytest-7/test_T28_T29_archive_damage_mi0')
+variant = 'missing_run'
+
+    @pytest.mark.parametrize('variant',['truncated_requests','missing_run','summary_cell'])
+    def test_T28_T29_archive_damage(tmp_path,variant):
+        bundle=tmp_path/'review'
+        shutil.copytree('results/development/s6-db-parity',bundle)
+        if variant=='truncated_requests':
+            f=next(bundle.rglob('requests.jsonl.gz'))
+            with f.open('r+b') as stream: stream.truncate(f.stat().st_size-15)
+        elif variant=='missing_run':
+            next((bundle/'raw').rglob('run_1.json')).unlink()
+        else:
+            with (bundle/'summary.csv').open('ab') as stream: stream.write(b'broken\n')
+        proc=subprocess.run([sys.executable,'-m','measure','verify','--results',str(bundle),'--profile','development'],capture_output=True,text=True)
+        print(variant,'exit',proc.returncode,(proc.stderr+proc.stdout)[-500:])
+&gt;       assert proc.returncode!=0 and any(t in (proc.stderr+proc.stdout).lower() for t in ('checksum','missing','tampered','storage','mismatch','digest','gzip','size','integrity'))
+E       AssertionError: assert (1 != 0 and False)
+E        +  where 1 = CompletedProcess(args=['&lt;workspace&gt;\\thinh-rc1-source\\.venv\\Scripts\\python.exe', '-m...eturncode=1, stdout='', stderr='Execution failed (ValueError); preserve evidence and inspect the documented checks.\n').returncode
+E        +  and   False = any(&lt;generator object test_T28_T29_archive_damage.&lt;locals&gt;.&lt;genexpr&gt; at 0x000002165AE37140&gt;)
+
+..\Thinh_RC1_Review_Result\tests\test_boundaries.py:94: AssertionError</failure></testcase><testcase classname="Thinh_RC1_Review_Result.tests.test_boundaries" name="test_T28_T29_archive_damage[summary_cell]" time="13.203"><failure message="AssertionError: assert (1 != 0 and False)&#10; +  where 1 = CompletedProcess(args=['&lt;workspace&gt;\\thinh-rc1-source\\.venv\\Scripts\\python.exe', '-m...eturncode=1, stdout='', stderr='Execution failed (ValueError); preserve evidence and inspect the documented checks.\n').returncode&#10; +  and   False = any(&lt;generator object test_T28_T29_archive_damage.&lt;locals&gt;.&lt;genexpr&gt; at 0x000002165AE37BC0&gt;)">tmp_path = WindowsPath('&lt;user-home&gt;/AppData/Local/Temp/pytest-review/pytest-7/test_T28_T29_archive_damage_su0')
+variant = 'summary_cell'
+
+    @pytest.mark.parametrize('variant',['truncated_requests','missing_run','summary_cell'])
+    def test_T28_T29_archive_damage(tmp_path,variant):
+        bundle=tmp_path/'review'
+        shutil.copytree('results/development/s6-db-parity',bundle)
+        if variant=='truncated_requests':
+            f=next(bundle.rglob('requests.jsonl.gz'))
+            with f.open('r+b') as stream: stream.truncate(f.stat().st_size-15)
+        elif variant=='missing_run':
+            next((bundle/'raw').rglob('run_1.json')).unlink()
+        else:
+            with (bundle/'summary.csv').open('ab') as stream: stream.write(b'broken\n')
+        proc=subprocess.run([sys.executable,'-m','measure','verify','--results',str(bundle),'--profile','development'],capture_output=True,text=True)
+        print(variant,'exit',proc.returncode,(proc.stderr+proc.stdout)[-500:])
+&gt;       assert proc.returncode!=0 and any(t in (proc.stderr+proc.stdout).lower() for t in ('checksum','missing','tampered','storage','mismatch','digest','gzip','size','integrity'))
+E       AssertionError: assert (1 != 0 and False)
+E        +  where 1 = CompletedProcess(args=['&lt;workspace&gt;\\thinh-rc1-source\\.venv\\Scripts\\python.exe', '-m...eturncode=1, stdout='', stderr='Execution failed (ValueError); preserve evidence and inspect the documented checks.\n').returncode
+E        +  and   False = any(&lt;generator object test_T28_T29_archive_damage.&lt;locals&gt;.&lt;genexpr&gt; at 0x000002165AE37BC0&gt;)
+
+..\Thinh_RC1_Review_Result\tests\test_boundaries.py:94: AssertionError</failure></testcase><testcase classname="Thinh_RC1_Review_Result.tests.test_boundaries" name="test_T32_predeclared_counterexample" time="0.001" /></testsuite></testsuites>
