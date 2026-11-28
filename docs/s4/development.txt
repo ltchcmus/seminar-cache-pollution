@@ -1,0 +1,8 @@
+{"case": "original", "policy": "lru_all", "sql_calls": 6, "parity": "PASS"}
+{"case": "original", "policy": "lru_twohit", "sql_calls": 6, "parity": "PASS"}
+{"case": "original", "policy": "lfu_all", "sql_calls": 5, "parity": "PASS"}
+{"case": "aabbaabb", "policy": "lru_all", "sql_calls": 2, "parity": "PASS"}
+{"case": "aabbaabb", "policy": "lru_twohit", "sql_calls": 8, "parity": "PASS"}
+{"case": "aabbaabb", "policy": "lfu_all", "sql_calls": 2, "parity": "PASS"}
+{"case": "cluster052-db-c05-s25-first32-per-phase", "policy": "lru_all", "sql_calls": 112, "parity": "PASS"}
+{"case": "cluster052-db-c05-s25-first32-per-phase", "policy": "lru_twohit", "sql_calls": 121, "parity": "PASS"}

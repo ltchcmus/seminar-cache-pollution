@@ -1,0 +1,4 @@
+Initial cleanup evidence wrapper: exit 1 before any Docker command executed.
+Python -c argument was split by a nested Docker template double quote in PowerShell.
+SyntaxError: unterminated string literal (detected at line 1)
+Corrected by using the quote-free volume-name template; retained volume unchanged.

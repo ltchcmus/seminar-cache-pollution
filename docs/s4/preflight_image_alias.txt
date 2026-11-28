@@ -1,0 +1,10 @@
+Optional existing-image inspection, before explicit S4 pull:
+docker image inspect postgres:16-alpine --format '{{json .RepoDigests}}'
+Exit code: 1
+Error response from daemon: No such image: postgres:16-alpine
+
+docker pull postgres:16.15-alpine
+Exit code: 0
+Digest: sha256:aa6cb33cf4c19c765cefcf48d96176258800870a9a1e930ad126200f9d825139
+Status: Downloaded newer image for postgres:16.15-alpine
+No unrelated image/container/volume was removed or retagged.

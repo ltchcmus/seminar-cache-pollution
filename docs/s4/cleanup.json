@@ -1,0 +1,41 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "docker",
+        "compose",
+        "stop",
+        "postgres"
+      ],
+      "exit_code": 0,
+      "output": " Container cachepol-s4-postgres-1 Stopping \n Container cachepol-s4-postgres-1 Stopped \n"
+    },
+    {
+      "argv": [
+        "docker",
+        "inspect",
+        "cachepol-s4-postgres-1",
+        "--format",
+        "{{.State.Status}}"
+      ],
+      "exit_code": 0,
+      "output": "exited\n"
+    },
+    {
+      "argv": [
+        "docker",
+        "volume",
+        "inspect",
+        "cachepol-s4_pgdata",
+        "--format",
+        "{{.Name}}"
+      ],
+      "exit_code": 0,
+      "output": "cachepol-s4_pgdata\n"
+    }
+  ],
+  "volume": "retained",
+  "unrelated_projects": "not modified",
+  "http_launcher": "owned child stopped",
+  "status": "PASS"
+}

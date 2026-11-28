@@ -1,0 +1,25 @@
+name: cachepol-s4
+services:
+  postgres:
+    image: postgres:16.15-alpine@sha256:aa6cb33cf4c19c765cefcf48d96176258800870a9a1e930ad126200f9d825139
+    environment:
+      POSTGRES_DB: cachepol
+      POSTGRES_USER: cachepol
+      POSTGRES_PASSWORD: ${CACHEPOL_DB_PASSWORD:?Generate an ignored .env using scripts/local_db.py init-env}
+      POSTGRES_INITDB_ARGS: --encoding=UTF8 --locale=C
+    ports:
+      - "127.0.0.1:${CACHEPOL_DB_PORT:-55434}:5432"
+    command: [postgres, -c, shared_preload_libraries=pg_stat_statements, -c, pg_stat_statements.track=all, -c, shared_buffers=128MB]
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U cachepol -d cachepol"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+      start_period: 5s
+    cpus: "1.0"
+    mem_limit: 512m
+    shm_size: 128m
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+volumes:
+  pgdata:

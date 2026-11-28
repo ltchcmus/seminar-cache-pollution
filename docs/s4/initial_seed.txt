@@ -1,0 +1,6 @@
+Command: .venv/Scripts/python.exe scripts/local_db.py seed
+Exit code: 0
+Actual first S4 real workload seed (after initial QA fixture rows existed):
+{"seed":{"inserted_rows":6896,"requested_keys":6896,"total_rows":6912,"verified_rows":6896},"workloads":[{"rows":12000,"scenario_id":"cluster052-db-c05-s00","workload_sha256":"07f94c38013d78037ecf9da18346c3eaf1d001dd42af8d8e4bc6d53187b1d0d9"},{"rows":12000,"scenario_id":"cluster052-db-c05-s25","workload_sha256":"d5e2e516ad1a733d1185f35fca39c81bb2cda41c824a3388ab2424876ca37d79"}]}
+The capture is reformatted JSON from actual console output. Subsequent seed in
+development.json independently reports zero inserted and 6896 verified rows.

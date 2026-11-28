@@ -1,0 +1,212 @@
+[
+  {
+    "argv": [
+      ".venv/Scripts/python.exe",
+      "-m",
+      "pytest",
+      "-q"
+    ],
+    "exit_code": 0,
+    "output": "........................................................................ [ 14%]\n........................................................................ [ 29%]\n........................................................................ [ 43%]\n........................................................................ [ 58%]\n........................................................................ [ 73%]\n........................................................................ [ 87%]\n.............................................................            [100%]\n493 passed in 65.24s (0:01:05)\n"
+  },
+  {
+    "argv": [
+      ".venv/Scripts/python.exe",
+      "-m",
+      "pytest",
+      "-q",
+      "--junitxml=docs/s4/final.xml",
+      "-o",
+      "junit_family=xunit1"
+    ],
+    "exit_code": 0,
+    "output": "........................................................................ [ 12%]\n........................................................................ [ 24%]\n........................................................................ [ 37%]\n........................................................................ [ 49%]\n........................................................................ [ 62%]\n........................................................................ [ 74%]\n........................................................................ [ 87%]\n........................................................................ [ 99%]\n...                                                                      [100%]\n============================== warnings summary ===============================\n.venv\\Lib\\site-packages\\fastapi\\testclient.py:1\n  C:\\Users\\ACER\\Desktop\\University\\web\\proposal\\SEMINAR_F4\\seminar-cache-pollution\\.venv\\Lib\\site-packages\\fastapi\\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n    from starlette.testclient import TestClient as TestClient  # noqa\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n579 passed, 1 warning in 76.34s (0:01:16)\n"
+  },
+  {
+    "argv": [
+      ".venv/Scripts/python.exe",
+      "-m",
+      "pytest",
+      "-q",
+      "tests/test_db.py",
+      "tests/test_service.py"
+    ],
+    "exit_code": 1,
+    "evidence": "docs/s4/unit_first.txt"
+  },
+  {
+    "argv": [
+      ".venv/Scripts/python.exe",
+      "-m",
+      "pytest",
+      "-q",
+      "tests/test_db.py",
+      "tests/test_service.py",
+      "tests/test_service_integration.py",
+      "--junitxml=docs/s4/first.xml"
+    ],
+    "exit_code": 0,
+    "evidence": "docs/s4/focused_first.txt"
+  },
+  {
+    "argv": [
+      ".venv/Scripts/python.exe",
+      "-m",
+      "pytest",
+      "-q",
+      "tests/test_db.py",
+      "tests/test_service.py",
+      "tests/test_service_integration.py",
+      "--junitxml=docs/s4/focused.xml",
+      "-o",
+      "junit_family=xunit1"
+    ],
+    "exit_code": 0,
+    "evidence": "docs/s4/focused_final.txt"
+  },
+  {
+    "argv": [
+      ".venv/Scripts/python.exe",
+      "scripts/check_service_development.py",
+      "--output-dir",
+      "data/s4-development/qa-01",
+      "--evidence-path",
+      "docs/s4/development.json"
+    ],
+    "exit_code": 0,
+    "evidence": "docs/s4/development.txt"
+  },
+  {
+    "argv": [
+      ".venv/Scripts/python.exe",
+      "docs/s4/check_launcher.py"
+    ],
+    "exit_code": 0,
+    "evidence": "docs/s4/launcher.json"
+  },
+  {
+    "argv": [
+      ".venv/Scripts/python.exe",
+      "docs/s4/capture_environment.py"
+    ],
+    "exit_code": 0,
+    "evidence": "docs/s4/environment.json"
+  },
+  {
+    "argv": [
+      ".venv/Scripts/python.exe",
+      "docs/s4/check_stage.py"
+    ],
+    "exit_code": 0,
+    "evidence": "docs/s4/review.json"
+  },
+  {
+    "argv": [
+      ".venv/Scripts/python.exe",
+      "scripts/local_db.py",
+      "seed"
+    ],
+    "exit_code": 0,
+    "evidence": "docs/s4/initial_seed.txt"
+  },
+  {
+    "argv": [
+      ".venv/Scripts/python.exe",
+      "scripts/local_db.py",
+      "init-env"
+    ],
+    "exit_code": 0,
+    "output": "Created ignored local development .env; password not printed."
+  },
+  {
+    "argv": [
+      "docker",
+      "compose",
+      "up",
+      "-d",
+      "--wait",
+      "postgres"
+    ],
+    "exit_code": 0,
+    "output": "cachepol-s4-postgres-1 Healthy; own project/network/volume created"
+  },
+  {
+    "argv": [
+      ".venv/Scripts/python.exe",
+      "scripts/local_db.py",
+      "init"
+    ],
+    "exit_code": 0,
+    "output": "items schema and pg_stat_statements initialized"
+  },
+  {
+    "argv": [
+      ".venv/Scripts/python.exe",
+      "scripts/local_db.py",
+      "prewarm"
+    ],
+    "exit_code": 0,
+    "output": {
+      "rows": 6912,
+      "payload_bytes": 7077888,
+      "content_sha256": "3bb8057ebafb3ffee693a55f29529404924da9bbdb22fd2c2c50c14917a1a29a",
+      "cache_state": "unchanged"
+    }
+  },
+  {
+    "argv": [
+      ".venv/Scripts/python.exe",
+      "scripts/local_db.py",
+      "health"
+    ],
+    "exit_code": 0,
+    "output": {
+      "healthy": true
+    }
+  },
+  {
+    "evidence": "docs/s4/preflight_image_alias.txt",
+    "exit_codes": [
+      1,
+      0
+    ]
+  },
+  {
+    "evidence": "docs/s4/cleanup_command_failure.txt",
+    "exit_code": 1,
+    "category": "wrapper syntax error before execution"
+  },
+  {
+    "evidence": "docs/s4/cleanup.json",
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      ".venv/Scripts/python.exe",
+      "-m",
+      "pytest",
+      "-q",
+      "tests/test_db.py",
+      "tests/test_service.py"
+    ],
+    "exit_code": 0,
+    "evidence": "docs/s4/unit_final.txt"
+  },
+  {
+    "argv": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "git",
+      "diff",
+      "--cached",
+      "--check"
+    ],
+    "exit_code": 0
+  }
+]

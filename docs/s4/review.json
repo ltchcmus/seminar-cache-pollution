@@ -1,0 +1,24 @@
+{
+  "stage": "S4",
+  "starting_sha": "847b6723751886ca638bed576a673b10fa15d2df",
+  "frozen_scientific_artifacts_unchanged": 7,
+  "authorized_readme_change": {
+    "reason": "User S4 requires actual setup/run instructions; scientific intro unchanged",
+    "prior_sha256": "afeaf88163f16f62acf48812baebe7de1932be0d2ac46b5a8c0856e3d1aa9945",
+    "actual_sha256": "577bf97cde175db866e60d91723efe9e7c33a3ee1dbc725ba57fcf05b1876ca2"
+  },
+  "historical_freeze_manifest": "unchanged",
+  "protected_baseline_files": 38,
+  "publication_files_scanned": 159,
+  "security_findings": [],
+  "full_tests": 579,
+  "s4_unit_tests": 64,
+  "real_postgres_http_integration_tests": 22,
+  "sqlstate": "42P01",
+  "development_cases": 8,
+  "development_http_requests": 310,
+  "uniform_database_prewarm": "PASS",
+  "current_source_fingerprints": "PASS",
+  "official_runs": 0,
+  "verdict": "PASS"
+}

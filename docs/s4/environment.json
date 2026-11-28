@@ -1,0 +1,117 @@
+{
+  "python": "3.12.5",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "versions": {
+    "fastapi": "0.165.0",
+    "uvicorn": "0.54.0",
+    "starlette": "1.10.0",
+    "httpx": "0.29.0",
+    "psycopg": "3.3.9",
+    "psycopg-binary": "3.3.9",
+    "psycopg-pool": "3.3.3"
+  },
+  "commands": [
+    {
+      "argv": [
+        "docker",
+        "version",
+        "--format",
+        "{{.Server.Version}}"
+      ],
+      "exit_code": 0,
+      "output": "29.6.1\n"
+    },
+    {
+      "argv": [
+        "docker",
+        "compose",
+        "version",
+        "--short"
+      ],
+      "exit_code": 0,
+      "output": "5.3.0\n"
+    },
+    {
+      "argv": [
+        "docker",
+        "compose",
+        "config",
+        "--quiet"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "argv": [
+        "docker",
+        "image",
+        "inspect",
+        "postgres:16.15-alpine",
+        "--format",
+        "{{.Id}} {{json .RepoDigests}}"
+      ],
+      "exit_code": 0,
+      "output": "sha256:aa6cb33cf4c19c765cefcf48d96176258800870a9a1e930ad126200f9d825139 [\"postgres@sha256:aa6cb33cf4c19c765cefcf48d96176258800870a9a1e930ad126200f9d825139\"]\n"
+    },
+    {
+      "argv": [
+        "docker",
+        "inspect",
+        "cachepol-s4-postgres-1",
+        "--format",
+        "{{.Config.Image}} {{.State.Health.Status}}"
+      ],
+      "exit_code": 0,
+      "output": "postgres:16.15-alpine@sha256:aa6cb33cf4c19c765cefcf48d96176258800870a9a1e930ad126200f9d825139 healthy\n"
+    },
+    {
+      "argv": [
+        "docker",
+        "port",
+        "cachepol-s4-postgres-1",
+        "5432/tcp"
+      ],
+      "exit_code": 0,
+      "output": "127.0.0.1:55434\n"
+    },
+    {
+      "argv": [
+        "docker",
+        "compose",
+        "exec",
+        "-T",
+        "postgres",
+        "psql",
+        "-U",
+        "cachepol",
+        "-d",
+        "cachepol",
+        "-Atc",
+        "SELECT version(); SHOW server_encoding; SHOW shared_preload_libraries; SELECT count(*) FROM items;"
+      ],
+      "exit_code": 0,
+      "output": "PostgreSQL 16.15 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit\nUTF8\npg_stat_statements\n6912\n"
+    },
+    {
+      "argv": [
+        ".venv/Scripts/python.exe",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "exit_code": 0,
+      "output": "No broken requirements found.\n"
+    },
+    {
+      "argv": [
+        "git",
+        "check-ignore",
+        ".env"
+      ],
+      "exit_code": 0,
+      "output": ".env\n"
+    }
+  ],
+  "credentials": "ignored local .env, not printed",
+  "verdict": "PASS"
+}
