@@ -95,13 +95,9 @@ def execute(data_dir, output, profile="core", *, offline=False, purpose="develop
         status = dict(status="ok", planned_runs=plan["total_runs"], executed_runs=len(receipts),
                       ended_utc=utc(), raw_execution_integrity="checked", scientific_verification="deferred_to_evaluation_receipt")
         write_json(output/"manifests/execution.json", status)
-        from measure import aggregate, plots, verify as evaluation_verify
-        aggregate.run(output)
-        figures = plots.run(output)
+        from measure.verify import evaluate
         evaluation_profile = profile if purpose == "official" else "development"
-        evaluation_verify.run(output, profile=evaluation_profile)
-        evaluated = dict(status="evaluated", scope=evaluation_profile, figures=len(figures), official_core_pass=purpose == "official" and profile == "core")
-        write_json(output/"manifests/evaluation.json", evaluated)
+        evaluated = evaluate(output, profile=evaluation_profile)
         import csv
         with (output/"summary.csv").open(encoding="utf-8", newline="") as stream:
             headline = [{k: row[k] for k in ("scenario_id", "policy", "metric", "unit", "n", "median", "minimum", "maximum")}

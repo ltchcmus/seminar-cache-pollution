@@ -90,7 +90,7 @@ def test_tampered_derived_table_rejected(real_root,tmp_path):
     p=root/'evaluation/summary.csv';p.write_bytes(p.read_bytes().replace(b'0.3581',b'0.9581'))
     # Always change an actual CSV byte, independently of measured values.
     p.write_bytes(p.read_bytes()+b'fake\n')
-    with pytest.raises(ValueError,match='tampered derived'):run(root,profile='development')
+    with pytest.raises(ValueError,match='tampered derived'):run(root,profile='development',scope='tables')
 
 
 def test_independent_core_coverage_enumeration():

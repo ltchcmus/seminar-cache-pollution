@@ -27,26 +27,80 @@ def rows(path):
     with path.open(encoding='utf-8',newline='') as f: return list(csv.DictReader(f))
 
 
-def run(results_dir: Path) -> list[Path]:
+def facet(row, name):
+    if name == 'capacity':
+        return row['trace_id'], 'scan ' + row['scan_fraction']
+    base = row['trace_id'], 'capacity ' + row['capacity_fraction']
+    if name in ('recovery', 'tradeoffs'):
+        return (*base, 'scan ' + row['scan_fraction'])
+    return base
+
+
+def figure_points(layer, name, metric, summary, paired, windows):
+    if name == 'recovery':
+        groups = {}
+        for row in windows:
+            if row['layer'] == layer:
+                groups.setdefault((row['scenario_id'], row['policy']), []).append(row)
+        return [row for key in sorted(groups) for row in groups[key]]
+    if name == 'tradeoffs':
+        conditions = {}
+        for row in summary:
+            if row['layer'] == layer:
+                conditions.setdefault((row['scenario_id'], row['policy']), {})[row['metric']] = row
+        backend = 'modeled_backend_reads_per_1000' if layer == 'sim' else 'db_select_attempts_per_1000'
+        points = []
+        for metrics in conditions.values():
+            a, b = metrics['hot_retention_scan'], metrics[backend]
+            if a['median'] and b['median']:
+                points.extend((a, b))
+        return points
+    metrics = {
+        'http_latency': ('latency_p50_ms', 'latency_p95_ms', 'latency_p99_ms'),
+        'logical_memory': ('resident_bytes', 'ghost_bytes', 'peak_logical_bytes'),
+        'hot_retention': ('hot_retention_pre', 'hot_retention_scan', 'hot_retention_post'),
+    }.get(name, (metric,))
+    source = paired if name == 'paired_changes' else summary
+    axis = 'capacity_fraction' if name == 'capacity' else 'scan_fraction'
+    grouping = 'scan_fraction' if name == 'capacity' else 'capacity_fraction'
+    selected = [r for r in source if r['layer'] == layer and r['metric'] in metrics
+                and (name != 'paired_changes' or r['statistic'] == 'percentage_points')]
+    return sorted(selected, key=lambda r: (
+        r['trace_id'], r[grouping], r['policy'], r['metric'], float(r[axis])
+    ))
+
+
+def mapping_entry(layer, spec, summary, points, purpose):
+    name, title, _, xlabel, ylabel = spec
+    return dict(layer=layer, figure=name, title=title, xlabel=xlabel, ylabel=ylabel,
+                facets=sorted({facet(r, name) for r in summary if r['layer'] == layer}),
+                spread='minimum–maximum of per-run values',
+                watermark='DEVELOPMENT ONLY' if purpose != 'official' else None, points=points)
+
+
+def run(results_dir: Path, *, audit=None) -> list[Path]:
     import matplotlib
     matplotlib.use('Agg',force=True)
     import matplotlib.pyplot as plt
-    from measure.verify import inferred_profile, run as verify
+    from measure.verify import check_tables, inferred_profile, run as verify
     root = Path(results_dir)
-    verify(root,profile=inferred_profile(root))
-    report = read(root/'verification.json')
+    if audit is None:
+        verify(root, profile=inferred_profile(root), scope='tables')
+        report = read(root/'verification.json')
+    else:
+        records, report = audit
+        check_tables(root, report, records, required=True)
     summary = rows(root/'evaluation/summary.csv')
     paired = rows(root/'evaluation/paired_summary.csv')
     window_rows = rows(root/'evaluation/phase_windows.csv')
     recovery = rows(root/'evaluation/recovery.csv')
     output = root/'figures'; files=[]; mapping=[]
     for layer in sorted({r['layer'] for r in summary}):
-        for name,title,metric,xlabel,ylabel in SPECS:
-            def facet(row):
-                if name == 'capacity': return (row['trace_id'],'scan '+row['scan_fraction'])
-                if name in ('recovery','tradeoffs'): return (row['trace_id'],'capacity '+row['capacity_fraction'],'scan '+row['scan_fraction'])
-                return (row['trace_id'],'capacity '+row['capacity_fraction'])
-            keys=sorted({facet(r) for r in summary if r['layer']==layer})
+        for spec in SPECS:
+            name,title,metric,xlabel,ylabel = spec
+            entry = mapping_entry(layer, spec, summary, [], report['purpose'])
+            keys = entry['facets']
+            selected = figure_points(layer, name, metric, summary, paired, window_rows)
             cols=min(3,len(keys)); count_rows=math.ceil(len(keys)/cols)
             fig,axes=plt.subplots(count_rows,cols,figsize=(7*cols,4.8*count_rows),layout='constrained',squeeze=False)
             panels=dict(zip(keys,axes.flat))
@@ -56,10 +110,10 @@ def run(results_dir: Path) -> list[Path]:
             points=[]
             if name == 'recovery':
                 groups={}
-                for r in window_rows:
-                    if r['layer'] == layer: groups.setdefault((r['scenario_id'],r['policy']),[]).append(r)
+                for r in selected:
+                    groups.setdefault((r['scenario_id'],r['policy']),[]).append(r)
                 for (scenario,policy), rs in sorted(groups.items()):
-                    ax=panels[facet(rs[0])]
+                    ax=panels[facet(rs[0], name)]
                     color,marker,label=STYLES[policy]
                     buckets={i:[r for r in rs if int(r['window_index'])==i] for i in range(30)}
                     x=[int(buckets[i][0]['end_offset_exclusive']) for i in range(30)]
@@ -72,30 +126,25 @@ def run(results_dir: Path) -> list[Path]:
                     if any(r['control_hit_rate'] for r in rs): ax.plot(x,cy,color=color,linestyle='--',alpha=.6,label=f'{label} matched control')
                     points.extend(rs)
                 for key,ax in panels.items():
-                    counts={status:sum(r['layer']==layer and facet(r)==key and r['status']==status for r in recovery) for status in ('recovered','censored','unavailable')}
+                    counts={status:sum(r['layer']==layer and facet(r, name)==key and r['status']==status for r in recovery) for status in ('recovered','censored','unavailable')}
                     ax.text(.01,.02,'; '.join(f'{k}: {v}' for k,v in counts.items()),transform=ax.transAxes,fontsize=7)
             elif name == 'tradeoffs':
-                conditions={(r['scenario_id'],r['policy']):{} for r in summary if r['layer']==layer}
-                for r in summary:
-                    if r['layer']==layer: conditions[(r['scenario_id'],r['policy'])][r['metric']]=r
-                for (scenario,policy), ms in sorted(conditions.items()):
-                    a,b=ms['hot_retention_scan'],ms['modeled_backend_reads_per_1000' if layer=='sim' else 'db_select_attempts_per_1000']
-                    if a['median'] and b['median']:
-                        ax=panels[facet(a)]
-                        color,marker,label=STYLES[policy];ax.scatter(float(a['median']),float(b['median']),color=color,marker=marker,label=f'{scenario} {label}')
-                        points.extend([a,b])
+                for a,b in zip(selected[::2],selected[1::2],strict=True):
+                    ax=panels[facet(a, name)]
+                    color,marker,label=STYLES[a['policy']]
+                    ax.scatter(float(a['median']),float(b['median']),color=color,marker=marker,label=f"{a['scenario_id']} {label}")
+                    points.extend([a,b])
             else:
                 metrics = [metric]
                 if name == 'http_latency': metrics=['latency_p50_ms','latency_p95_ms','latency_p99_ms']
                 if name == 'logical_memory': metrics=['resident_bytes','ghost_bytes','peak_logical_bytes']
                 if name == 'hot_retention': metrics=['hot_retention_pre','hot_retention_scan','hot_retention_post']
-                selected = [r for r in (paired if name=='paired_changes' else summary) if r['layer']==layer and r['metric'] in metrics and (name!='paired_changes' or r['statistic']=='percentage_points')]
                 groups={}
                 for r in selected:
                     key=(r['trace_id'],r['scan_fraction'] if name=='capacity' else r['capacity_fraction'],r['policy'],r['metric'])
                     groups.setdefault(key,[]).append(r)
                 for (trace,condition,policy,m),rs in sorted(groups.items()):
-                    ax=panels[facet(rs[0])]
+                    ax=panels[facet(rs[0], name)]
                     rs.sort(key=lambda r:float(r['capacity_fraction'] if name=='capacity' else r['scan_fraction']))
                     color,marker,label=STYLES[policy]
                     if len(metrics)>1:marker=('o','s','^')[metrics.index(m)]
@@ -106,7 +155,7 @@ def run(results_dir: Path) -> list[Path]:
                     ax.errorbar(x,y,yerr=[lower,upper],color=color,marker=marker,linestyle='none',capsize=3,label=f'{trace} {condition} {label} {m}; n='+','.join(r['n'] for r in rs))
                     points.extend(rs)
             for key,ax in panels.items():
-                panel_points=[p for p in points if facet(p)==key]
+                panel_points=[p for p in points if facet(p, name)==key]
                 valid = any(p.get('median','') != '' for p in panel_points) if name not in ('recovery','tradeoffs') else bool(panel_points)
                 if not valid: ax.text(.5,.5,'Unavailable in this evidence scope',ha='center',transform=ax.transAxes)
                 handles,labels=ax.get_legend_handles_labels()
@@ -122,6 +171,7 @@ def run(results_dir: Path) -> list[Path]:
                 path=output/f'{layer}_{name}.{suffix}';path.parent.mkdir(parents=True,exist_ok=True)
                 fig.savefig(path,dpi=160,metadata={'Creator':'seminar-cache-pollution S6'} if suffix=='svg' else None); files.append(path)
             plt.close(fig)
-            mapping.append(dict(layer=layer,figure=name,title=title,xlabel=xlabel,ylabel=ylabel,facets=keys,spread='minimum–maximum of per-run values',watermark='DEVELOPMENT ONLY' if report['purpose'] != 'official' else None,points=points))
+            entry['points'] = points
+            mapping.append(entry)
     publish(output/'plot_data.json',canonical(dict(styles=STYLES,figures=mapping)))
     return files

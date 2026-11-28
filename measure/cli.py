@@ -26,6 +26,8 @@ def main(argv=None):
         p = sub.add_parser(name)
         p.add_argument("--results", type=Path, default=Path("results"))
         p.add_argument("--profile", choices=("core", "sim-only", "development"), default="core")
+        if name == "verify":
+            p.add_argument("--scope", choices=("raw", "completed", "official"), default="completed")
     args = parser.parse_args(argv)
     try:
         if args.command == "prepare":
@@ -45,16 +47,13 @@ def main(argv=None):
                 from measure.runner import execute
                 print(json.dumps(execute(args.data_dir, args.output, args.profile, offline=args.offline, purpose=args.purpose)))
         else:
-            from measure import aggregate, plots, verify
-            verify.inspect(args.results, profile=args.profile)
-            if args.command == "aggregate":
-                aggregate.run(args.results)
-                plots.run(args.results)
-            elif args.command == "plots":
-                plots.run(args.results)
-            verify.run(args.results, profile=args.profile)
-            report = json.loads((args.results/"verification.json").read_text(encoding="utf-8"))
-            print(json.dumps({k: report[k] for k in ("status", "profile", "declared_profile", "verified_runs", "expected_runs", "official_core_pass")}))
+            from measure import verify
+            if args.command == "verify":
+                report = verify.run(args.results, profile=args.profile, scope=args.scope)
+            else:
+                verify.evaluate(args.results, profile=args.profile, include_tables=args.command == "aggregate")
+                report = json.loads((args.results/"verification.json").read_text(encoding="utf-8"))
+            print(json.dumps({k: report[k] for k in ("status", "profile", "declared_profile", "verified_runs", "expected_runs", "official_core_pass", "verification_scope")}))
         return 0
     except KeyboardInterrupt:
         print("Interrupted: evidence preserved; restart with a fresh output root.", file=sys.stderr)

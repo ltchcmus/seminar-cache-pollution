@@ -9,7 +9,7 @@ from tests.evaluation_support import development_root
 
 def test_real_s5_end_to_end(tmp_path):
     root=development_root(tmp_path/'real')
-    output=aggregate.run(root);verify.run(root,profile='development')
+    output=aggregate.run(root);verify.run(root,profile='development',scope='tables')
     report=read(root/'verification.json')
     assert report['verified_runs']==2 and report['official_core_pass'] is False
     with (output/'per_run_metrics.csv').open() as f:rows=list(csv.DictReader(f))

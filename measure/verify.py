@@ -138,17 +138,162 @@ def inferred_profile(root):
     return m['plan']['profile'] if m['purpose'] == 'official' else 'development'
 
 
-def run(results_dir: Path, *, profile: str = 'core') -> None:
-    records, report = inspect(results_dir,profile=profile)
-    # Check all published CSV/claims against a fresh raw recomputation. Rendering is
-    # shared, evidence inspection is independent of the producer summaries.
-    from measure.aggregate import tables, csv_bytes, publish
-    out = Path(results_dir)/'evaluation'
-    if any((Path(results_dir)/n).exists() for n in ('summary.csv','phase_windows.csv','claims.csv')):
+def scoped_report(report, scope):
+    result = dict(report, verification_scope=scope)
+    if scope not in ('completed', 'official'):
+        result.update(status='verified_' + scope, official_core_pass=False)
+    return result
+
+
+def check_tables(root, report, records, *, required):
+    from measure.aggregate import tables, csv_bytes, markdown_bytes
+    out = root/'evaluation'
+    frozen = ('summary.csv', 'phase_windows.csv', 'claims.csv')
+    if required or any((root/name).exists() for name in frozen):
         require(out.is_dir(), 'partial derived exports: missing evaluation directory')
-    if out.exists():
-        for name, rows in tables(records,report).items():
-            require((out/name).read_bytes() == csv_bytes(rows), f'tampered derived table {name}')
-            if name in ('summary.csv','phase_windows.csv','claims.csv'):
-                require((Path(results_dir)/name).read_bytes() == csv_bytes(rows), f'tampered frozen export {name}')
-    publish(Path(results_dir)/'verification.json',canonical(report))
+    if not out.exists():
+        return []
+    exported = tables(records, report)
+    artifacts = []
+    for name, rows in exported.items():
+        expected = csv_bytes(rows)
+        paths = [out/name]
+        if name in frozen:
+            paths.append(root/name)
+        for path in paths:
+            require(path.is_file() and path.read_bytes() == expected, f'tampered derived table {name}: {path.parent.name}')
+            artifacts.append(path)
+    path = out/'tables.md'
+    require(path.is_file() and path.read_bytes() == markdown_bytes(exported, report), 'tampered derived Markdown table')
+    return [*artifacts, path]
+
+
+def completed_receipt(root, report, records, *, evaluator):
+    from xml.etree import ElementTree
+    from PIL import Image
+    from measure.plots import SPECS, STYLES, figure_points, mapping_entry, rows
+
+    require(not (root/'manifests/execution.failed.json').exists(), 'failed execution cannot be a completed evaluation')
+    artifacts = check_tables(root, report, records, required=True)
+    verification = root/'verification.json'
+    scope = 'official' if report['profile'] == 'core' else 'completed'
+    require(verification.is_file() and verification.read_bytes() == canonical(scoped_report(report, scope)),
+            'missing or stale verification report')
+    artifacts.append(verification)
+    out = root/'evaluation'
+    summary, paired, windows = [rows(out/name) for name in ('summary.csv', 'paired_summary.csv', 'phase_windows.csv')]
+    mapping_path = root/'figures/plot_data.json'
+    require(mapping_path.is_file(), 'missing plot mapping')
+    mapping = read(mapping_path)
+    require(set(mapping) == {'styles', 'figures'} and canonical(mapping['styles']) == canonical(STYLES), 'invalid plot styles')
+    layers = {record['run']['layer'] for record in records}
+    expected = {(layer, spec[0]): spec for layer in layers for spec in SPECS}
+    entries = mapping['figures']
+    require(isinstance(entries, list) and len(entries) == len(expected), 'incorrect figure mapping count')
+    seen = set()
+    for actual in entries:
+        key = actual['layer'], actual['figure']
+        require(key in expected and key not in seen, 'invalid or duplicate figure identity')
+        seen.add(key)
+        layer, name = key
+        spec = expected[key]
+        points = figure_points(layer, name, spec[2], summary, paired, windows)
+        entry = mapping_entry(layer, spec, summary, [], report['purpose'])
+        require(canonical({k: v for k, v in actual.items() if k != 'points'}) ==
+                canonical({k: v for k, v in entry.items() if k != 'points'}), 'invalid figure metadata')
+        require(isinstance(actual['points'], list) and
+                actual['points'] == points, 'plot data differs from verified tables')
+    images = []
+    for layer, name in sorted(expected):
+        png = root/f'figures/{layer}_{name}.png'
+        svg = root/f'figures/{layer}_{name}.svg'
+        require(png.is_file() and svg.is_file(), 'missing completed figure')
+        with Image.open(png) as image:
+            require(image.format == 'PNG', 'incorrect figure image format')
+            image.verify()
+        require(ElementTree.parse(svg).getroot().tag == '{http://www.w3.org/2000/svg}svg', 'incorrect SVG root')
+        images.extend((png, svg))
+    require({p.name for p in (root/'figures').iterdir()} == {p.name for p in [mapping_path, *images]},
+            'unexpected figure inventory')
+    identity = [p for p in (root/'manifests/experiment.json', root/'manifests/collection.json',
+                            root/'manifests/execution.json') if p.is_file()]
+    inventory = {}
+    for path in [*identity, *artifacts, mapping_path, *images]:
+        relative = path.relative_to(root).as_posix()
+        require(path.resolve().is_relative_to(root.resolve()), 'artifact path escapes evidence root')
+        inventory[relative] = dict(type=path.suffix.removeprefix('.'), bytes=path.stat().st_size, sha256=digest(path))
+    return dict(evaluation_version=2, status='evaluated', scope=report['profile'], figures=len(images),
+                official_core_pass=report['official_core_pass'], purpose=report['purpose'],
+                raw_sha256=hashlib.sha256(canonical(report['raw'])).hexdigest(),
+                evaluator=evaluator, artifacts=inventory)
+
+
+def evaluate(results_dir: Path, *, profile: str, include_tables: bool = True):
+    from cachepol.execution import environment
+    from measure import aggregate, plots
+
+    root = Path(results_dir)
+    records, report = inspect(root, profile=profile)
+    pending = root/'manifests/evaluation.pending.json'
+    # Exclusive marker prevents concurrent regeneration. A failed attempt remains
+    # inspectable as raw evidence, and must be regenerated into a separate root.
+    with pending.open('xb') as stream:
+        stream.write(canonical({'status': 'evaluation_pending'}))
+    if include_tables:
+        aggregate.run(root, audit=(records, report))
+    plots.run(root, audit=(records, report))
+    source = environment()
+    evaluator = {k: source[k] for k in ('commit', 'source_sha256', 'code_worktree_dirty')}
+    check_evaluator(evaluator)
+    scope = 'official' if profile == 'core' else 'completed'
+    require(profile != 'core' or not evaluator['code_worktree_dirty'], 'official evaluation requires clean source')
+    aggregate.publish(root/'verification.json', canonical(scoped_report(report, scope)))
+    receipt = completed_receipt(root, report, records, evaluator=evaluator)
+    aggregate.publish(root/'manifests/evaluation.json', canonical(receipt))
+    pending.unlink()
+    return receipt
+
+
+def check_evaluator(evaluator):
+    require(isinstance(evaluator, dict) and set(evaluator) == {'commit', 'source_sha256', 'code_worktree_dirty'},
+            'invalid evaluator identity')
+    def hex_digest(value, length):
+        return isinstance(value, str) and len(value) == length and all(c in '0123456789abcdef' for c in value)
+    require(hex_digest(evaluator['commit'], 40) and type(evaluator['code_worktree_dirty']) is bool,
+            'invalid evaluator commit or tree status')
+    hashes = evaluator['source_sha256']
+    require(isinstance(hashes, dict) and bool(hashes) and all(
+        name.startswith(('measure/', 'src/', 'scripts/')) and path_is_relative(name) and hex_digest(value, 64)
+        for name, value in hashes.items()), 'invalid evaluator source digest')
+
+
+def path_is_relative(name):
+    path = Path(name)
+    return not path.is_absolute() and not path.drive and '..' not in path.parts and '\\' not in name
+
+
+def run(results_dir: Path, *, profile: str = 'core', scope: str = 'completed'):
+    """Audit an explicitly selected scope. Library callers may check table exports alone."""
+    require(scope in ('raw', 'tables', 'completed', 'official'), 'unknown verification scope')
+    require(scope != 'official' or profile == 'core', 'official publication requires core profile')
+    root = Path(results_dir)
+    records, report = inspect(root, profile=profile)
+    if scope in ('completed', 'official'):
+        require(not (root/'manifests/evaluation.pending.json').exists(), 'evaluation transaction incomplete')
+        receipt_path = root/'manifests/evaluation.json'
+        require(receipt_path.is_file(), 'missing evaluation receipt')
+        receipt = read(receipt_path)
+        require(type(receipt.get('evaluation_version')) is int and receipt['evaluation_version'] == 2,
+                'legacy or unsupported evaluation receipt')
+        evaluator = receipt.get('evaluator')
+        check_evaluator(evaluator)
+        if profile == 'core':
+            from cachepol.execution import environment
+            require(not evaluator['code_worktree_dirty'] and evaluator['source_sha256'] == environment()['source_sha256'],
+                    'official evaluator source mismatch')
+        expected = completed_receipt(root, report, records, evaluator=evaluator)
+        require(canonical(receipt) == canonical(expected), 'evaluation receipt identity or checksum mismatch')
+    elif scope == 'tables':
+        check_tables(root, report, records, required=True)
+    result = scoped_report(report, 'official' if scope == 'completed' and profile == 'core' else scope)
+    return result
