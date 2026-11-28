@@ -4,12 +4,12 @@ CSC13114 — Advanced Web Application Development. At a fixed total logical cach
 
 Baseline: LRU Admit-All (`lru_all`). Proposed: LRU + Bounded Two-hit Admission (`lru_twohit`), reserving 10% of total logical budget for bounded ghost metadata. LFU (`lfu_all`) is supplementary. Primary dataset cluster052 for simulation/PostgreSQL, secondary cluster017 simulation; source details and reported prefix hashes in [docs/DATASET.md](docs/DATASET.md).
 
-S1–S4 development implementations include cache policies, verified data/workloads, sequential simulation and a real PostgreSQL cache-aside HTTP application. See [S4 report](docs/S4_REPORT.md), [database setup](docs/DB_SETUP.md) and [service API](docs/SERVICE.md). G0 scientific contract/schema v2 remains frozen under the [approved decisions](docs/CONTRACT_DECISIONS.md) and [schema definitions](docs/SCHEMA.md). S4 only supplies developer QA/smoke evidence; official measurements belong to Hậu after S7. The historical [S0 report](docs/S0_REPORT.md) is superseded by later stage reports.
+S1–S5 development implementations include cache policies, verified data/workloads, simulation, real PostgreSQL HTTP application, serial HTTP replay and execution CLI. See [S5 report](docs/S5_REPORT.md), [benchmark runbook](docs/BENCHMARK.md), [database setup](docs/DB_SETUP.md) and [service API](docs/SERVICE.md). G0 scientific contract/schema v2 remains frozen under the [approved decisions](docs/CONTRACT_DECISIONS.md) and [schema definitions](docs/SCHEMA.md). Current evidence is developer QA/development parity; official measurements belong to Hậu after S7. The historical [S0 report](docs/S0_REPORT.md) is superseded by later stage reports.
 
 | Path | Purpose |
 |---|---|
 | src/cachepol/ | Policies, data preparation, simulator, PostgreSQL layer and HTTP service |
-| measure/ | Measurement package initialization and frozen scientific scenarios |
+| measure/ | Prepare/smoke/reproduce CLI, paired execution plan and frozen scenarios; S6 analysis pending |
 | tests/fixtures/ | Synthetic test inputs, expected results, byte hashes, counterexample |
 | docs/ | Contracts, protocol, references, handoff, stage reports and compact developer evidence |
 | data/ | Versioned provenance/index; raw/generated inputs and large development outputs ignored |
@@ -57,17 +57,26 @@ Integration/full tests require real PostgreSQL via this Compose project and fail
 python scripts/check_service_development.py --output-dir data/s4-development/my-qa --evidence-path data/s4-development/my-qa-evidence.json
 ```
 
-The measurement/reproduction commands below remain **planned**, not implemented by S4:
+Verified S5 commands (use fresh output paths):
 
 ```text
 python -m measure prepare
-python -m measure smoke
-python -m measure reproduce --profile core
-python -m measure reproduce --profile core --offline
+python -m measure prepare --offline
+python -m measure smoke --sim-only --output data/s5-development/NEW_SIM_SMOKE
+python -m measure smoke --output data/s5-development/NEW_HTTP_SMOKE
+python -m measure reproduce --profile core --dry-run
+python -m measure reproduce --profile development --purpose development --offline --output data/s5-development/NEW_EXECUTION
+```
+
+Core dry-run lists **360 SIM +20 DB runs**, five repeats per condition/policy, without replay/output creation. Development is explicitly a separate two-run profile with unchanged 60000/12000 lengths; four full 12000-request DB parity conditions were also validated in S5. The full official matrix has not been run. All raw logs retain every request with lossless gzip/logical+stored checksums. Read BENCHMARK.md before execution: serial scheduling, reset/prewarm, timeouts, failure preservation, disk requirements and no implicit resume.
+
+After S6/S7 authorization, the actual execution syntax is `python -m measure reproduce --profile core --purpose official --offline --output results/NEW_EXPERIMENT`; it requires a clean candidate/new root and does not yet perform final scientific analysis. Commands below explicitly return nonzero status3 until S6; they are **not implemented** and never report a placeholder PASS:
+
+```text
 python -m measure aggregate --results results
 python -m measure verify --results results
 ```
 
-Future reproduction must orchestrate pinned acquisition, deterministic workloads, sequential simulation and real PostgreSQL/HTTP replay, >=5 repeats, aggregation and coverage verification. PostgreSQL 16.15 image digest, healthcheck, fixed two-connection pool and local API have been verified in S4. Full 12000-request HTTP parity, timed pilot, benchmark CLI and statistical evaluation remain future stages. No development smoke latency is a research finding.
+S5 orchestrates preparation, the complete prepublished paired plan, sequential simulation and actual HTTP/PostgreSQL replay. PostgreSQL16.15, fixed pool/single worker and full DB-length parity are verified. Timed pilot/candidate freeze, S6 aggregation/matched recovery/final verification and independent official execution remain future gates. No development latency is a research finding. Draft handoff requirements/runtime/storage estimates are in BENCHMARK.md and S5_REPORT.md; do not reduce scenarios/repeats or omit raw evidence.
 
 Repository: https://github.com/ltchcmus/seminar-cache-pollution. Development stages are committed/pushed separately on `feat/research-core`; no merge into main before the integration gate. Review staged files for secrets and licensing before publication. S7 still requires real pilot, executable/data/machine freeze and later independent execution. Passwords, PostgreSQL volumes, raw downloaded traces and large development outputs are not committed.

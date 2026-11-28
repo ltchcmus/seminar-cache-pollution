@@ -1,0 +1,9 @@
+Actual CLI smoke http-smoke-01 and direct diagnostic http-smoke-debug both exited 1.
+Direct command: .venv/Scripts/python.exe -c "from measure.smoke import smoke; smoke('data/s5-development/http-smoke-debug')"
+Traceback terminal frames:
+measure/smoke.py: execute -> _replay_db
+src/cachepol/driver.py: reserve = scenario['ghost_reserve_bytes'] if policy == 'lru_twohit' else 0
+KeyError: 'ghost_reserve_bytes'
+Cause: tiny fixture adapter omitted an effective partition field used by DB accounting.
+Fix: adapter explicitly supplies floor(B/10); core descriptors unchanged, no minimum applied.
+Both partial roots, SQL/request logs and failed smoke markers are preserved.

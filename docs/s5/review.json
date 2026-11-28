@@ -1,0 +1,42 @@
+{
+  "stage": "S5",
+  "starting_sha": "79395718399a4a2d7890fa07881b3a5ae56c4084",
+  "unchanged_scientific_artifacts": 7,
+  "authorized_readme_operational_update": true,
+  "protected_baseline_files": 41,
+  "unchanged_s3_scientific_helpers": 5,
+  "s4_seed_adapter_extraction": "AST identical",
+  "full_tests": 632,
+  "s5_tests": 53,
+  "full_db_parity_cases": 4,
+  "full_db_parity_requests": 48000,
+  "current_source_fingerprints": "PASS",
+  "storage_integrity": "PASS",
+  "core_runs": 380,
+  "checksum_rejection": "raw prefix SHA256 mismatch for cluster052",
+  "intermediate_source_preservation": "old runner bytes match recorded pre-guard fingerprint; other source files unchanged",
+  "development_execution": {
+    "ended_utc": "2026-11-28T05:02:47.884752+00:00",
+    "executed_runs": 2,
+    "planned_runs": 2,
+    "raw_execution_integrity": "checked",
+    "scientific_verification": "pending_S6",
+    "status": "ok"
+  },
+  "development_run_durations": [
+    {
+      "run_id": "cluster052-sim-c05-s25/lru_all/run_1",
+      "operational_utc_elapsed_s": 7.486427
+    },
+    {
+      "run_id": "cluster052-db-c05-s25/lru_all/run_1",
+      "operational_utc_elapsed_s": 59.377661
+    }
+  ],
+  "updated_sim_runtime_estimate_s": 2695.11372,
+  "runtime_estimate_method": "one fixed S5 SIM condition receipt UTC wall interval including storage checks, extrapolated360x; not monotonic replay latency/pilot guarantee",
+  "publication_files_scanned": 215,
+  "security_findings": [],
+  "official_runs": 0,
+  "verdict": "PASS"
+}

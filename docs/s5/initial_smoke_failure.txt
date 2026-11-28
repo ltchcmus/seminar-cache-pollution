@@ -1,0 +1,7 @@
+Command: .venv/Scripts/python.exe -m measure smoke --sim-only --output data/s5-development/sim-smoke-01
+Exit code: 1
+Execution failed (ValueError); preserve evidence and inspect the documented checks.
+Cause: counterexample.csv is frozen with three columns (seq,key,size_bytes),
+not the six-column phase workload assumed by the first smoke adapter.
+Fix: explicit fixture-only adapter adds four 2-request phases; preserves shared bytes.
+Partial original-fixture outputs and smoke.failed.json remain in sim-smoke-01.

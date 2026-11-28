@@ -1,0 +1,1 @@
+Execution failed (KeyError); preserve evidence and inspect the documented checks.

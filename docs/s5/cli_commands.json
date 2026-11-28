@@ -1,0 +1,129 @@
+[
+  {
+    "argv": [
+      ".venv/Scripts/python.exe",
+      "-m",
+      "measure",
+      "prepare"
+    ],
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "elapsed_s": 5.925532600027509,
+    "output": "docs/s5/prepare_default.txt"
+  },
+  {
+    "argv": [
+      ".venv/Scripts/python.exe",
+      "-m",
+      "measure",
+      "prepare",
+      "--data-dir",
+      "data/s5-development/prepared",
+      "--offline",
+      "--import-cache",
+      "data"
+    ],
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "elapsed_s": 6.835552399978042,
+    "output": "docs/s5/prepare_clean.txt"
+  },
+  {
+    "argv": [
+      ".venv/Scripts/python.exe",
+      "-m",
+      "measure",
+      "prepare",
+      "--data-dir",
+      "data/s5-development/prepared",
+      "--offline"
+    ],
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "elapsed_s": 6.068710199964698,
+    "output": "docs/s5/prepare_reuse.txt"
+  },
+  {
+    "argv": [
+      ".venv/Scripts/python.exe",
+      "-m",
+      "measure",
+      "reproduce",
+      "--profile",
+      "core",
+      "--dry-run",
+      "--output",
+      "data/s5-development/dryrun-must-not-exist"
+    ],
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "elapsed_s": 0.5266389999887906,
+    "output": "docs/s5/dry_run.txt"
+  },
+  {
+    "argv": [
+      ".venv/Scripts/python.exe",
+      "-m",
+      "measure",
+      "prepare",
+      "--offline",
+      "--data-dir",
+      "data/s5-development/bad-prepared",
+      "--import-cache",
+      "data/s5-development/bad-cache"
+    ],
+    "exit_code": 1,
+    "expected_exit_code": 1,
+    "elapsed_s": 0.5195596999838017,
+    "output": "docs/s5/bad_checksum.txt"
+  },
+  {
+    "argv": [
+      ".venv/Scripts/python.exe",
+      "-m",
+      "measure",
+      "verify",
+      "--results",
+      "results"
+    ],
+    "exit_code": 3,
+    "expected_exit_code": 3,
+    "elapsed_s": 0.1312430999823846,
+    "output": "docs/s5/s6_verify.txt"
+  },
+  {
+    "argv": [
+      ".venv/Scripts/python.exe",
+      "-m",
+      "measure",
+      "aggregate",
+      "--results",
+      "results"
+    ],
+    "exit_code": 3,
+    "expected_exit_code": 3,
+    "elapsed_s": 0.1209779999917373,
+    "output": "docs/s5/s6_aggregate.txt"
+  },
+  {
+    "argv": [
+      ".venv/Scripts/python.exe",
+      "-m",
+      "measure",
+      "reproduce",
+      "--profile",
+      "development",
+      "--purpose",
+      "development",
+      "--offline",
+      "--data-dir",
+      "data/s5-development/prepared",
+      "--output",
+      "data/s5-development/execution-01"
+    ],
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "elapsed_s": 72.57334750000155,
+    "output": "docs/s5/development_execution.txt"
+  }
+]

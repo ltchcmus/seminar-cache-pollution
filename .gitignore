@@ -25,5 +25,6 @@ data/workloads/
 data/repro/
 data/s3-development/
 data/s4-development/
+data/s5-development/
 external-twitter/
 # Published measurement evidence in results/ is intentionally tracked.

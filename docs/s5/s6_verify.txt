@@ -1,0 +1,1 @@
+verify: not implemented until S6; no verification/aggregation performed

@@ -1,0 +1,219 @@
+[
+  {
+    "argv": [
+      ".venv/Scripts/python.exe",
+      "-m",
+      "pytest",
+      "-q"
+    ],
+    "exit_code": 0,
+    "output": "........................................................................ [ 12%]\n........................................................................ [ 24%]\n........................................................................ [ 37%]\n........................................................................ [ 49%]\n........................................................................ [ 62%]\n........................................................................ [ 74%]\n........................................................................ [ 87%]\n........................................................................ [ 99%]\n...                                                                      [100%]\n============================== warnings summary ===============================\n.venv\\Lib\\site-packages\\fastapi\\testclient.py:1\n  C:\\Users\\ACER\\Desktop\\University\\web\\proposal\\SEMINAR_F4\\seminar-cache-pollution\\.venv\\Lib\\site-packages\\fastapi\\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n    from starlette.testclient import TestClient as TestClient  # noqa\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n579 passed, 1 warning in 89.28s (0:01:29)\n"
+  },
+  {
+    "argv": [
+      ".venv/Scripts/python.exe",
+      "-m",
+      "pytest",
+      "-q",
+      "--junitxml=docs/s5/final.xml",
+      "-o",
+      "junit_family=xunit1"
+    ],
+    "exit_code": 0,
+    "output": "........................................................................ [ 11%]\n........................................................................ [ 22%]\n........................................................................ [ 34%]\n........................................................................ [ 45%]\n........................................................................ [ 57%]\n........................................................................ [ 68%]\n........................................................................ [ 79%]\n........................................................................ [ 91%]\n.......................................................                  [100%]\n============================== warnings summary ===============================\n.venv\\Lib\\site-packages\\fastapi\\testclient.py:1\n  C:\\Users\\ACER\\Desktop\\University\\web\\proposal\\SEMINAR_F4\\seminar-cache-pollution\\.venv\\Lib\\site-packages\\fastapi\\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n    from starlette.testclient import TestClient as TestClient  # noqa\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n631 passed, 1 warning in 348.20s (0:05:48)\n"
+  },
+  {
+    "argv": [
+      ".venv/Scripts/python.exe",
+      "-m",
+      "pytest",
+      "-q",
+      "tests/test_driver.py"
+    ],
+    "exit_code": 0,
+    "evidence": "docs/s5/driver_first.txt"
+  },
+  {
+    "argv": [
+      ".venv/Scripts/python.exe",
+      "-m",
+      "pytest",
+      "-q",
+      "tests/test_driver.py",
+      "tests/test_cli.py"
+    ],
+    "exit_code": 0,
+    "evidence": "docs/s5/unit_first.txt"
+  },
+  {
+    "argv": [
+      ".venv/Scripts/python.exe",
+      "-m",
+      "measure",
+      "smoke",
+      "--sim-only",
+      "--output",
+      "data/s5-development/sim-smoke-01"
+    ],
+    "exit_code": 1,
+    "evidence": "docs/s5/initial_smoke_failure.txt"
+  },
+  {
+    "argv": [
+      ".venv/Scripts/python.exe",
+      "-m",
+      "measure",
+      "smoke",
+      "--output",
+      "data/s5-development/http-smoke-01"
+    ],
+    "exit_code": 1,
+    "evidence": "docs/s5/http_smoke_first.txt"
+  },
+  {
+    "argv": [
+      ".venv/Scripts/python.exe",
+      "-m",
+      "measure",
+      "smoke",
+      "--output",
+      "data/s5-development/http-smoke-02"
+    ],
+    "exit_code": 0,
+    "evidence": "docs/s5/http_smoke_final.txt"
+  },
+  {
+    "argv": [
+      ".venv/Scripts/python.exe",
+      "docs/s5/measure_storage.py"
+    ],
+    "exit_code": 0,
+    "evidence": "docs/s5/storage.json"
+  },
+  {
+    "argv": [
+      ".venv/Scripts/python.exe",
+      "docs/s5/check_stage.py"
+    ],
+    "exit_code": 0,
+    "evidence": "docs/s5/review.json"
+  },
+  {
+    "argv": [
+      ".venv/Scripts/python.exe",
+      "-m",
+      "measure",
+      "smoke",
+      "--sim-only",
+      "--output",
+      "data/s5-development/sim-smoke-02"
+    ],
+    "exit_code": 0,
+    "evidence": "docs/s5/sim_smoke.json"
+  },
+  {
+    "argv": [
+      ".venv/Scripts/python.exe",
+      "docs/s5/run_cli_checks.py"
+    ],
+    "exit_code": 0,
+    "evidence": "docs/s5/cli_commands.json"
+  },
+  {
+    "argv": [
+      ".venv/Scripts/python.exe",
+      "-m",
+      "pip",
+      "check"
+    ],
+    "exit_code": 0,
+    "output": "No broken requirements found."
+  },
+  {
+    "argv": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      ".venv/Scripts/python.exe",
+      "-m",
+      "pytest",
+      "-q",
+      "--junitxml=docs/s5/final.xml",
+      "-o",
+      "junit_family=xunit1"
+    ],
+    "exit_code": 0,
+    "output": "........................................................................ [ 11%]\n........................................................................ [ 22%]\n........................................................................ [ 34%]\n........................................................................ [ 45%]\n........................................................................ [ 56%]\n........................................................................ [ 68%]\n........................................................................ [ 79%]\n........................................................................ [ 91%]\n........................................................                 [100%]\n============================== warnings summary ===============================\n.venv\\Lib\\site-packages\\fastapi\\testclient.py:1\n  C:\\Users\\ACER\\Desktop\\University\\web\\proposal\\SEMINAR_F4\\seminar-cache-pollution\\.venv\\Lib\\site-packages\\fastapi\\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n    from starlette.testclient import TestClient as TestClient  # noqa\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n632 passed, 1 warning in 333.83s (0:05:33)\n"
+  },
+  {
+    "argv": [
+      ".venv/Scripts/python.exe",
+      "-m",
+      "measure",
+      "reproduce",
+      "--profile",
+      "development",
+      "--purpose",
+      "development",
+      "--offline",
+      "--data-dir",
+      "data/s5-development/prepared",
+      "--output",
+      "data/s5-development/execution-02"
+    ],
+    "exit_code": 0,
+    "output": "{\"order\": 0, \"run_id\": \"cluster052-sim-c05-s25/lru_all/run_1\", \"status\": \"ok\", \"requests\": 60000, \"misses\": 38217, \"measured_wall_s\": 2.3918531}\n{\"order\": 1, \"run_id\": \"cluster052-db-c05-s25/lru_all/run_1\", \"status\": \"ok\", \"requests\": 12000, \"misses\": 9124, \"measured_wall_s\": 45.1800887}\n{\"status\": \"ok\", \"planned_runs\": 2, \"executed_runs\": 2, \"ended_utc\": \"2026-11-28T05:02:47.884752+00:00\", \"raw_execution_integrity\": \"checked\", \"scientific_verification\": \"pending_S6\"}\n"
+  },
+  {
+    "argv": [
+      ".venv/Scripts/python.exe",
+      "-m",
+      "pytest",
+      "-q",
+      "tests/test_cli.py::test_failed_delegate_status_never_completes_matrix"
+    ],
+    "exit_code": 1,
+    "evidence": "docs/s5/status_before_fix.txt"
+  },
+  {
+    "argv": [
+      ".venv/Scripts/python.exe",
+      "-m",
+      "pytest",
+      "-q",
+      "tests/test_cli.py::test_failed_delegate_status_never_completes_matrix"
+    ],
+    "exit_code": 0,
+    "evidence": "docs/s5/status_after_fix.txt"
+  },
+  {
+    "argv": [
+      ".venv/Scripts/python.exe",
+      "docs/s5/measure_storage.py"
+    ],
+    "exit_code": 0,
+    "evidence": "docs/s5/storage.json"
+  },
+  {
+    "argv": [
+      ".venv/Scripts/python.exe",
+      "docs/s5/check_stage.py"
+    ],
+    "exit_code": 0,
+    "evidence": "docs/s5/review.json"
+  },
+  {
+    "argv": [
+      "git",
+      "diff",
+      "--cached",
+      "--check"
+    ],
+    "exit_code": 0
+  }
+]

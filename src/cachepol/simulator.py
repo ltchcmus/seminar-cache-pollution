@@ -28,6 +28,8 @@ from cachepol.contracts import validate_descriptor, validate_record
 from cachepol.payloads import payload_for_key
 from cachepol.policies import create_policy
 from cachepol.storage import canonical_json, rooted, sha256_file, write_json
+from cachepol.evidence import seal, verify
+from cachepol.execution import context as execution_context, utc
 
 PHASES = ("warmup", "pre", "scan", "post")
 FIELDS = ("seq", "phase", "key", "size_bytes", "is_scan", "source_seq")
@@ -146,17 +148,17 @@ def _read_requests(path: Path, scenario: dict, *, fixture: bool = False) -> list
     return result
 
 
-def _validate_scenario(scenario, policy_name, repeat):
+def _validate_scenario(scenario, policy_name, repeat, *, layer="sim"):
     validate_descriptor(scenario)
     for key in ("budget_bytes", "nominal_budget_bytes", "minimum_budget_bytes", "base_working_set_bytes",
                 "max_base_entry_cost_bytes", "ghost_reserve_bytes", "resident_budget_twohit_bytes",
                 "recovery_window", "recovery_consecutive_windows", "recovery_censor_limit", "repeats", "seed"):
         if type(scenario[key]) is not int:
             raise ValueError(f"{key} must be an integer, not bool/float")
-    if scenario["layer"] != "sim":
-        raise ValueError("simulator only accepts SIM descriptors")
+    if scenario["layer"] != layer:
+        raise ValueError(f"runner only accepts {layer.upper()} descriptors")
     if (not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", scenario["scenario_id"])
-            or scenario["workload_group_id"] != f"{scenario['trace_id']}-sim"):
+            or scenario["workload_group_id"] != f"{scenario['trace_id']}-{layer}"):
         raise ValueError("unsafe scenario ID or incompatible workload group")
     if policy_name not in ("lru_all", "lru_twohit", "lfu_all") or policy_name not in scenario["policies"]:
         raise ValueError("policy not enabled for scenario")
@@ -430,12 +432,16 @@ def run(scenario: dict, workload_path: Path, policy_name: str, repeat: int, outp
     relative = f"raw/sim/{scenario['scenario_id']}/{policy_name}"
     parent = rooted(root, relative)
     summary_path, bundle = parent/f"run_{repeat}.json", parent/f"run_{repeat}"
-    if summary_path.exists() or bundle.exists():
+    if summary_path.exists() or bundle.exists() or (parent/f"run_{repeat}.failed.json").exists():
         raise FileExistsError("run ID already exists; select a new experiment/attempt root")
     requests = _read_requests(Path(workload_path), scenario)
     provenance, matched_control = _input_provenance(scenario, workload_path)
     run_id = f"{scenario['scenario_id']}/{policy_name}/run_{repeat}"
     commit, system = _metadata(provenance, run_id)
+    ctx = execution_context(root, run_id)
+    system.update(ctx)
+    system["evidence_class"] = "OFFICIAL" if ctx["purpose"] == "official" else "DEVELOPMENT_ONLY"
+    preserve_failure = (root/"manifests/experiment.json").exists()
     parent.mkdir(parents=True, exist_ok=True)
     lock = parent/f".run_{repeat}.lock"
     descriptor = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
@@ -448,6 +454,11 @@ def run(scenario: dict, workload_path: Path, policy_name: str, repeat: int, outp
         temporary = Path(tempfile.mkdtemp(prefix=f".run_{repeat}.", suffix=".tmp", dir=parent))
         started = datetime.now(timezone.utc).isoformat()
         result = _execute_replay(scenario, requests, policy_name, repeat, temporary, matched_control=matched_control)
+        if preserve_failure:
+            seal(temporary)
+            verify(temporary)
+            system["storage_manifest"] = f"{relative}/run_{repeat}/storage.json"
+        system["ended_utc"] = utc()
         bundle_relative = f"{relative}/run_{repeat}"
         system.update(peak_sampled_rss_bytes=result["peak_sampled_rss_bytes"], sidecars={
             name: f"{bundle_relative}/{name}.json" for name in ("snapshots", "windows", "metrics", "integrity")},
@@ -467,11 +478,18 @@ def run(scenario: dict, workload_path: Path, policy_name: str, repeat: int, outp
         write_json(summary_path, manifest)  # authoritative completion marker, published last
         completed = True
         return manifest
+    except BaseException as error:
+        partial = bundle if promoted else temporary
+        if preserve_failure and partial is not None and partial.exists():
+            write_json(parent/f"run_{repeat}.failed.json", dict(attempt_schema_version=1,
+                       status="interrupted" if isinstance(error, KeyboardInterrupt) else "failed",
+                       error_type=type(error).__name__, partial_path=partial.relative_to(root).as_posix(), completed_marker=False))
+        raise
     finally:
         os.close(descriptor)
         lock.unlink()
         victim = bundle if promoted and not completed else temporary
-        if victim is not None and victim.exists():
+        if not preserve_failure and victim is not None and victim.exists():
             resolved = victim.resolve()
             if not resolved.is_relative_to(parent.resolve()) or resolved.parent != parent.resolve():
                 raise RuntimeError("refusing cleanup outside owned output parent")

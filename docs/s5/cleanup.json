@@ -1,0 +1,71 @@
+{
+  "commands": [
+    {
+      "argv": [
+        ".venv/Scripts/python.exe",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "exit_code": 0,
+      "output": "No broken requirements found.\n"
+    },
+    {
+      "argv": [
+        "docker",
+        "compose",
+        "config",
+        "--quiet"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "argv": [
+        "docker",
+        "inspect",
+        "cachepol-s4-postgres-1",
+        "--format",
+        "{{.Config.Image}} {{.State.Health.Status}}"
+      ],
+      "exit_code": 0,
+      "output": "postgres:16.15-alpine@sha256:aa6cb33cf4c19c765cefcf48d96176258800870a9a1e930ad126200f9d825139 healthy\n"
+    },
+    {
+      "argv": [
+        "docker",
+        "compose",
+        "stop",
+        "postgres"
+      ],
+      "exit_code": 0,
+      "output": " Container cachepol-s4-postgres-1 Stopping \n Container cachepol-s4-postgres-1 Stopped \n"
+    },
+    {
+      "argv": [
+        "docker",
+        "inspect",
+        "cachepol-s4-postgres-1",
+        "--format",
+        "{{.State.Status}}"
+      ],
+      "exit_code": 0,
+      "output": "exited\n"
+    },
+    {
+      "argv": [
+        "docker",
+        "volume",
+        "inspect",
+        "cachepol-s4_pgdata",
+        "--format",
+        "{{.Name}}"
+      ],
+      "exit_code": 0,
+      "output": "cachepol-s4_pgdata\n"
+    }
+  ],
+  "volume": "retained",
+  "api_processes": "owned children drained/stopped per run",
+  "unrelated_projects": "not modified"
+}

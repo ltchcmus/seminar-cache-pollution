@@ -1,0 +1,7 @@
+{
+  "filesystem_total_bytes": 495445864448,
+  "filesystem_free_bytes": 89334046720,
+  "forecast_minimum_packaging_free_bytes": 12000000000,
+  "enough_for_stated_forecast": true,
+  "scope": "current workspace filesystem snapshot, not a guarantee for Hau host"
+}

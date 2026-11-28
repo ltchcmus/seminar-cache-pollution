@@ -1,1 +1,1 @@
-"""Measurement package scaffold; CLI is not implemented in S0."""
+"""S5 serial benchmark execution; aggregation/analysis belongs to S6."""
