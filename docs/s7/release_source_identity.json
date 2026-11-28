@@ -1,0 +1,32 @@
+{
+  "tested_sha": "0ede4621b0df8d2b042706fe6dc742c97f7bbc52",
+  "measured_sha": "b64cc59250748c1524e519329b2d219ac9036bac",
+  "paths": [
+    "src",
+    "measure",
+    "scripts",
+    "tests",
+    "pyproject.toml",
+    "requirements.lock",
+    "requirements.in",
+    "docker-compose.yml",
+    "Dockerfile",
+    "data",
+    ".gitignore",
+    ".gitattributes"
+  ],
+  "git_tree_entries_sha256": "3e741feea27b60e443ded04ae0b965fa97032413ce0fcc03e624e113c6fa3995",
+  "tracked_entries": 84,
+  "working_source_diff_exit_code": 0,
+  "release_commit": "resolve annotated seminar-rc1; closure differs only in report documentation/evidence",
+  "full_suite": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "692",
+    "time": "571.673",
+    "timestamp": "2026-11-28T14:38:12.688721+07:00",
+    "hostname": "Nitro5-Gaming"
+  }
+}

@@ -1,0 +1,313 @@
+{
+  "note": "Actual recorded commands; expected negative runs and initial harness failures retained, not relabeled PASS",
+  "records": {
+    "baseline_command.json": {
+      "argv": [
+        ".venv/Scripts/python.exe",
+        "-m",
+        "pytest",
+        "-q",
+        "-o",
+        "junit_family=legacy",
+        "--junitxml=docs/s7/baseline.xml",
+        "--basetemp=data/s7-development/baseline-evidence"
+      ],
+      "exit_code": 1
+    },
+    "final_fresh_command.json": {
+      "argv": [
+        "C:\\Users\\ACER\\Desktop\\University\\web\\proposal\\SEMINAR_F4\\s7-fresh-rc\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "-q",
+        "-o",
+        "junit_family=legacy",
+        "--junitxml=data/s7-development/final_fresh.xml",
+        "--basetemp=data/s7-development/final-fresh-evidence"
+      ],
+      "cwd": "independent fresh clone",
+      "tested_sha": "0ede4621b0df8d2b042706fe6dc742c97f7bbc52",
+      "exit_code": 0,
+      "elapsed_s": 573.3507826999994
+    },
+    "fresh_commands.json": [
+      {
+        "argv": [
+          "C:\\Users\\ACER\\Desktop\\University\\web\\proposal\\SEMINAR_F4\\s7-fresh-rc\\.venv\\Scripts\\python.exe",
+          "-m",
+          "pip",
+          "install",
+          "-e",
+          ".",
+          "--no-deps",
+          "--no-build-isolation"
+        ],
+        "exit_code": 0,
+        "elapsed_s": 4.632586500025354
+      },
+      {
+        "argv": [
+          "C:\\Users\\ACER\\Desktop\\University\\web\\proposal\\SEMINAR_F4\\s7-fresh-rc\\.venv\\Scripts\\python.exe",
+          "-m",
+          "pip",
+          "check"
+        ],
+        "exit_code": 0,
+        "elapsed_s": 1.952685400028713
+      },
+      {
+        "argv": [
+          "C:\\Users\\ACER\\Desktop\\University\\web\\proposal\\SEMINAR_F4\\s7-fresh-rc\\.venv\\Scripts\\python.exe",
+          "-m",
+          "measure",
+          "prepare"
+        ],
+        "exit_code": 0,
+        "elapsed_s": 15.20961740007624
+      },
+      {
+        "argv": [
+          "C:\\Users\\ACER\\Desktop\\University\\web\\proposal\\SEMINAR_F4\\s7-fresh-rc\\.venv\\Scripts\\python.exe",
+          "scripts/verify_prepared_data.py",
+          "--data-dir",
+          "data",
+          "--output",
+          "data/s7-development/prepared-audit.json"
+        ],
+        "exit_code": 0,
+        "elapsed_s": 4.336528000072576
+      },
+      {
+        "argv": [
+          "C:\\Users\\ACER\\Desktop\\University\\web\\proposal\\SEMINAR_F4\\s7-fresh-rc\\.venv\\Scripts\\python.exe",
+          "scripts/local_db.py",
+          "init-env"
+        ],
+        "exit_code": 0,
+        "elapsed_s": 1.0930426999693736
+      },
+      {
+        "argv": [
+          "docker",
+          "compose",
+          "config",
+          "--quiet"
+        ],
+        "exit_code": 0,
+        "elapsed_s": 0.21843909996096045
+      },
+      {
+        "argv": [
+          "docker",
+          "compose",
+          "up",
+          "-d",
+          "--wait",
+          "postgres"
+        ],
+        "exit_code": 0,
+        "elapsed_s": 6.390664999955334
+      },
+      {
+        "argv": [
+          "C:\\Users\\ACER\\Desktop\\University\\web\\proposal\\SEMINAR_F4\\s7-fresh-rc\\.venv\\Scripts\\python.exe",
+          "scripts/local_db.py",
+          "init"
+        ],
+        "exit_code": 0,
+        "elapsed_s": 0.8778252999763936
+      },
+      {
+        "argv": [
+          "C:\\Users\\ACER\\Desktop\\University\\web\\proposal\\SEMINAR_F4\\s7-fresh-rc\\.venv\\Scripts\\python.exe",
+          "scripts/local_db.py",
+          "health"
+        ],
+        "exit_code": 0,
+        "elapsed_s": 0.8961940999142826
+      },
+      {
+        "argv": [
+          "C:\\Users\\ACER\\Desktop\\University\\web\\proposal\\SEMINAR_F4\\s7-fresh-rc\\.venv\\Scripts\\python.exe",
+          "-m",
+          "measure",
+          "reproduce",
+          "--profile",
+          "core",
+          "--dry-run"
+        ],
+        "exit_code": 0,
+        "elapsed_s": 0.8057254999876022
+      },
+      {
+        "argv": [
+          "C:\\Users\\ACER\\Desktop\\University\\web\\proposal\\SEMINAR_F4\\s7-fresh-rc\\.venv\\Scripts\\python.exe",
+          "-m",
+          "measure",
+          "smoke",
+          "--output",
+          "data/s7-development/smoke-01"
+        ],
+        "exit_code": 0,
+        "elapsed_s": 22.586780700017698
+      },
+      {
+        "argv": [
+          "C:\\Users\\ACER\\Desktop\\University\\web\\proposal\\SEMINAR_F4\\s7-fresh-rc\\.venv\\Scripts\\python.exe",
+          "-m",
+          "measure",
+          "reproduce",
+          "--profile",
+          "development",
+          "--purpose",
+          "development",
+          "--offline",
+          "--output",
+          "data/s5-development/execution-02"
+        ],
+        "exit_code": 0,
+        "elapsed_s": 131.1533849000698
+      },
+      {
+        "argv": [
+          "docker",
+          "compose",
+          "stop",
+          "postgres"
+        ],
+        "exit_code": 0,
+        "elapsed_s": 0.6956278999568895
+      }
+    ],
+    "fresh_install_command.json": {
+      "argv": [
+        "C:\\Users\\ACER\\Desktop\\University\\web\\proposal\\SEMINAR_F4\\s7-fresh-rc\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pip",
+        "--isolated",
+        "install",
+        "-r",
+        "requirements.lock"
+      ],
+      "exit_code": 0,
+      "source": "independent --no-local clone; empty new venv; pip isolated public index"
+    },
+    "pilot_commands.json": [
+      {
+        "argv": [
+          "C:\\Users\\ACER\\Desktop\\University\\web\\proposal\\SEMINAR_F4\\s7-fresh-rc\\.venv\\Scripts\\python.exe",
+          "-m",
+          "measure",
+          "reproduce",
+          "--profile",
+          "pilot-paired",
+          "--purpose",
+          "pilot",
+          "--offline",
+          "--output",
+          "data/s7-development/pilot-01"
+        ],
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "elapsed_s": 377.29451530007645
+      },
+      {
+        "argv": [
+          "C:\\Users\\ACER\\Desktop\\University\\web\\proposal\\SEMINAR_F4\\s7-fresh-rc\\.venv\\Scripts\\python.exe",
+          "scripts/check_pilot_parity.py",
+          "--results",
+          "data/s7-development/pilot-01",
+          "--models",
+          "data/s7-development/pilot-models-01",
+          "--output",
+          "data/s7-development/pilot-parity.json"
+        ],
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "elapsed_s": 5.085808800067753
+      },
+      {
+        "argv": [
+          "C:\\Users\\ACER\\Desktop\\University\\web\\proposal\\SEMINAR_F4\\s7-fresh-rc\\.venv\\Scripts\\python.exe",
+          "-m",
+          "measure",
+          "aggregate",
+          "--results",
+          "data/s7-development/pilot-01",
+          "--profile",
+          "development"
+        ],
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "elapsed_s": 86.75255969993304
+      },
+      {
+        "argv": [
+          "C:\\Users\\ACER\\Desktop\\University\\web\\proposal\\SEMINAR_F4\\s7-fresh-rc\\.venv\\Scripts\\python.exe",
+          "-m",
+          "measure",
+          "verify",
+          "--results",
+          "data/s7-development/pilot-01",
+          "--profile",
+          "development"
+        ],
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "elapsed_s": 42.38774989999365
+      },
+      {
+        "argv": [
+          "C:\\Users\\ACER\\Desktop\\University\\web\\proposal\\SEMINAR_F4\\s7-fresh-rc\\.venv\\Scripts\\python.exe",
+          "-m",
+          "measure",
+          "verify",
+          "--results",
+          "data/s7-development/pilot-01"
+        ],
+        "exit_code": 1,
+        "expected_exit_code": 1,
+        "elapsed_s": 0.322643099934794
+      },
+      {
+        "argv": [
+          "C:\\Users\\ACER\\Desktop\\University\\web\\proposal\\SEMINAR_F4\\s7-fresh-rc\\.venv\\Scripts\\python.exe",
+          "scripts/audit_release_storage.py",
+          "--results",
+          "data/s7-development/pilot-01",
+          "--archive",
+          "C:\\Users\\ACER\\Desktop\\University\\web\\proposal\\SEMINAR_F4\\s7-pilot-prototype.zip",
+          "--output",
+          "data/s7-development/storage.json"
+        ],
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "elapsed_s": 5.819719900027849
+      },
+      {
+        "argv": [
+          "docker",
+          "compose",
+          "stop",
+          "postgres"
+        ],
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "elapsed_s": 0.5700656000990421
+      }
+    ],
+    "source_full_command.json": {
+      "argv": [
+        ".venv/Scripts/python.exe",
+        "-m",
+        "pytest",
+        "-q",
+        "-o",
+        "junit_family=legacy",
+        "--junitxml=docs/s7/source_full.xml",
+        "--basetemp=data/s7-development/source-full-evidence"
+      ],
+      "exit_code": 0
+    }
+  }
+}

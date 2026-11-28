@@ -1,0 +1,21 @@
+{
+  "argv": [
+    ".venv/Scripts/python.exe",
+    "-m",
+    "measure",
+    "verify",
+    "--results",
+    "results/pilot/s7-rc1",
+    "--profile",
+    "development"
+  ],
+  "exit_code": 0,
+  "postgresql": "all S7 owned projects stopped; raw-only verification",
+  "result": {
+    "status": "verified_development",
+    "declared_profile": "pilot-paired",
+    "verified_runs": 8,
+    "expected_runs": 8,
+    "official_core_pass": false
+  }
+}

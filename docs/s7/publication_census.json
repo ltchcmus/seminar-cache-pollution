@@ -1,0 +1,15 @@
+{
+  "unit": "bytes; MiB=2^20, GiB=2^30",
+  "local_pilot_root_bytes": 39615839,
+  "public_pilot_root_bytes": 39557065,
+  "copied_raw_duplicate_bytes": 34293178,
+  "fixture_model_bytes": 5782040,
+  "prototype_zip_bytes": 60873368,
+  "fresh_venv_bytes": 269036684,
+  "source_git_bytes": 34963173,
+  "fresh_git_bytes": 35260908,
+  "source_input_cache_bytes": 16803248,
+  "normalized_bytes": 6309603,
+  "workload_bytes": 29881643,
+  "retention": "All source/canonical pilot/model/failure evidence retained; public raw is an equal copy, not new executions. QA final tests still may add local temporary evidence."
+}

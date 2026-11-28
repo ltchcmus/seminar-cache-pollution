@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "docker",
+    "compose",
+    "stop",
+    "postgres"
+  ],
+  "project": "cachepol-s7-fresh",
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": " Container cachepol-s7-fresh-postgres-1 Stopping \n Container cachepol-s7-fresh-postgres-1 Stopped \n",
+  "volumes": "retained",
+  "final_suite": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "692",
+    "time": "571.673",
+    "timestamp": "2026-11-28T14:38:12.688721+07:00",
+    "hostname": "Nitro5-Gaming"
+  },
+  "real_suites": {
+    "test_service_integration": 22,
+    "test_benchmark_integration": 4
+  }
+}

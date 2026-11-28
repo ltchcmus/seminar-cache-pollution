@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "all_reachable_blobs": 570,
+  "logical_bytes_scanned": 595277616,
+  "gzip_decompressed": true,
+  "secret_findings": [],
+  "env_history_paths": [],
+  "scope": "Reachable Git history before report-only closure; exact local/fresh secrets and credential patterns, values never printed"
+}

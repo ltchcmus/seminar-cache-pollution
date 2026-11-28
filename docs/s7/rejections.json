@@ -1,0 +1,191 @@
+[
+  {
+    "path": "data/s7-development/final-fresh-evidence/test_negative_real_evidence_ba0/rejection.json",
+    "attack": "base",
+    "error_type": "ValueError",
+    "reason": "input source/base provenance drift",
+    "rejected": true
+  },
+  {
+    "path": "data/s7-development/final-fresh-evidence/test_negative_real_evidence_bu0/rejection.json",
+    "attack": "budget",
+    "error_type": "ValueError",
+    "reason": "run identity budget_bytes",
+    "rejected": true
+  },
+  {
+    "path": "data/s7-development/final-fresh-evidence/test_negative_real_evidence_ch0/rejection.json",
+    "attack": "checksum",
+    "error_type": "ValueError",
+    "reason": "run identity workload_sha256",
+    "rejected": true
+  },
+  {
+    "path": "data/s7-development/final-fresh-evidence/test_negative_real_evidence_co0/rejection.json",
+    "attack": "config",
+    "error_type": "ValueError",
+    "reason": "run identity config_sha256",
+    "rejected": true
+  },
+  {
+    "path": "data/s7-development/final-fresh-evidence/test_negative_real_evidence_co1/rejection.json",
+    "attack": "counters",
+    "error_type": "ValueError",
+    "reason": "boundary counter mismatch admissions",
+    "rejected": true
+  },
+  {
+    "path": "data/s7-development/final-fresh-evidence/test_negative_real_evidence_co2/rejection.json",
+    "attack": "commit",
+    "error_type": "ValueError",
+    "reason": "mixed source commits",
+    "rejected": true
+  },
+  {
+    "path": "data/s7-development/final-fresh-evidence/test_negative_real_evidence_da0/rejection.json",
+    "attack": "database",
+    "error_type": "ValueError",
+    "reason": "prewarm/reset safety",
+    "rejected": true
+  },
+  {
+    "path": "data/s7-development/final-fresh-evidence/test_negative_real_evidence_du0/rejection.json",
+    "attack": "duplicate",
+    "error_type": "ValueError",
+    "reason": "missing/duplicate/unexpected raw runs",
+    "rejected": true
+  },
+  {
+    "path": "data/s7-development/final-fresh-evidence/test_negative_real_evidence_ma0/rejection.json",
+    "attack": "machine",
+    "error_type": "ValueError",
+    "reason": "incompatible environment machine",
+    "rejected": true
+  },
+  {
+    "path": "data/s7-development/final-fresh-evidence/test_negative_real_evidence_me0/rejection.json",
+    "attack": "metrics",
+    "error_type": "ValueError",
+    "reason": "tampered metrics totals",
+    "rejected": true
+  },
+  {
+    "path": "data/s7-development/final-fresh-evidence/test_negative_real_evidence_mi0/rejection.json",
+    "attack": "missing",
+    "error_type": "ValueError",
+    "reason": "missing/duplicate/unexpected raw runs",
+    "rejected": true
+  },
+  {
+    "path": "data/s7-development/final-fresh-evidence/test_negative_real_evidence_nu0/rejection.json",
+    "attack": "null_reason",
+    "error_type": "ValueError",
+    "reason": "phase null lacks reason",
+    "rejected": true
+  },
+  {
+    "path": "data/s7-development/final-fresh-evidence/test_negative_real_evidence_of0/rejection.json",
+    "attack": "official",
+    "error_type": "ValueError",
+    "reason": "official evidence requires explicit official verification",
+    "rejected": true
+  },
+  {
+    "path": "data/s7-development/final-fresh-evidence/test_negative_real_evidence_pe0/rejection.json",
+    "attack": "peak",
+    "error_type": "ValueError",
+    "reason": "DB boundary peak",
+    "rejected": true
+  },
+  {
+    "path": "data/s7-development/final-fresh-evidence/test_negative_real_evidence_ph0/rejection.json",
+    "attack": "phase_count",
+    "error_type": "ValueError",
+    "reason": "raw vs phase summary: pre/request_count",
+    "rejected": true
+  },
+  {
+    "path": "data/s7-development/final-fresh-evidence/test_negative_real_evidence_po0/rejection.json",
+    "attack": "policy",
+    "error_type": "ValueError",
+    "reason": "wrong policy",
+    "rejected": true
+  },
+  {
+    "path": "data/s7-development/final-fresh-evidence/test_negative_real_evidence_pu0/rejection.json",
+    "attack": "purpose",
+    "error_type": "ValueError",
+    "reason": "mixed purposes",
+    "rejected": true
+  },
+  {
+    "path": "data/s7-development/final-fresh-evidence/test_negative_real_evidence_ra0/rejection.json",
+    "attack": "rate_summary",
+    "error_type": "ValueError",
+    "reason": "tampered convenience metric hit_rate_pct",
+    "rejected": true
+  },
+  {
+    "path": "data/s7-development/final-fresh-evidence/test_negative_real_evidence_re0/rejection.json",
+    "attack": "repeat",
+    "error_type": "ValueError",
+    "reason": "run path/identity mismatch",
+    "rejected": true
+  },
+  {
+    "path": "data/s7-development/final-fresh-evidence/test_negative_real_evidence_re1/rejection.json",
+    "attack": "request",
+    "error_type": "ValueError",
+    "reason": "SQL on hit or missing successful miss SQL",
+    "rejected": true
+  },
+  {
+    "path": "data/s7-development/final-fresh-evidence/test_negative_real_evidence_re2/rejection.json",
+    "attack": "retries",
+    "error_type": "ValueError",
+    "reason": "unexpected retries/concurrency",
+    "rejected": true
+  },
+  {
+    "path": "data/s7-development/final-fresh-evidence/test_negative_real_evidence_sc0/rejection.json",
+    "attack": "schema",
+    "error_type": "ValidationError",
+    "reason": "2 was expected\n\nFailed validating 'const' in schema['properties']['schema_version']:\n    {'const': 2}\n\nOn instance['schema_version']:\n    1",
+    "rejected": true
+  },
+  {
+    "path": "data/s7-development/final-fresh-evidence/test_negative_real_evidence_so0/rejection.json",
+    "attack": "source",
+    "error_type": "ValueError",
+    "reason": "mixed source instrumentation",
+    "rejected": true
+  },
+  {
+    "path": "data/s7-development/final-fresh-evidence/test_negative_real_evidence_su0/rejection.json",
+    "attack": "summary",
+    "error_type": "ValueError",
+    "reason": "raw vs phase summary: pre/hits",
+    "rejected": true
+  },
+  {
+    "path": "data/s7-development/final-fresh-evidence/test_negative_real_evidence_ti0/rejection.json",
+    "attack": "timing",
+    "error_type": "ValueError",
+    "reason": "phase duration",
+    "rejected": true
+  },
+  {
+    "path": "data/s7-development/final-fresh-evidence/test_negative_real_evidence_tr0/rejection.json",
+    "attack": "truncated",
+    "error_type": "ValueError",
+    "reason": "stored checksum/size mismatch",
+    "rejected": true
+  },
+  {
+    "path": "data/s7-development/final-fresh-evidence/test_negative_real_evidence_wi0/rejection.json",
+    "attack": "windows",
+    "error_type": "ValueError",
+    "reason": "post windows mismatch",
+    "rejected": true
+  }
+]

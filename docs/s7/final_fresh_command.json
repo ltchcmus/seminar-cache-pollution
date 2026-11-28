@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "C:\\Users\\ACER\\Desktop\\University\\web\\proposal\\SEMINAR_F4\\s7-fresh-rc\\.venv\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "-q",
+    "-o",
+    "junit_family=legacy",
+    "--junitxml=data/s7-development/final_fresh.xml",
+    "--basetemp=data/s7-development/final-fresh-evidence"
+  ],
+  "cwd": "independent fresh clone",
+  "tested_sha": "0ede4621b0df8d2b042706fe6dc742c97f7bbc52",
+  "exit_code": 0,
+  "elapsed_s": 573.3507826999994
+}
