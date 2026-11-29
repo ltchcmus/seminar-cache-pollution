@@ -2,7 +2,7 @@
 
 A local, interactive companion to the Cache Pollution research project. Start from the project root on Windows with Git, CPython 3.12.5 and the existing locked environment installed. Docker Desktop is required for the actual HTTP/PostgreSQL lab, smoke and DB pilots. The UI makes no external browser requests other than research reference links the user opens.
 
-Use `main` after PR #3 lands. `seminar-v1.0.0` contains only the frozen measurement source. Follow the [prepared data guide](../README.md#dataset-and-pre-generated-research-artifacts) to verify and install the optional archive before rescan. The Google Drive download and archive SHA256 are pending.
+Use `main` for the dashboard. `seminar-v1.0.0` identifies the frozen measurement source. The [prepared data guide](../README.md#dataset-and-pre-generated-research-artifacts) contains the Google Drive link. The archive SHA256 is pending. Verify it before extracting and rescanning.
 
 ```powershell
 .venv/Scripts/python.exe -m dashboard.server

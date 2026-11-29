@@ -49,9 +49,9 @@ Verify the version is exactly **3.12.5** before creating the venv. Open [http://
 
 ### Dataset and Pre-generated Research Artifacts
 
-**Download link pending.** The archive is optional for independent reproduction.
+The download link is available. **Archive SHA256 pending.** Verify the published checksum before extracting. The archive is optional for independent reproduction.
 
-- Google Drive URL: `TODO_GOOGLE_DRIVE_URL`
+- Google Drive: [Download cache-pollution-data.zip](https://drive.google.com/file/d/1wZlIz1C5PBBSVq1Iks_Z57aAWDgb5cIZ/view?usp=sharing)
 - Archive name: `cache-pollution-data.zip`
 - Archive SHA256: `TODO_ARCHIVE_SHA256`
 
@@ -67,7 +67,7 @@ Verify the version is exactly **3.12.5** before creating the venv. Open [http://
 
 For redistribution, exclude all `.env` files, passwords, private keys, tokens, virtual environments and Docker volumes, including those nested in local worktrees or QA folders. Keep all intended research evidence and its checksums.
 
-**Install a published archive into a fresh dashboard clone.** Download once the actual URL and SHA256 are supplied. Verify its hash before extracting, then extract to an empty staging folder. The archive must contain one top-level `data/` folder, with `data/manifest.json` and `data/scenarios.json` inside it. Inspect staged contents for unexpected files or secrets before copying.
+**Install a published archive into a fresh dashboard clone.** Download using the link above and wait for its published SHA256 before extraction. Verify the hash, then extract to an empty staging folder. The archive must contain one top-level `data/` folder, with `data/manifest.json` and `data/scenarios.json` inside it. Inspect staged contents for unexpected files or secrets before copying.
 
 ```powershell
 $archive = 'C:/path/to/cache-pollution-data.zip'
