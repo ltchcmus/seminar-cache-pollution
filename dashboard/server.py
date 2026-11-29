@@ -1,5 +1,6 @@
 """Run with the existing locked interpreter: python -m dashboard.server."""
 import argparse
+import html
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 from pathlib import Path
@@ -40,7 +41,9 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
 
     def json(self, data, code=200):
-        encoded = json.dumps(data, ensure_ascii=True, allow_nan=False).encode()
+        # Escape HTML delimiters while preserving the decoded JSON values exactly.
+        escaped = html.escape(json.dumps(data, ensure_ascii=True, allow_nan=False), quote=False)
+        encoded = escaped.replace("&lt;", r"\u003c").replace("&gt;", r"\u003e").replace("&amp;", r"\u0026").encode()
         self.headers_for(code, "application/json; charset=utf-8", len(encoded))
         self.wfile.write(encoded)
 
@@ -181,6 +184,28 @@ class Handler(BaseHTTPRequestHandler):
                         else:
                             r["qualifies"] = None
                 return self.json(page)
+        if path in ("/api/visualizations", "/api/visualizations/image"):
+            check_official()
+            from visualization.charts import build
+            from visualization.evidence import load
+            from visualization.render import image
+
+            _, base = self.bundle(arg("id"))
+            data, identity = load(base, full=False)
+            selection = {name: arg(name) for name in
+                         ("view", "layer", "trace", "metric", "capacity", "scan", "policy", "statistic", "repeat")
+                         if arg(name)}
+            chart = build(data, identity, **selection)
+            if path == "/api/visualizations":
+                return self.json(chart)
+            fmt = arg("format", "png")
+            preview = arg("preview") == "1"
+            if preview and fmt != "png":
+                raise ValueError("Chart previews use PNG.")
+            encoded = image(chart, fmt, preview=preview)
+            disposition = None if preview else f'attachment; filename="{chart["view"]}.{fmt}"'
+            self.headers_for(200, MIME[f".{fmt}"], len(encoded), disposition)
+            return self.wfile.write(encoded)
         raise FileNotFoundError()
 
     @staticmethod

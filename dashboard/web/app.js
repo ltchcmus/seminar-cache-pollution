@@ -72,6 +72,87 @@ function plot(series, unit, labels) {
   return h("div",{class:"stack"},svg,actions(...groups.map(s=>element("span","● "+s.label,s.cls))));
 }
 const goodNumber=v=>v!==null&&v!==undefined&&v!==""&&Number.isFinite(Number(v));
+
+const chartFields = {
+  view:["Chart","views"], layer:["Layer","layers"], trace:["Trace","traces"], metric:["Metric","metrics"],
+  capacity:["Capacity","capacities"], scan:["Scan","scans"], policy:["Policy","policies"],
+  statistic:["Paired statistic","statistics"], repeat:["Repeat","repeats"]
+};
+function chartPoint(row, unit) {
+  if (row.backend !== undefined) {
+    const values=[row.retention,row.backend];
+    const refs=values.flatMap(point=>point?.sources || []);
+    return {policy:names[row.policy], retention:row.retention?.median, retention_n:row.retention?.n,
+      backend:row.backend?.median, backend_unit:row.backend?.unit, backend_n:row.backend?.n,
+      source:refs.map(s=>s.table+" #"+s.data_row).join(", ")};
+  }
+  const source=row.sources.map(s=>s.table+" #"+s.data_row).join(", ");
+  if (row.end !== undefined) return {window_end:row.end, hit_rate:row.hit_rate, control:row.control, threshold:row.threshold, unit, source};
+  return {policy:names[row.policy], capacity:row.capacity, scan:row.scan, unit,
+    n:row.n+"/"+row.n_total, median:row.median, q1:row.q1, q3:row.q3, min:row.minimum, max:row.maximum,
+    ...(row.proposal ? {LRU:row.baseline?.median, proposal:row.proposal.median, policy_value_unit:row.proposal.unit} : {}),
+    ...(row.repeats ? {repeats:row.repeats.map(r=>r.value ?? "Unavailable").join(", ")} : {}), source};
+}
+function supplementary(chooser) {
+  const output=h("div",{class:"stack","aria-live":"polite"});
+  const filtersNode=controls();
+  let selection={}, sequence=0;
+  async function refresh() {
+    const id=chooser.current()?.id;
+    const serial=++sequence;
+    clear(output,element("p",id?"Loading supplementary chart…":"Select a completed evidence bundle.","muted"));
+    if (!id) return;
+    try {
+      const chart=await api(apiURL("/api/visualizations",{id,...selection}));
+      if (serial !== sequence) return;
+      selection=chart.selected;
+      const used=["view","layer","trace"];
+      if (!["recovery","tradeoff"].includes(chart.view)) used.push("metric");
+      if (["comparison","effects","distribution","recovery","tradeoff"].includes(chart.kind)) used.push("capacity");
+      if (["capacity","distribution","recovery","tradeoff"].includes(chart.kind)) used.push("scan");
+      if (["heatmap","recovery"].includes(chart.kind)) used.push("policy");
+      if (chart.view === "effects") used.push("statistic");
+      if (chart.options.repeats?.length) used.push("repeat");
+      clear(filtersNode,...used.map(key=>{
+        const [label, source]=chartFields[key];
+        const options=chart.options[source];
+        const choices=Array.isArray(options) ? options.map(value=>[value,
+          ["capacity","scan"].includes(key) ? Number(value)*100+"%" : names[value] || value.replaceAll("_"," ")
+        ]) : Object.entries(options);
+        const node=select(choices,selection[key]);
+        node.addEventListener("change",()=>{
+          const next={...selection,[key]:node.value};
+          const resets={
+            layer:["trace","metric","capacity","scan","policy","repeat"], trace:["metric","capacity","scan","policy","repeat"],
+            metric:["capacity","scan","policy","repeat"], view:["scan","repeat"], capacity:["repeat"], scan:["repeat"], policy:["repeat"]
+          };
+          for (const k of resets[key] || []) delete next[k];
+          selection=next;
+          void refresh();
+        });
+        return field(label,node);
+      }));
+      const url=(format,preview)=>apiURL("/api/visualizations/image",{id,...selection,format,...(preview?{preview:1}:{})});
+      const obs=chart.observation;
+      const observation=obs ? element("p",obs.status==="recovered" ? "Observed recovery at "+obs.end+" post requests." :
+        obs.status==="censored" ? "No recovery observed through "+obs.limit+" post requests." : "Recovery estimate unavailable.","muted") : null;
+      clear(output,scope([["Evidence",chart.identity.purpose],["Verified runs",chart.identity.verified_runs],
+        ["Table check",chart.identity.verification]]),
+        h("figure",{class:"supplement-figure"},h("img",{src:url("png",true),alt:chart.title+"; plotted values follow in the table."}),
+          h("figcaption",{},chart.explanation)),...(observation ? [observation] : []),
+        actions(h("a",{href:url("png",false)},"Download PNG (300 dpi)"),h("a",{href:url("svg",false)},"Download SVG")),
+        h("details",{},h("summary",{},"Plotted values and evidence rows"),table(chart.points.map(row=>chartPoint(row,chart.unit))),
+          ...Object.keys(chart.identity.inputs).filter(p=>p.endsWith(".csv")).map(p=>fileLink(id,p,p))));
+    } catch(e) {
+      if (serial !== sequence) return;
+      clear(filtersNode);
+      clear(output,element("p",e.message,"muted"));
+    }
+  }
+  chooser.select.addEventListener("change",()=>{selection={};void refresh();});
+  void refresh();
+  return section("Supplementary visualizations",filtersNode,output);
+}
 async function charts() {
   const chooser=await bundleControl();
   const group=select([["scan_fraction","Scan fraction"],["capacity_fraction","Capacity fraction"],["trace_id","Trace"]]);
@@ -124,16 +205,17 @@ async function charts() {
     clear(output,plot([...buckets.values()],rows[0]?.unit||"value",labels),
       actions(fileLink(row.id,tablePath.value,"Export table CSV"),
         act("Open source table",()=>openEvidence(row.id,tablePath.value))),
-      element("p",content.more?"First 300 matching rows. Narrow filters or use Results explorer for pagination.":
+      element("p",content.more?"Preview of the first 300 matching rows. Use Supplementary visualizations for complete chart slices or Results explorer for pagination.":
         "Values come from the published tables. Hover a point for its value.","muted"),
       table(rows,["layer","trace_id","capacity_fraction","scan_fraction","policy","metric","unit","n",column,"minimum","maximum","iqr","unavailable_reason"]));
   }
   for(const node of [chooser.select,layer,tablePath])node.addEventListener("change",()=>initialize().catch(e=>message(e.message,true)));
   if(chooser.current())await initialize();
   return [intro("06 / Comparative views","Research charts","Compare measured values and inspect the exported figures. SIM modeled reads and DB SELECTs use separate metric identifiers."),
-    section("Chart filters",field("Bundle",chooser.select),meta,controls(field("Layer",layer),field("Statistic table",tablePath),
+    section("Evidence bundle",field("Bundle",chooser.select),meta),supplementary(chooser),
+    section("Original table explorer",controls(field("Layer",layer),field("Statistic table",tablePath),
       field("Compare across",group),field("Metric",metric),statControl),f.node,actions(act("Plot selected data",show,true)),output),
-    section("Figure gallery",gallery)];
+    section("Original figure gallery",gallery)];
 }
 async function recoveryPage() {
   const chooser=await bundleControl();

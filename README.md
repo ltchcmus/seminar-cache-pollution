@@ -6,7 +6,7 @@ At the same total logical cache budget, how does bounded Two-hit admission chang
 
 A one-time scan can admit keys that are never reused and evict keys that would otherwise hit. Two-hit tracks first touches in a bounded ghost table and evaluates admission on a subsequent request. Its 10% ghost reserve is charged against the same total logical byte budget. Either policy can perform better depending on the workload.
 
-**Status.** Use `main` after [PR #3](https://github.com/ltchcmus/seminar-cache-pollution/pull/3) lands for the application, dashboard and handoff. Measurement stays pinned to [`seminar-v1.0.0`](https://github.com/ltchcmus/seminar-cache-pollution/tree/seminar-v1.0.0) at `229d327f4a4653891805eb81c3e95fc902a2afc4`. `seminar-rc1` is historical. Official measurements have not started, and authorization remains `HOLD_PENDING_PUBLICATION_CONFIRMATION`.
+**Status.** Use `main` for the application, dashboard and team handoff. Measurement stays pinned to [`seminar-v1.0.0`](https://github.com/ltchcmus/seminar-cache-pollution/tree/seminar-v1.0.0) at `229d327f4a4653891805eb81c3e95fc902a2afc4`. `seminar-rc1` is historical. Official measurements have not started, and authorization remains `HOLD_PENDING_PUBLICATION_CONFIRMATION`.
 
 ## Architecture
 
@@ -43,15 +43,15 @@ Verify the version is exactly **3.12.5** before creating the venv. Open [http://
 | Evidence & export | Page through raw records, trace claims to artifacts and export unchanged files. |
 | Seminar guide | Follow the guided demo and switch to large type for projection. |
 
-[Dashboard guide](dashboard/README.md) · [Vietnamese demo guide](dashboard/DEMO_GUIDE_VI.md) · [Feature coverage](dashboard/FEATURE_COVERAGE.md) · [Seven real screenshots](dashboard/screenshots/README.md)
+[Dashboard guide](dashboard/README.md) · [Vietnamese demo guide](dashboard/DEMO_GUIDE_VI.md) · [Feature coverage](dashboard/FEATURE_COVERAGE.md) · [Rendered screenshots](dashboard/screenshots/README.md) · [Chart regeneration and export](docs/qa/F2_5_VISUALIZATION_AUDIT.md)
 
 ## 2. View existing results
 
 ### Dataset and Pre-generated Research Artifacts
 
-**Download link pending.** The archive is optional for independent reproduction.
+The download link is available. **Archive SHA256 pending.** Verify the published checksum before extracting. The archive is optional for independent reproduction.
 
-- Google Drive URL: `TODO_GOOGLE_DRIVE_URL`
+- Google Drive: [Download cache-pollution-data.zip](https://drive.google.com/file/d/1wZlIz1C5PBBSVq1Iks_Z57aAWDgb5cIZ/view?usp=sharing)
 - Archive name: `cache-pollution-data.zip`
 - Archive SHA256: `TODO_ARCHIVE_SHA256`
 
@@ -67,7 +67,7 @@ Verify the version is exactly **3.12.5** before creating the venv. Open [http://
 
 For redistribution, exclude all `.env` files, passwords, private keys, tokens, virtual environments and Docker volumes, including those nested in local worktrees or QA folders. Keep all intended research evidence and its checksums.
 
-**Install a published archive into a fresh dashboard clone.** Download once the actual URL and SHA256 are supplied. Verify its hash before extracting, then extract to an empty staging folder. The archive must contain one top-level `data/` folder, with `data/manifest.json` and `data/scenarios.json` inside it. Inspect staged contents for unexpected files or secrets before copying.
+**Install a published archive into a fresh dashboard clone.** Download using the link above and wait for its published SHA256 before extraction. Verify the hash, then extract to an empty staging folder. The archive must contain one top-level `data/` folder, with `data/manifest.json` and `data/scenarios.json` inside it. Inspect staged contents for unexpected files or secrets before copying.
 
 ```powershell
 $archive = 'C:/path/to/cache-pollution-data.zip'

@@ -1,0 +1,49 @@
+{
+  "exports": {
+    "final-pilot": {
+      "bundle": "data/s7-development/f15/final-pilot",
+      "charts": 44,
+      "png_and_svg_files": 88,
+      "source_row_references_checked": 262,
+      "scope": "completed recomputed",
+      "verified_runs": 8
+    },
+    "s6-db-parity": {
+      "bundle": "results/development/s6-db-parity",
+      "charts": 24,
+      "png_and_svg_files": 48,
+      "source_row_references_checked": 141,
+      "scope": "legacy numerical tables recomputed from raw evidence",
+      "verified_runs": 4
+    },
+    "paired-sim-01": {
+      "bundle": "data/s6-development/paired-sim-01",
+      "charts": 20,
+      "png_and_svg_files": 40,
+      "source_row_references_checked": 153,
+      "scope": "legacy numerical tables recomputed from raw evidence",
+      "verified_runs": 20
+    }
+  },
+  "verification": {
+    "targeted_tests": 24,
+    "browser": "Chrome supplementary visualization walk-through passed",
+    "rc1": {
+      "preserved_files": 142,
+      "checks": [
+        "file set",
+        "bytes",
+        "SHA256"
+      ]
+    },
+    "f1_5_pilot": {
+      "preserved_files": 142,
+      "checks": [
+        "file set",
+        "bytes",
+        "SHA256"
+      ]
+    },
+    "frozen_source_fingerprint": "9244d9de217d84295fb11c3715b794275321dde51285ee23d95dc4103270a483"
+  }
+}

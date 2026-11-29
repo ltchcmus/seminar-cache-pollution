@@ -1,0 +1,670 @@
+{
+  "s6-db-parity": [
+    {
+      "layer": "db",
+      "figure": "actual_selects",
+      "points": 4,
+      "valid": 4,
+      "source": "evaluation/summary.csv",
+      "sha256": {
+        "figures/db_actual_selects.png": "8d8e1ec2e9ec90ea7047badbe40227be810fcb31118085852123f2d3cf3fb6aa",
+        "figures/db_actual_selects.svg": "3d7a70c1c6d2b34765b17685f1b23c2eac7e255b4a90f97daa34022123515c97"
+      }
+    },
+    {
+      "layer": "db",
+      "figure": "capacity",
+      "points": 4,
+      "valid": 4,
+      "source": "evaluation/summary.csv",
+      "sha256": {
+        "figures/db_capacity.png": "c2de68a28d415076047c2061cf02127475e6a77035783af4ed7d6c04fce2221e",
+        "figures/db_capacity.svg": "8cf67ad5b5059fa697ac8a77cea4886aaeb26a58f3feb9ba8fda64a7ab2cd170"
+      }
+    },
+    {
+      "layer": "db",
+      "figure": "hit_rate",
+      "points": 4,
+      "valid": 4,
+      "source": "evaluation/summary.csv",
+      "sha256": {
+        "figures/db_hit_rate.png": "0b34b6fbd5c8d8276037ff9dc77eadb8cf0d4a1c8f997f4aa390e11ed1ebd784",
+        "figures/db_hit_rate.svg": "79bf7654636ec903568802e5ded6f89adc208a22e73545092c153e8d1232f303"
+      }
+    },
+    {
+      "layer": "db",
+      "figure": "hot_retention",
+      "points": 12,
+      "valid": 12,
+      "source": "evaluation/summary.csv",
+      "sha256": {
+        "figures/db_hot_retention.png": "afca3dd83af293e940d79a6bbb0a3e959150043ee0ef3dbbbd5ef3daf79e84cf",
+        "figures/db_hot_retention.svg": "5230568829b2beb26269cdc9d5dacc6e5fe50f97fa94dbbd51777ac1e264838f"
+      }
+    },
+    {
+      "layer": "db",
+      "figure": "http_latency",
+      "points": 12,
+      "valid": 12,
+      "source": "evaluation/summary.csv",
+      "sha256": {
+        "figures/db_http_latency.png": "80772767e70f206bec0c0c8d41448db465b703f377e80d17ca6ad4b53dde311e",
+        "figures/db_http_latency.svg": "c4d0305662920e1fec8365bb6bdf8cb7b0a111bfb99003fb1b4200829b376a94"
+      }
+    },
+    {
+      "layer": "db",
+      "figure": "logical_memory",
+      "points": 12,
+      "valid": 12,
+      "source": "evaluation/summary.csv",
+      "sha256": {
+        "figures/db_logical_memory.png": "afab82b66a091941be5c2232b591cbcbd0756d7cc735a9c5f8373956d372267f",
+        "figures/db_logical_memory.svg": "fab26a2c5870c06ce78d56c26e4816d8f50382394394d01da74dd439211ec80e"
+      }
+    },
+    {
+      "layer": "db",
+      "figure": "modeled_reads",
+      "points": 4,
+      "valid": 0,
+      "source": "evaluation/summary.csv",
+      "sha256": {
+        "figures/db_modeled_reads.png": "5ddcf2f4d16b81dea17fb2593e35659cf78f0974e9f39c846dd6efcc1e7a1d76",
+        "figures/db_modeled_reads.svg": "a0f05659d32d84f9a6d43427df18596df6a459592ffa336f73cbba8552dca693"
+      }
+    },
+    {
+      "layer": "db",
+      "figure": "paired_changes",
+      "points": 2,
+      "valid": 2,
+      "source": "evaluation/paired_summary.csv",
+      "sha256": {
+        "figures/db_paired_changes.png": "c5ecd725e60fb6e40e291b3091e55d7292c4530a68391c96b8ed62c9c5ec91b3",
+        "figures/db_paired_changes.svg": "e3d947f261013aea4d96966640f37169d5c2f7d02a2b4078ba0d4bda7ccef532"
+      }
+    },
+    {
+      "layer": "db",
+      "figure": "recovery",
+      "points": 120,
+      "valid": 120,
+      "source": "evaluation/phase_windows.csv",
+      "sha256": {
+        "figures/db_recovery.png": "f46f6c2cf671402fa0f256822940355a08ec49da7a5823d63588f6ff3a1d046a",
+        "figures/db_recovery.svg": "86ac7647311a302ffa4e2b123771000fab9550593fbbf0fa2882b5b214a677c6"
+      }
+    },
+    {
+      "layer": "db",
+      "figure": "tradeoffs",
+      "points": 8,
+      "valid": 8,
+      "source": "evaluation/summary.csv",
+      "sha256": {
+        "figures/db_tradeoffs.png": "1b09db3a142fccc9903b6809193945574d37bccfed95e8633cc8044c820b5760",
+        "figures/db_tradeoffs.svg": "a5c54f65a061ea4e40a4e738225583081ef31cefb84f32097e5b2bd82f331986"
+      }
+    }
+  ],
+  "s7-rc1": [
+    {
+      "layer": "db",
+      "figure": "actual_selects",
+      "points": 4,
+      "valid": 4,
+      "source": "evaluation/summary.csv",
+      "sha256": {
+        "figures/db_actual_selects.png": "8d8e1ec2e9ec90ea7047badbe40227be810fcb31118085852123f2d3cf3fb6aa",
+        "figures/db_actual_selects.svg": "81012e8b5bcc5398a431b4f2da5294a1549e025011dbcaf348fb3caba08516b5"
+      }
+    },
+    {
+      "layer": "db",
+      "figure": "capacity",
+      "points": 4,
+      "valid": 4,
+      "source": "evaluation/summary.csv",
+      "sha256": {
+        "figures/db_capacity.png": "c2de68a28d415076047c2061cf02127475e6a77035783af4ed7d6c04fce2221e",
+        "figures/db_capacity.svg": "1be3dd6f9383fb3580f0fd47ed1c7135301209d4c0df3a8f38944dc9f58d8fc8"
+      }
+    },
+    {
+      "layer": "db",
+      "figure": "hit_rate",
+      "points": 4,
+      "valid": 4,
+      "source": "evaluation/summary.csv",
+      "sha256": {
+        "figures/db_hit_rate.png": "0b34b6fbd5c8d8276037ff9dc77eadb8cf0d4a1c8f997f4aa390e11ed1ebd784",
+        "figures/db_hit_rate.svg": "ff4bb417a4f8f925b7e563299376b9385b56f3027047193c321bf1a1f3320548"
+      }
+    },
+    {
+      "layer": "db",
+      "figure": "hot_retention",
+      "points": 12,
+      "valid": 12,
+      "source": "evaluation/summary.csv",
+      "sha256": {
+        "figures/db_hot_retention.png": "afca3dd83af293e940d79a6bbb0a3e959150043ee0ef3dbbbd5ef3daf79e84cf",
+        "figures/db_hot_retention.svg": "85b062e1dc6ced933de5a246f3c2500481a0c537d5107c806f26f34d30994a91"
+      }
+    },
+    {
+      "layer": "db",
+      "figure": "http_latency",
+      "points": 12,
+      "valid": 12,
+      "source": "evaluation/summary.csv",
+      "sha256": {
+        "figures/db_http_latency.png": "9284c06ce1463f48cb400b2a0c25830912cbb82d11f2403c57ca51e043e398cf",
+        "figures/db_http_latency.svg": "512a976bb0f7361c0e6cd01bca1586a670ef0c3799af68b92893306783b49e32"
+      }
+    },
+    {
+      "layer": "db",
+      "figure": "logical_memory",
+      "points": 12,
+      "valid": 12,
+      "source": "evaluation/summary.csv",
+      "sha256": {
+        "figures/db_logical_memory.png": "afab82b66a091941be5c2232b591cbcbd0756d7cc735a9c5f8373956d372267f",
+        "figures/db_logical_memory.svg": "70622c2faa9fdf5943b62e58d26f59f8521e1e1cf5c230b0cf0c4f2740ad5363"
+      }
+    },
+    {
+      "layer": "db",
+      "figure": "modeled_reads",
+      "points": 4,
+      "valid": 0,
+      "source": "evaluation/summary.csv",
+      "sha256": {
+        "figures/db_modeled_reads.png": "5ddcf2f4d16b81dea17fb2593e35659cf78f0974e9f39c846dd6efcc1e7a1d76",
+        "figures/db_modeled_reads.svg": "8840af435678c4706ee71fedd52e3bd87872ce63a383052e9d5a2b3dccff1972"
+      }
+    },
+    {
+      "layer": "db",
+      "figure": "paired_changes",
+      "points": 2,
+      "valid": 2,
+      "source": "evaluation/paired_summary.csv",
+      "sha256": {
+        "figures/db_paired_changes.png": "c5ecd725e60fb6e40e291b3091e55d7292c4530a68391c96b8ed62c9c5ec91b3",
+        "figures/db_paired_changes.svg": "59feeed613b9cbdf2c4f610e74f5a206089f168efab211e5769dffde64e5cb73"
+      }
+    },
+    {
+      "layer": "db",
+      "figure": "recovery",
+      "points": 120,
+      "valid": 120,
+      "source": "evaluation/phase_windows.csv",
+      "sha256": {
+        "figures/db_recovery.png": "f46f6c2cf671402fa0f256822940355a08ec49da7a5823d63588f6ff3a1d046a",
+        "figures/db_recovery.svg": "0a9ad1ec57b0c7d5a637e1a0680db1fe8c5270f730afea40ef6ad58f578240a7"
+      }
+    },
+    {
+      "layer": "db",
+      "figure": "tradeoffs",
+      "points": 8,
+      "valid": 8,
+      "source": "evaluation/summary.csv",
+      "sha256": {
+        "figures/db_tradeoffs.png": "1b09db3a142fccc9903b6809193945574d37bccfed95e8633cc8044c820b5760",
+        "figures/db_tradeoffs.svg": "3aa90c295dda7cef3bcd9c1c43e72921d2df474053092d4eb39867c0b7b2dbfa"
+      }
+    },
+    {
+      "layer": "sim",
+      "figure": "actual_selects",
+      "points": 4,
+      "valid": 0,
+      "source": "evaluation/summary.csv",
+      "sha256": {
+        "figures/sim_actual_selects.png": "fb098c6c9a935c0776b2ca2bd3e4f39823ee68f2e1830d50a7d3fc95eabd6450",
+        "figures/sim_actual_selects.svg": "22a1c56600f18dbb200ca45e01da9f7acc16bfa0bd62f4ed828e89ad5655cd23"
+      }
+    },
+    {
+      "layer": "sim",
+      "figure": "capacity",
+      "points": 4,
+      "valid": 4,
+      "source": "evaluation/summary.csv",
+      "sha256": {
+        "figures/sim_capacity.png": "44d2287c7d1bbe70d940c9e2f39852e6ba11c3563a3f1213f29f18851add1654",
+        "figures/sim_capacity.svg": "d2849bee1fa548d46c2182d7e34c7dbc96d51ac757dc831729399416d75ee9d4"
+      }
+    },
+    {
+      "layer": "sim",
+      "figure": "hit_rate",
+      "points": 4,
+      "valid": 4,
+      "source": "evaluation/summary.csv",
+      "sha256": {
+        "figures/sim_hit_rate.png": "8d731d0459900ff9c8add0c3cb8c329234ff4c22807e1829955a1b96a134f46d",
+        "figures/sim_hit_rate.svg": "2d8c2ddf9c957ad0ee104d4adf883544a881c0287fff609e3540105c4a6df19f"
+      }
+    },
+    {
+      "layer": "sim",
+      "figure": "hot_retention",
+      "points": 12,
+      "valid": 12,
+      "source": "evaluation/summary.csv",
+      "sha256": {
+        "figures/sim_hot_retention.png": "a135b6f9fb3a326c25e3e90f4107991973f71701b497c36935e9eb8ed13fbb5d",
+        "figures/sim_hot_retention.svg": "1d1ce43e9619d4272438065ee68446aba4ff07e9877a1701c7f007b9f7f14fa6"
+      }
+    },
+    {
+      "layer": "sim",
+      "figure": "http_latency",
+      "points": 12,
+      "valid": 0,
+      "source": "evaluation/summary.csv",
+      "sha256": {
+        "figures/sim_http_latency.png": "831126d1d1a184788d8bdfaff819930b7f5ffbaf63c1be73a3ca2afb1add118a",
+        "figures/sim_http_latency.svg": "5dc3ec441a201debc5a909e5b0fad5a49ae0012bb17840eb040cea8589d272c4"
+      }
+    },
+    {
+      "layer": "sim",
+      "figure": "logical_memory",
+      "points": 12,
+      "valid": 12,
+      "source": "evaluation/summary.csv",
+      "sha256": {
+        "figures/sim_logical_memory.png": "8d3dba56266e967bc1421f300578ffc51129547df71b3f7b245576d66b0710d1",
+        "figures/sim_logical_memory.svg": "e05fd1e1718614aa56dd3a1ad52cd5e0c6ffb1b5dbba29a876fec76450375be6"
+      }
+    },
+    {
+      "layer": "sim",
+      "figure": "modeled_reads",
+      "points": 4,
+      "valid": 4,
+      "source": "evaluation/summary.csv",
+      "sha256": {
+        "figures/sim_modeled_reads.png": "3da520b379dcbcd46089a381f8f969641890bb2bcd0cf6091656fe1d8cdadc03",
+        "figures/sim_modeled_reads.svg": "103992f5aa9f898fe323360169a946728dd883459901d3c02d1f4254ccc780ed"
+      }
+    },
+    {
+      "layer": "sim",
+      "figure": "paired_changes",
+      "points": 2,
+      "valid": 2,
+      "source": "evaluation/paired_summary.csv",
+      "sha256": {
+        "figures/sim_paired_changes.png": "e3eba3d57034fb13b9751b510d5da179253e988368b3a5ba52710aa0a2203626",
+        "figures/sim_paired_changes.svg": "7a0a1547d04e9d42176995e97a6d46b8f118042141bb96805d6c564e3a6b5991"
+      }
+    },
+    {
+      "layer": "sim",
+      "figure": "recovery",
+      "points": 120,
+      "valid": 120,
+      "source": "evaluation/phase_windows.csv",
+      "sha256": {
+        "figures/sim_recovery.png": "c2626a16b0874fdf5adc9a902d7b81309a44da22c9b58b084140597d4e8d2339",
+        "figures/sim_recovery.svg": "f228997105c9f51224b68526ee5d81e5c1638ab19cbb8a08b708547636bcc3b6"
+      }
+    },
+    {
+      "layer": "sim",
+      "figure": "tradeoffs",
+      "points": 8,
+      "valid": 8,
+      "source": "evaluation/summary.csv",
+      "sha256": {
+        "figures/sim_tradeoffs.png": "aa8c46b1fc67d3d4cbacdb2233467c076f6e10423b278a041b7a24d8b1c859da",
+        "figures/sim_tradeoffs.svg": "e8421c5854950073d8f76c03c8c0dd9b5abb42b729295302374a38c5f212894d"
+      }
+    }
+  ],
+  "final-pilot": [
+    {
+      "layer": "db",
+      "figure": "actual_selects",
+      "points": 4,
+      "valid": 4,
+      "source": "evaluation/summary.csv",
+      "sha256": {
+        "figures/db_actual_selects.png": "8d8e1ec2e9ec90ea7047badbe40227be810fcb31118085852123f2d3cf3fb6aa",
+        "figures/db_actual_selects.svg": "c0377d3adbbca3ee99fe48d512d6d81836f5d152a8d8d9f7cba6d7a5c74a8a87"
+      }
+    },
+    {
+      "layer": "db",
+      "figure": "capacity",
+      "points": 4,
+      "valid": 4,
+      "source": "evaluation/summary.csv",
+      "sha256": {
+        "figures/db_capacity.png": "c2de68a28d415076047c2061cf02127475e6a77035783af4ed7d6c04fce2221e",
+        "figures/db_capacity.svg": "4d3875bb55035543cdad3b6260deac61d13c6a96d25828bfa12baf0588a922fe"
+      }
+    },
+    {
+      "layer": "db",
+      "figure": "hit_rate",
+      "points": 4,
+      "valid": 4,
+      "source": "evaluation/summary.csv",
+      "sha256": {
+        "figures/db_hit_rate.png": "0b34b6fbd5c8d8276037ff9dc77eadb8cf0d4a1c8f997f4aa390e11ed1ebd784",
+        "figures/db_hit_rate.svg": "7e652c650c269177ae68669c39a3a6bb4750e03dc06a0d438ed3718eac15572f"
+      }
+    },
+    {
+      "layer": "db",
+      "figure": "hot_retention",
+      "points": 12,
+      "valid": 12,
+      "source": "evaluation/summary.csv",
+      "sha256": {
+        "figures/db_hot_retention.png": "afca3dd83af293e940d79a6bbb0a3e959150043ee0ef3dbbbd5ef3daf79e84cf",
+        "figures/db_hot_retention.svg": "54aecf51ae7c025f81bbbd8c7884ddf8e515090297cdab8883f253d82c7a5729"
+      }
+    },
+    {
+      "layer": "db",
+      "figure": "http_latency",
+      "points": 12,
+      "valid": 12,
+      "source": "evaluation/summary.csv",
+      "sha256": {
+        "figures/db_http_latency.png": "e5a0d7751b051c854807e87078ba260536d8208568e3c61e2a808797a306b88b",
+        "figures/db_http_latency.svg": "246f83842b80da40fedfca88622c0ba19981402d98f954853cfb2f60c712132c"
+      }
+    },
+    {
+      "layer": "db",
+      "figure": "logical_memory",
+      "points": 12,
+      "valid": 12,
+      "source": "evaluation/summary.csv",
+      "sha256": {
+        "figures/db_logical_memory.png": "afab82b66a091941be5c2232b591cbcbd0756d7cc735a9c5f8373956d372267f",
+        "figures/db_logical_memory.svg": "dd1f90930fdbd6c81a5d4db6d9660d8394fe3c81e6def3b26b6a319c0608e6b6"
+      }
+    },
+    {
+      "layer": "db",
+      "figure": "modeled_reads",
+      "points": 4,
+      "valid": 0,
+      "source": "evaluation/summary.csv",
+      "sha256": {
+        "figures/db_modeled_reads.png": "5ddcf2f4d16b81dea17fb2593e35659cf78f0974e9f39c846dd6efcc1e7a1d76",
+        "figures/db_modeled_reads.svg": "f19e468657f88b6593985e7871b1fe6506b6eb5cf9968387623ddc38d1f446d4"
+      }
+    },
+    {
+      "layer": "db",
+      "figure": "paired_changes",
+      "points": 2,
+      "valid": 2,
+      "source": "evaluation/paired_summary.csv",
+      "sha256": {
+        "figures/db_paired_changes.png": "c5ecd725e60fb6e40e291b3091e55d7292c4530a68391c96b8ed62c9c5ec91b3",
+        "figures/db_paired_changes.svg": "19f8395cd60ea8f484d5734ea4d2ebf8b49ccdf761d1a0c9d0570ad2b2cca571"
+      }
+    },
+    {
+      "layer": "db",
+      "figure": "recovery",
+      "points": 120,
+      "valid": 120,
+      "source": "evaluation/phase_windows.csv",
+      "sha256": {
+        "figures/db_recovery.png": "f46f6c2cf671402fa0f256822940355a08ec49da7a5823d63588f6ff3a1d046a",
+        "figures/db_recovery.svg": "1731d7ef3bc6205ff47e712ac2aeebd1cd2cb6f0901af8b3e102d5661dc2fbbb"
+      }
+    },
+    {
+      "layer": "db",
+      "figure": "tradeoffs",
+      "points": 8,
+      "valid": 8,
+      "source": "evaluation/summary.csv",
+      "sha256": {
+        "figures/db_tradeoffs.png": "1b09db3a142fccc9903b6809193945574d37bccfed95e8633cc8044c820b5760",
+        "figures/db_tradeoffs.svg": "5c12853b19f435dc2c6c9d3ad8fde9023bdeff9709209f5882913c851758a139"
+      }
+    },
+    {
+      "layer": "sim",
+      "figure": "actual_selects",
+      "points": 4,
+      "valid": 0,
+      "source": "evaluation/summary.csv",
+      "sha256": {
+        "figures/sim_actual_selects.png": "fb098c6c9a935c0776b2ca2bd3e4f39823ee68f2e1830d50a7d3fc95eabd6450",
+        "figures/sim_actual_selects.svg": "23b667e6eae77433fae5d0dd09fb61073b50f04e7cb7b5b5789a007bb0b80ab1"
+      }
+    },
+    {
+      "layer": "sim",
+      "figure": "capacity",
+      "points": 4,
+      "valid": 4,
+      "source": "evaluation/summary.csv",
+      "sha256": {
+        "figures/sim_capacity.png": "44d2287c7d1bbe70d940c9e2f39852e6ba11c3563a3f1213f29f18851add1654",
+        "figures/sim_capacity.svg": "5ca5db718d8c4727bd1cb2ea0cc2cc7452b2d036910a6e0a4b8cccd248193b90"
+      }
+    },
+    {
+      "layer": "sim",
+      "figure": "hit_rate",
+      "points": 4,
+      "valid": 4,
+      "source": "evaluation/summary.csv",
+      "sha256": {
+        "figures/sim_hit_rate.png": "8d731d0459900ff9c8add0c3cb8c329234ff4c22807e1829955a1b96a134f46d",
+        "figures/sim_hit_rate.svg": "4a354579d5bb0ed35317fcf2ea9bad43ac0b877cc21dc831f4d357513b13fb27"
+      }
+    },
+    {
+      "layer": "sim",
+      "figure": "hot_retention",
+      "points": 12,
+      "valid": 12,
+      "source": "evaluation/summary.csv",
+      "sha256": {
+        "figures/sim_hot_retention.png": "a135b6f9fb3a326c25e3e90f4107991973f71701b497c36935e9eb8ed13fbb5d",
+        "figures/sim_hot_retention.svg": "8f590581e6fe82ea3051a88eb720c9366cd0364af7047490ea566a3388c0a708"
+      }
+    },
+    {
+      "layer": "sim",
+      "figure": "http_latency",
+      "points": 12,
+      "valid": 0,
+      "source": "evaluation/summary.csv",
+      "sha256": {
+        "figures/sim_http_latency.png": "831126d1d1a184788d8bdfaff819930b7f5ffbaf63c1be73a3ca2afb1add118a",
+        "figures/sim_http_latency.svg": "905dfa6e5d58a19d6f232cbee1122b67101b331f65ed8cae95d391dd1c973ded"
+      }
+    },
+    {
+      "layer": "sim",
+      "figure": "logical_memory",
+      "points": 12,
+      "valid": 12,
+      "source": "evaluation/summary.csv",
+      "sha256": {
+        "figures/sim_logical_memory.png": "8d3dba56266e967bc1421f300578ffc51129547df71b3f7b245576d66b0710d1",
+        "figures/sim_logical_memory.svg": "53e2211120b00279661962c267b12a945877745dcc8fad4a92c0517af70d72f8"
+      }
+    },
+    {
+      "layer": "sim",
+      "figure": "modeled_reads",
+      "points": 4,
+      "valid": 4,
+      "source": "evaluation/summary.csv",
+      "sha256": {
+        "figures/sim_modeled_reads.png": "3da520b379dcbcd46089a381f8f969641890bb2bcd0cf6091656fe1d8cdadc03",
+        "figures/sim_modeled_reads.svg": "fc449d36a9e445a5984913834e7c09f5c147f4858d2b1c7a3bfc53f6e02d6852"
+      }
+    },
+    {
+      "layer": "sim",
+      "figure": "paired_changes",
+      "points": 2,
+      "valid": 2,
+      "source": "evaluation/paired_summary.csv",
+      "sha256": {
+        "figures/sim_paired_changes.png": "e3eba3d57034fb13b9751b510d5da179253e988368b3a5ba52710aa0a2203626",
+        "figures/sim_paired_changes.svg": "49f5af09bfb8d7d423937cdeb5a84deb3538735cda20ce88cd7de84e1f0e7c7a"
+      }
+    },
+    {
+      "layer": "sim",
+      "figure": "recovery",
+      "points": 120,
+      "valid": 120,
+      "source": "evaluation/phase_windows.csv",
+      "sha256": {
+        "figures/sim_recovery.png": "c2626a16b0874fdf5adc9a902d7b81309a44da22c9b58b084140597d4e8d2339",
+        "figures/sim_recovery.svg": "749282adb912c6ca25579b9da90b205ac8d254e8ab2d06930363bd278ae22b38"
+      }
+    },
+    {
+      "layer": "sim",
+      "figure": "tradeoffs",
+      "points": 8,
+      "valid": 8,
+      "source": "evaluation/summary.csv",
+      "sha256": {
+        "figures/sim_tradeoffs.png": "aa8c46b1fc67d3d4cbacdb2233467c076f6e10423b278a041b7a24d8b1c859da",
+        "figures/sim_tradeoffs.svg": "7f6852676edf09b715b3520226f714d3eda6afc2b9a9625ce61c99a802936af4"
+      }
+    }
+  ],
+  "paired-sim-01": [
+    {
+      "layer": "sim",
+      "figure": "actual_selects",
+      "points": 4,
+      "valid": 0,
+      "source": "evaluation/summary.csv",
+      "sha256": {
+        "figures/sim_actual_selects.png": "fb098c6c9a935c0776b2ca2bd3e4f39823ee68f2e1830d50a7d3fc95eabd6450",
+        "figures/sim_actual_selects.svg": "513700186d5a8e4b96e175e3503c849ba0bfb275d8df9bf95d99ad2bc3e7328d"
+      }
+    },
+    {
+      "layer": "sim",
+      "figure": "capacity",
+      "points": 4,
+      "valid": 4,
+      "source": "evaluation/summary.csv",
+      "sha256": {
+        "figures/sim_capacity.png": "1f4cf91787a4af828b6c053d277d344d3ba731e78703cf3948fff37e0af271b8",
+        "figures/sim_capacity.svg": "0449af2a1db548b831e023f6f0f52c135b76869960dd34c46320e2f2a44f0fbb"
+      }
+    },
+    {
+      "layer": "sim",
+      "figure": "hit_rate",
+      "points": 4,
+      "valid": 4,
+      "source": "evaluation/summary.csv",
+      "sha256": {
+        "figures/sim_hit_rate.png": "34a13434409943dfba9c521de79b295472e0af197940200fa1e2a834f717dce9",
+        "figures/sim_hit_rate.svg": "af0b37c4c5aa819a62fe06b2a6e0f6ed42a0953c23995ddabb96e3cef8a67d3b"
+      }
+    },
+    {
+      "layer": "sim",
+      "figure": "hot_retention",
+      "points": 12,
+      "valid": 12,
+      "source": "evaluation/summary.csv",
+      "sha256": {
+        "figures/sim_hot_retention.png": "6074901e84f6ed20e474abe7abd666800226a4322e2b19e098a52b9bdfcc6a32",
+        "figures/sim_hot_retention.svg": "eed3c85c3462d363aa69d74ac359cd8436471dc6e15a46672d9ef690c71f9d0e"
+      }
+    },
+    {
+      "layer": "sim",
+      "figure": "http_latency",
+      "points": 12,
+      "valid": 0,
+      "source": "evaluation/summary.csv",
+      "sha256": {
+        "figures/sim_http_latency.png": "831126d1d1a184788d8bdfaff819930b7f5ffbaf63c1be73a3ca2afb1add118a",
+        "figures/sim_http_latency.svg": "36e970d442435b694835316adce4097daaff4e211452f09ac6f81995443d644e"
+      }
+    },
+    {
+      "layer": "sim",
+      "figure": "logical_memory",
+      "points": 12,
+      "valid": 12,
+      "source": "evaluation/summary.csv",
+      "sha256": {
+        "figures/sim_logical_memory.png": "db47f6363e76f266d0c912efeb8545bef0c200422f4c9e2dc32af4695463573e",
+        "figures/sim_logical_memory.svg": "bf3b5aecfaf9622f80fee51ae302df279282a01eab1f8c3ec8321c1aaddbe290"
+      }
+    },
+    {
+      "layer": "sim",
+      "figure": "modeled_reads",
+      "points": 4,
+      "valid": 4,
+      "source": "evaluation/summary.csv",
+      "sha256": {
+        "figures/sim_modeled_reads.png": "266b99f4f52edf951f23133e0dd3cc29bc8d517124288d6140d2b64c007bebf2",
+        "figures/sim_modeled_reads.svg": "966fde597159bec3994f1b4497b4802073f951cdfe1007a1a805cdaf332fd800"
+      }
+    },
+    {
+      "layer": "sim",
+      "figure": "paired_changes",
+      "points": 2,
+      "valid": 2,
+      "source": "evaluation/paired_summary.csv",
+      "sha256": {
+        "figures/sim_paired_changes.png": "bc294234bff11f313b1ebd0b15e0702307662fc5b720ca23e2dc6393f34f2f0b",
+        "figures/sim_paired_changes.svg": "fe7838bbc8ba33fa543757f664c34acc71d40773aa55ccdde78260cdafa65fbe"
+      }
+    },
+    {
+      "layer": "sim",
+      "figure": "recovery",
+      "points": 600,
+      "valid": 600,
+      "source": "evaluation/phase_windows.csv",
+      "sha256": {
+        "figures/sim_recovery.png": "04b4c39a2f30eab9ab072f190df6ab183bba8a6b899c7dff0048c2122e82d1f8",
+        "figures/sim_recovery.svg": "a0878c09fc18728b30a8f660542bd30f41c7a1443308b2fa47c3590aa689eabc"
+      }
+    },
+    {
+      "layer": "sim",
+      "figure": "tradeoffs",
+      "points": 8,
+      "valid": 8,
+      "source": "evaluation/summary.csv",
+      "sha256": {
+        "figures/sim_tradeoffs.png": "aa8c46b1fc67d3d4cbacdb2233467c076f6e10423b278a041b7a24d8b1c859da",
+        "figures/sim_tradeoffs.svg": "615f2c9d1c41683f2ef509f16c8b7a29fde36cc1064327e91ad12e1370d3b4d4"
+      }
+    }
+  ]
+}

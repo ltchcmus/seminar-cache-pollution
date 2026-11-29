@@ -143,6 +143,16 @@ class LocalProtocolTest(unittest.TestCase):
                 urlopen(Request(self.url + "/api/status", headers=headers))
             self.assertEqual(found.exception.code,403)
 
+    def test_json_preserves_markup_as_data(self):
+        value = {"label": '<script>&lt; "policy" >', "value": -0.031, "missing": None}
+        handler = Mock()
+        Handler.json(handler, value)
+        payload = handler.wfile.write.call_args.args[0]
+        self.assertEqual(json.loads(payload), value)
+        self.assertNotIn(b"<", payload)
+        self.assertNotIn(b">", payload)
+        self.assertNotIn(b"&", payload)
+
     def test_rejects_unapproved_operations_and_bundles(self):
         with self.assertRaises(HTTPError) as found:
             urlopen(Request(self.url + "/api/job", b'{"operation":"reproduce"}', {"Content-Type":"application/json"}))
