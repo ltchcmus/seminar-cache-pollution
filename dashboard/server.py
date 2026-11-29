@@ -1,5 +1,6 @@
 """Run with the existing locked interpreter: python -m dashboard.server."""
 import argparse
+import html
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 from pathlib import Path
@@ -40,7 +41,9 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
 
     def json(self, data, code=200):
-        encoded = json.dumps(data, ensure_ascii=True, allow_nan=False).encode()
+        # Escape HTML delimiters while preserving the decoded JSON values exactly.
+        escaped = html.escape(json.dumps(data, ensure_ascii=True, allow_nan=False), quote=False)
+        encoded = escaped.replace("&lt;", r"\u003c").replace("&gt;", r"\u003e").replace("&amp;", r"\u0026").encode()
         self.headers_for(code, "application/json; charset=utf-8", len(encoded))
         self.wfile.write(encoded)
 
