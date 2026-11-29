@@ -1,6 +1,6 @@
 # F4 analysis plan
 
-Start from the successful F3 root and the exact frozen tag. Run raw, completed and official verification as documented in the [benchmark runbook](OFFICIAL_BENCHMARK_RUNBOOK.md). Record command exits and verify that execution and evaluation receipts cover all 380 runs, all five repeats and the same source, plan, workloads and machine session. Preserve the original bundle.
+Thịnh owns F4 analysis. Start from the successful F3 root and the exact frozen tag. Run raw, completed and official verification as documented in the [benchmark runbook](OFFICIAL_BENCHMARK_RUNBOOK.md). Record command exits and verify that execution and evaluation receipts cover all 380 runs, all five repeats and the same source, plan, workloads and machine session. Preserve the original bundle.
 
 | Evidence | Path in the successful root |
 | --- | --- |

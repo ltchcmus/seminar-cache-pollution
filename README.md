@@ -1,116 +1,178 @@
 # Cache Pollution: Can Caching More Make Your Database Slower?
 
-CSC13114 — Advanced Web Application Development. At a fixed total logical cache budget, how does bounded two-hit admission change backend reads versus admit-all LRU under unmodified and scan-injected Twitter read traces, and what are the p95 latency, recovery and memory trade-offs?
+CSC13114 · Advanced Web Application Development
 
-Baseline: LRU Admit-All (`lru_all`). Proposed: LRU + Bounded Two-hit Admission (`lru_twohit`), reserving 10% of total logical budget for bounded ghost metadata. LFU (`lfu_all`) is supplementary. Primary dataset cluster052 for simulation/PostgreSQL, secondary cluster017 simulation; source details and reported prefix hashes in [docs/DATASET.md](docs/DATASET.md).
+At the same total logical cache budget, how does bounded Two-hit admission change backend reads compared with admit-all LRU under clean and scan-polluted Twitter request traces? We also measure the effects on HTTP latency, recovery and logical memory. LFU is a supplementary simulator comparison.
 
+A one-time scan can admit keys that are never reused and evict keys that would otherwise hit. Two-hit tracks first touches in a bounded ghost table and evaluates admission on a subsequent request. Its 10% ghost reserve is charged against the same total logical byte budget. Either policy can perform better depending on the workload.
 
-The technical pipeline implements trace acquisition → verified deterministic workloads → shared cache policies → simulator / real FastAPI + PostgreSQL HTTP replay → raw evidence → independent verifier → statistics/recovery → PNG/SVG → claims ledger. Scientific contract/schema v2 and the core380-run matrix remain frozen. S7 is developer integration/pilot, not Hậu's independent QA or official measurement. [S7 report](docs/S7_REPORT.md), [technical handoff](docs/CORE_HANDOFF.md), [QA runbook](docs/QA_RUNBOOK.md), [research handoff](docs/RESEARCH_HANDOFF.md), [contributions](CONTRIBUTIONS.md).
+**Status.** The official measurement source is [`seminar-v1.0.0`](https://github.com/ltchcmus/seminar-cache-pollution/tree/seminar-v1.0.0) at `229d327f4a4653891805eb81c3e95fc902a2afc4`. `seminar-rc1` is historical. The dashboard and current documentation are on `feat/research-dashboard` while [PR #3](https://github.com/ltchcmus/seminar-cache-pollution/pull/3) awaits review. After merge, use `main` for the application, dashboard and current documentation. Official measurements have not started, and authorization remains `HOLD_PENDING_PUBLICATION_CONFIRMATION`.
 
-## Requirements and fresh clone (Windows)
+## Architecture
 
-Use Git, CPython **3.12.5**, Docker Desktop with Linux containers and Compose v2. Reserve **20GB free disk** for official working evidence/Git/ZIP/temporary overhead, in addition to an otherwise usable host. Use an idle host and one benchmark at a time. No Redis, external API, paid LFS or private dataset credentials are needed.
+Pinned trace prefixes → verified workload descriptors → shared LRU, Two-hit and LFU policies → simulator or FastAPI HTTP service backed by PostgreSQL → request records and run receipts → verification, tables, figures and claims. Cache Pollution Lab is an optional local interface to these tools. [Policies](docs/POLICIES.md) · [Workloads](docs/WORKLOAD.md) · [Simulator](docs/SIMULATOR.md) · [Service](docs/SERVICE.md)
+
+## 1. Try Cache Pollution Lab
+
+Use Git for Windows and **CPython 3.12.5**. Docker Desktop with Linux containers and Compose is required for the HTTP/PostgreSQL lab, real smoke and DB pilots. The cache playground and browsing a prepared bundle require no database.
 
 ```powershell
-git clone https://github.com/ltchcmus/seminar-cache-pollution.git
+git clone --branch feat/research-dashboard https://github.com/ltchcmus/seminar-cache-pollution.git
 cd seminar-cache-pollution
-# After the RC is published, pin the annotated tag; do not use a moving candidate.
-git checkout --detach seminar-rc1
+py -3.12 --version
 py -3.12 -m venv .venv
-.venv/Scripts/python.exe --version
 .venv/Scripts/python.exe -m pip --isolated install -r requirements.lock
-.venv/Scripts/python.exe -m pip install -e . --no-deps --no-build-isolation
+.venv/Scripts/python.exe -m pip --isolated install -e . --no-deps --no-build-isolation
 .venv/Scripts/python.exe -m pip check
+.venv/Scripts/python.exe -m dashboard.server
 ```
 
-Activation is optional. Check Python3.12.5, not merely any3.12. POSIX uses `.venv/bin/python` and `python3.12 -m venv .venv`; Linux Python execution is NOT RUN at S7 unless explicitly recorded in S7_REPORT. The remaining deprecation is Starlette's in-process TestClient/httpx transport; real HTTP uses Uvicorn/HTTPX. Pins are intentionally retained.
+Verify the version is exactly **3.12.5** before creating the venv. Open [http://127.0.0.1:8765](http://127.0.0.1:8765). If the port is occupied, launch with `--port 8766` and open that port. The dashboard checkout contains the interface. Benchmark jobs use a detached copy of the frozen source.
 
-## Independent database state
+| Screen | What to do |
+| --- | --- |
+| Research overview | Check environment, release identity and available bundles. |
+| Cache playground | Replay the original fixture and the `aabbaabb` counterexample, or enter exploratory keys and a byte budget. |
+| HTTP & PostgreSQL lab | Start the isolated demo, seed fixture keys, change policy, send requests, inspect SQL counters and stop the owned service. |
+| Dataset & workloads | Prepare online or import an offline cache, verify inputs and compare scan workloads with their matched controls. |
+| Experiment runner | Run smoke, a two-run development experiment or the eight-run QA pilot. Inspect the official dry-run, job exits and logs. |
+| Results explorer | Select one bundle, inspect source and purpose, and filter or download tables. |
+| Research charts | Compare policies and conditions using published tables and browse the original figures. |
+| Recovery & statistics | Compare post-scan windows with the matched control and inspect censoring and paired effects. |
+| Evidence verification | Run the real raw, completed or official verification scope and inspect its exit status. |
+| Evidence & export | Page through raw records, trace claims to artifacts and export unchanged files. |
+| Seminar guide | Follow the guided demo and switch to large type for projection. |
 
-Choose a new Compose project name and unused port for each independent clone/QA/pilot/official session. This isolates the named volume; reusing the default project with a newly generated password cannot authenticate to an old volume. Never delete someone else's volume to fix this.
+[Dashboard guide](dashboard/README.md) · [Vietnamese demo guide](dashboard/DEMO_GUIDE_VI.md) · [Feature coverage](dashboard/FEATURE_COVERAGE.md) · [Seven real screenshots](dashboard/screenshots/README.md)
+
+## 2. View existing results
+
+### Dataset and Pre-generated Research Artifacts
+
+**Download link pending.** The archive is optional for independent reproduction.
+
+- Google Drive URL: `TODO_GOOGLE_DRIVE_URL`
+- Archive name: `cache-pollution-data.zip`
+- Archive SHA256: `TODO_ARCHIVE_SHA256`
+
+| Directory the archive may include | Role |
+| --- | --- |
+| `data/raw/` | The two checked trace prefixes and pinned source documents. Inputs for offline preparation. |
+| `data/normalized/`, `data/workloads/` | Reproducible normalized slices and workload CSVs. Preparation can regenerate them. |
+| `data/repro/` | Optional copies from reproducibility checks. |
+| `data/s3-development/`, `data/s4-development/` | Historical simulator and HTTP/DB fixture and development evidence. |
+| `data/s5-development/`, `data/s6-development/` | Historical runner, parity, evaluation and storage QA, including diagnostic attempts. |
+| `data/s7-development/` | QA and pilot evidence. The validated F1.5 pilot lives at `data/s7-development/f15/final-pilot/` when included. |
+| `data/downloads/` | Optional acquisition scratch space. The current prepared tree does not require it. |
+
+For redistribution, exclude all `.env` files, passwords, private keys, tokens, virtual environments and Docker volumes, including those nested in local worktrees or QA folders. Keep all intended research evidence and its checksums.
+
+**Install a published archive into a fresh dashboard clone.** Download once the actual URL and SHA256 are supplied. Verify its hash before extracting, then extract to an empty staging folder. The archive must contain one top-level `data/` folder, with `data/manifest.json` and `data/scenarios.json` inside it. Inspect staged contents for unexpected files or secrets before copying.
+
+```powershell
+$archive = 'C:/path/to/cache-pollution-data.zip'
+$expected = 'TODO_ARCHIVE_SHA256' # Replace with the published 64-digit SHA256.
+if ($expected -notmatch '^[a-fA-F0-9]{64}$' -or
+    (Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash -ne $expected) {
+    throw 'Missing or mismatched published SHA256.'
+}
+$stage = Join-Path $env:TEMP ('cache-pollution-' + [Guid]::NewGuid().ToString('N'))
+.venv/Scripts/python.exe -m zipfile -e $archive $stage
+if ($LASTEXITCODE -ne 0) { throw 'Archive extraction failed.' }
+```
+
+After inspection, run this from the repository root. It checks every top-level collision before copying and refuses to merge existing directories. The tracked data index files may already exist and must match byte for byte. If a collision is reported, keep the existing files and choose a fresh clone for the archive.
+
+```powershell
+$source = Join-Path $stage 'data'
+$target = (Resolve-Path -LiteralPath './data').Path
+if (!(Test-Path -LiteralPath (Join-Path $source 'manifest.json') -PathType Leaf) -or
+    !(Test-Path -LiteralPath (Join-Path $source 'scenarios.json') -PathType Leaf) -or
+    (Test-Path -LiteralPath (Join-Path $source 'data'))) {
+    throw 'Expected one top-level data/ directory with published manifests.'
+}
+$items = Get-ChildItem -LiteralPath $source -Force
+foreach ($entry in $items) {
+    $dest = Join-Path $target $entry.Name
+    if (!(Test-Path -LiteralPath $dest)) { continue }
+    if ($entry.PSIsContainer -or !(Test-Path -LiteralPath $dest -PathType Leaf) -or
+        (Get-FileHash -LiteralPath $entry.FullName).Hash -ne (Get-FileHash -LiteralPath $dest).Hash) {
+        throw "Archive would overlap existing evidence: $dest"
+    }
+}
+foreach ($entry in $items) {
+    $dest = Join-Path $target $entry.Name
+    if (!(Test-Path -LiteralPath $dest)) { Copy-Item -LiteralPath $entry.FullName -Destination $dest -Recurse -ErrorAction Stop }
+}
+.venv/Scripts/python.exe scripts/verify_prepared_data.py --data-dir data --output data/s7-development/prepared-audit.json
+```
+
+Check that `data/` is alongside `README.md`, `scripts/` and `dashboard/`. If the archive contains the F1.5 pilot, select **Results explorer → Rescan available bundles → final-pilot**. Open charts, inspect raw evidence and use **Completed evaluation** verification under the development profile. Historical and pilot results retain their scope labels. No official results are available yet.
+
+### Acquire the inputs independently
+
+Run one preparation command, then audit the result. The audit writes to a separate ignored path. The offline command requires already prepared raw inputs, and cache import requires a directory with `raw/` containing both prefixes and the pinned README and LICENSE.
+
+```powershell
+.venv/Scripts/python.exe -m measure prepare --data-dir data
+# Offline with the existing cache:
+.venv/Scripts/python.exe -m measure prepare --data-dir data --offline
+# Or import from another verified cache:
+.venv/Scripts/python.exe -m measure prepare --data-dir data --offline --import-cache 'C:/path/to/prepared-data'
+.venv/Scripts/python.exe scripts/verify_prepared_data.py --data-dir data --output data/s7-development/prepared-audit.json
+```
+
+Both prefixes come from [Twitter cache-trace at commit `1c503676d6972d4394a360e09162149a6c00f516`](https://github.com/twitter/cache-trace/tree/1c503676d6972d4394a360e09162149a6c00f516), each 8,388,608 bytes. SHA256:
+
+| Cluster | SHA256 |
+| --- | --- |
+| 052 | `52428dc51aa1666949266b81dc2cab9504c3eeb68475b7e661ca735fa3a35392` |
+| 017 | `5f7ee16e16c74330c243accd3a5d249b48376f1b0b767cd54c904a86c279d495` |
+
+[Attribution, license and normalization](docs/DATASET.md) · [Budget and scan generation](docs/WORKLOAD.md)
+
+### Local PostgreSQL outside the dashboard
+
+For manual CLI QA use a fresh Compose project and an unused port in the same shell as Python. The dashboard and launcher configure their own projects.
 
 ```powershell
 $env:COMPOSE_PROJECT_NAME = 'cachepol-my-qa-01'
 $env:CACHEPOL_DB_PORT = '55437'
-.venv/Scripts/python.exe scripts/local_db.py init-env
+if (!(Test-Path -LiteralPath .env)) { .venv/Scripts/python.exe scripts/local_db.py init-env }
 docker compose config --quiet
 docker compose up -d --wait postgres
 .venv/Scripts/python.exe scripts/local_db.py init
 .venv/Scripts/python.exe scripts/local_db.py health
 ```
 
-Keep the same shell/environment for subsequent commands. `init-env` creates an ignored random password once and refuses overwrite. Process environment wins over the default port in .env; the service and Compose see the same port. Do not set only `docker compose -p` while leaving Python orchestration pointed at another project. [Docker project precedence](https://docs.docker.com/compose/how-tos/project-name/) documents `COMPOSE_PROJECT_NAME` overriding the file's default name (checked2026-11-28). Fixed PostgreSQL16.15 image digest, CPU1/RAM512MiB/pool2/one API worker are in [DB_SETUP](docs/DB_SETUP.md).
+Use `docker compose stop postgres` in the same project environment after QA. An authentication failure on an existing volume needs that project's password or a new project and port. A port collision requires a different unused port. Preserve volumes and raw outputs. [DB setup](docs/DB_SETUP.md) · [Troubleshooting and QA](docs/QA_RUNBOOK.md)
 
-## Prepare, verify, test, smoke
+## 3. Reproduce the complete official study
 
-Prepare before the full suite: real integration tests require generated workloads. The two pinned8MiB Twitter prefixes and source documents are downloaded online, checked, then transformed; existing development inputs are not required.
-
-```powershell
-.venv/Scripts/python.exe -m measure prepare
-.venv/Scripts/python.exe scripts/verify_prepared_data.py --data-dir data --output data/s7-development/prepared-audit.json
-.venv/Scripts/python.exe -m measure reproduce --profile core --dry-run
-.venv/Scripts/python.exe -m measure reproduce --profile development --purpose development --offline --output data/s5-development/execution-02
-.venv/Scripts/python.exe -m measure smoke --output data/s7-development/smoke-01
-```
-
-Dry-run must list360 SIM+20 DB,21840000 requests, five repeats per condition/policy; it executes no replay. The new two-run development root is a freshly executed shared QA fixture at the legacy test-helper path; it never imports old development results. If omitted, evaluation tests create equivalent real runs automatically and take longer. The suite requires real PostgreSQL, including a controlled outage test on this project's DB: run it without concurrent applications/benchmarks. No required integration tests silently skip. Smoke is fixture-only: original total SELECTs LRU6/Two-hit6/LFU5, counterexample2/8/2; smoke is not research evidence. Use a fresh output path every time.
-
-Offline: after successful online prepare, add `--offline`. To import another complete verified cache, `python -m measure prepare --import-cache PATH` requires its raw/ two prefixes and pinned README/LICENSE; exact hashes still validate. See [DATASET](docs/DATASET.md), [WORKLOAD](docs/WORKLOAD.md), [SIMULATOR](docs/SIMULATOR.md), [SERVICE](docs/SERVICE.md), [BENCHMARK](docs/BENCHMARK.md), [EVALUATION](docs/EVALUATION.md).
-
-## Real paired pilot and one-command reproduction
-
-Use a separate fresh DB project/unused port (e.g. `cachepol-my-pilot-01`,55438), retaining .env and existing QA volume; new project means a new empty volume. Do not run QA or smoke against that pilot DB. The CLI starts its DB and new API process automatically.
+**IMPLEMENTED — FULL EXECUTION NOT YET VERIFIED.** After owner approval and confirmation of the required publication arrangement, on Windows with PowerShell **7.4+** and the prerequisites above, run from the dashboard/documentation checkout:
 
 ```powershell
-$env:COMPOSE_PROJECT_NAME = 'cachepol-my-pilot-01'
-$env:CACHEPOL_DB_PORT = '55438'
-.venv/Scripts/python.exe -m measure reproduce --profile pilot-paired --purpose pilot --offline --output data/s7-development/pilot-01
-.venv/Scripts/python.exe scripts/check_pilot_parity.py --results data/s7-development/pilot-01 --models data/s7-development/pilot-models-01 --output data/s7-development/pilot-parity.json
-.venv/Scripts/python.exe -m measure verify --results data/s7-development/pilot-01 --profile development
-$env:COMPOSE_PROJECT_NAME = 'cachepol-my-qa-01'
-$env:CACHEPOL_DB_PORT = '55437'
-$env:THINH_PILOT = 'data/s7-development/pilot-01'
-.venv/Scripts/python.exe -m pytest -q
+.\reproduce.ps1 -ConfirmOfficial
 ```
 
-`pilot-paired` is the exact S7 eight-run operational subset: cluster052,5% capacity,0/25% scan,two primary policies,one repeat in SIM and DB, full60000/12000 requests. The legacy `pilot` remains seven runs for compatibility. Core semantics are unchanged. `development` is a two-run quick end-to-end profile. Reproduction performs prepare, execution, aggregate, plots and independent verification, then writes evaluation.json. Pilot/development never pass default official verification.
+Thịnh is responsible for F3 measurement and F4 analysis. Close the dashboard and stop its jobs before starting. The launcher provisions an attempt-local venv, frozen worktree and PostgreSQL project, prepares and audits inputs, then calls the verified research CLI for the full run, evaluation and official verification. It prints representative measured PostgreSQL SELECT attempts with medians and spread from the verified summary. See [Complete reproduction guide](docs/REPRODUCE.md) for paths, optional cache import and restart instructions.
 
-The maintained independent pilot tests read the bundle named by `THINH_PILOT`. For release validation, use the first pilot as the regression input, then run smoke and the final pilot after the full suite. Use a fresh project, port and output root for the final pilot.
+| Layer | Conditions | Runs | Decisions |
+| --- | --- | ---: | ---: |
+| SIM | 2 traces × 3 capacities × 4 scan fractions × 3 policies × 5 repeats | 360 | 21,600,000 |
+| DB | Cluster052, 5% capacity, 0% and 25% scan, LRU and Two-hit, 5 repeats | 20 | 240,000 |
+| Total | Frozen core matrix | **380** | **21,840,000** |
 
-Công owns official measurement and follows the [official benchmark runbook](docs/qa/OFFICIAL_BENCHMARK_RUNBOOK.md) after release authorization. Use a new dedicated project/port/volume, clean checkout and new output root, with frozen host/config and no competing workloads.
+F2 planning estimates from the F1.5 pilot are **70 minutes** raw execution, **25 minutes** for one raw verification pass, **2.56 GB** stored raw and **5.72 GB** for a ZIP64 submission with Git history. These exclude some setup, evaluation and publication overhead. Actual time and size depend on the host. Reserve at least **20 GB** free (prefer **30 GB**). [F2 budgets and publication requirements](docs/qa/PUBLICATION_FEASIBILITY.md)
 
-```powershell
-.venv/Scripts/python.exe -m measure reproduce --profile core --purpose official --offline --output data/s7-development/official-staging/OFFICIAL_ID
-.venv/Scripts/python.exe -m measure verify --results data/s7-development/official-staging/OFFICIAL_ID --profile core --scope official
-```
+### Evidence, verification and interpretation
 
-S5 estimated execution~65min, excluding acquisition/install and S6 audit/render passes. Plan additional substantial evaluation time; S7_REPORT records actual pilot/analysis durations and extrapolation limits. Stored raw forecast~2.50GB already gzip1, logical~51.7GB. Final ZIP including raw and.git may approach5GB plus overhead; reserve20GB and do not materialize plaintext logs. Pilot cannot guarantee other traces/capacities/LFU timings. No best-run selection or scope/repeat reduction.
+The output root `data/s7-development/official-staging/<attempt-id>/` holds the original raw records, 380 run manifests, execution/evaluation receipts, tables, claims, figures and storage digests. Keep every request and repeat including unfavorable, neutral and favorable results. The official gate requires official purpose, full coverage and valid completed evaluation. To re-audit a completed bundle use the appropriate explicit scope, as documented in [Evaluation](docs/EVALUATION.md) and [Reproduce](docs/REPRODUCE.md). A failed attempt stays intact, and a new full attempt uses a new root.
 
-## Outputs, audit and publication
+SIM reads are modeled. PostgreSQL SELECTs are observed in the live DB replay. HTTP percentiles are computed within runs before repeat summaries. Recovery uses corresponding windows against the matched zero-scan control, with a 95% threshold across three consecutive windows and a separate censored outcome. Logical bytes measure the protocol budget. Timing and throughput describe this host and serial workload, and the two trace prefixes limit generalization. See [Scientific limitations](docs/qa/SCIENTIFIC_LIMITATIONS.md).
 
-`ROOT/manifests/` stores immutable plan and run receipts; `ROOT/raw/<layer>/<scenario>/<policy>/run_n.json` links complete request/auxiliary/boundary evidence. Root `summary.csv`, `phase_windows.csv`, `claims.csv`, `evaluation/*.csv`, `evaluation/tables.md`, `figures/*.png|svg`, `figures/plot_data.json`, `verification.json` and `manifests/evaluation.json` are the entry points. execution.json establishes raw completion; evaluation.json establishes evaluation completion. Existing historical pending_S6 text is not an evaluation PASS.
+## Validation, credits and further reading
 
-Statistics are per scientific condition/repeat; nearest-rank HTTP percentiles are computed per run before Type7 repeat summaries. Recovery uses matched zero-scan corresponding windows, three consecutive windows≥95%, with null+censored limits. No modeled reads/actual SQL, logical/RSS memory or serial/production concurrency equivalence. Claims link numbers to raw paths/methods/units/scope; retain unfavorable/neutral observations.
+F1.5 passed **874 research tests**. F2.2 collected the same 874 tests and checked frozen-source equivalence. Its separate dashboard suite passed **14 tests**, with a real browser walkthrough and PostgreSQL/HTTP checks. The F1.5 and F2.2 pilot bundles are development evidence with one repeat per condition. [F1.5](docs/qa/F1_5_FINAL_VALIDATION_REPORT.md) · [Dashboard tests](dashboard/TEST_REPORT.md) · [Release manifest](docs/qa/RELEASE_MANIFEST.json)
 
-A small public historical DB example can be verified without a running database:
-
-```text
-python -m measure verify --results results/development/s6-db-parity --profile development --scope raw
-```
-
-Publish complete per-run gzip logs plus checksums, not summaries replacing logs. Check each file<50MiB conservatively (GitHub blocks>100MiB); push batches<512MiB, well under2GiB/push. GitHub recommends repositories ideally<1GB/strongly<5GB. Links/access date and measured packaging are in S7_REPORT. Native Git blob sharing may save identical content while retaining all execution paths/receipts; do not deduplicate away independent executions. Final ZIP64 must include.git and all claimed raw, exclude.env/.venv/downloaded sources. `git archive` alone omits.git. Latest Classroom upload limit is NOT VERIFIED; members must confirm submission hosting/size before final submission.
-
-## API demo, shutdown and troubleshooting
-
-The optional [Cache Pollution Lab dashboard](dashboard/README.md) provides point-and-click fixture replay, a local PostgreSQL and HTTP lab, and read-only evidence exploration. Start it with `.venv/Scripts/python.exe -m dashboard.server`. Dashboard jobs and database resources use separate staging and leave official execution to the frozen runbook.
-
-After prepare and DB init: `python scripts/local_db.py seed`, `python scripts/local_db.py prewarm`, then `python scripts/serve.py --policy lru_all --budget 360473 --profile core --port 18084`. In another terminal, `Invoke-RestMethod http://127.0.0.1:18084/health` and `/stats` inspect the actual application. Item keys must be URL-encoded; QA_RUNBOOK includes examples. Stop API with Ctrl+C, then `docker compose stop postgres` in the same project environment. Volumes/credentials are retained; never use `down -v` or prune unrelated resources.
-
-Authentication failure: restore the password for that owned volume or select a new project/port; no implicit password reset/deletion. Port collision: choose an unused port consistently in the Python/Compose environment; do not kill its owner. Missing workload: run prepare. Offline missing cache: acquire online or import all four verified sources. Existing output/failed partial: retain it, inspect raw/failure markers, use a new root; automatic resume is unsupported. Wrong scope/missing/corrupted evidence: nonzero verification is correct, not a reason to edit raw. Declare source/config changes and rerun affected paired blocks. Only Công fixes core/scientific issues; Hậu reports/retests them.
-
-
-S7 measured pilot:377.29s one-command/eight runs, full request parity PASS. Pilot-derived projection on the same host is68.29min raw execution +79.63min for three reader passes ≈147.91min, before other overhead. Budget3–4h for one full official invocation on a comparable otherwise idle host, then validate with Hậu's own pilot; this is not a guarantee or coverage of secondary traces/capacities/LFU. `reproduce` already generates and verifies everything. Standalone `aggregate`/`verify` commands are optional re-audits, not mandatory extra steps: current CLI aggregate performs4 raw reads and verify2, so another full aggregate can add substantial time. Working compressed forecast from the limited pilot is2,560,254,720B versus S5's2,496,002,725B; neither is an actual full matrix size. Minimum20GB for one full run/Git/ZIP workspace, recommend30GB when retaining another full independent run/clone and failed attempts. Classroom limit remains NOT VERIFIED; human confirmation is required before final submission.
-
-### Verification scope
-
-The public verify command defaults to completed evaluation. Use `--scope raw` explicitly for a read-only audit of a historical S6/RC1 or otherwise raw bundle. It checks run coverage and evidence, and reports `verified_raw`. Use `--scope completed --profile development` for a developed or pilot bundle with a version 2 evaluation receipt. Use `--scope official --profile core` for the publication gate. A core-profile completed audit uses that same official gate. See [the evaluation lifecycle](docs/EVALUATION.md#f12-verification-and-legacy-evidence).
+[Contributions](CONTRIBUTIONS.md) · [Frozen contract](docs/CONTRACT.md) · [Experimental protocol](docs/EXPERIMENT_PROTOCOL.md) · [Benchmark internals](docs/BENCHMARK.md) · [Official runbook](docs/qa/OFFICIAL_BENCHMARK_RUNBOOK.md) · [F4 analysis](docs/qa/F4_ANALYSIS_PLAN.md)

@@ -2,6 +2,6 @@
 
 Công (LeThanhCong) owns all core development: contracts/technical audit, policies, data/workloads, simulation, PostgreSQL/API, driver/CLI, evidence verification/statistics/figures/claims, technical tests, integration, documentation and release candidate. Developer tests/pilot are not independent QA.
 
-Hậu owns independent application testing, findings/retests, official five-repeat measurements, independent reproduction and evidence/package QA after S7. These activities have not been performed by Hậu in S7 and are not credited as completed.
+Hậu contributed the independent technical review and application QA. His original findings, test evidence and limits are preserved under `reviews/hau/`. Independent reproduction and package QA may still be used to review the eventual submission.
 
-Thịnh owns literature review, analysis of verified official evidence, REPORT.md, slides, video illustration/recording, presentation and submission materials. This repository supplies research/technical handoff documents; it does not claim those final deliverables are complete. All three must present their actual work. Actual participant IDs/signoffs and final submission status require the members' records, never inferred names or invented approvals.
+Thịnh contributed the independent scientific review under `reviews/thinh/`. He owns F3 official measurement and F4 analysis of the verified evidence, following release authorization. His research presentation and submission responsibilities include the literature review, report, slides and video. The team presents its actual contributions. Official results and final deliverables remain pending.
