@@ -112,10 +112,34 @@ try {
   await call("Page.navigate",{url:base});
   await text("Can caching more make your database slower?");
   await until(()=>evalPage("document.querySelectorAll('#navigation a').length===11"));
-  await shot("01-overview");
+  if(!process.argv.includes("--visualization-only")) await shot("01-overview");
   console.log("PASS home and 11 navigation entries");
   if(process.argv.includes("--runner-only")){
     await exerciseRunner();
+  } else if(process.argv.includes("--visualization-only")){
+    await go("charts","Research charts");
+    const chartLoaded=()=>evalPage("document.querySelector('.supplement-figure img')?.naturalWidth > 0");
+    await until(chartLoaded);
+    await choose("Layer","db");
+    await until(chartLoaded);
+    await choose("Chart","capacity");
+    await until(chartLoaded);
+    await evalPage("document.querySelector('.supplement-figure').closest('section').scrollIntoView()");
+    assert.equal(await evalPage("document.querySelector('.supplement-figure').parentNode.innerText.split('\\n').includes('null')"),false);
+    await shot("08-supplementary-db");
+    await choose("Chart","effects");
+    await until(chartLoaded);
+    await choose("Paired statistic","relative_change_pct");
+    await until(chartLoaded);
+    const png=await evalPage("document.querySelector('a[href*=format][href*=png]').href");
+    const exported=await fetch(png);
+    assert.equal(exported.status,200);
+    assert.match(exported.headers.get("content-disposition"),/attachment/);
+    await shot("09-supplementary-effects");
+    await call("Emulation.setDeviceMetricsOverride",{width:430,height:950,deviceScaleFactor:1,mobile:true});
+    assert.equal(await evalPage("document.documentElement.scrollWidth<=innerWidth"),true);
+    assert.equal(errors.length,0,errors.join("\n"));
+    console.log("PASS supplementary bundle, DB fallback, paired relative chart, PNG download and mobile layout");
   } else if(process.argv.includes("--capture")){
     await go("charts","Research charts");
     await evalPage("document.querySelector('svg.plot').scrollIntoView({block:'center'})");

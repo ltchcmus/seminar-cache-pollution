@@ -5,3 +5,6 @@
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 .section{align-content:start}.primary-link{display:inline-block;color:var(--surface);background:var(--accent);padding:.56rem .83rem;border-radius:7px;font-weight:650;text-decoration:none}.primary-link:hover{background:var(--side)}.hero .actions{gap:14px}#guide-return{display:none}.present #guide-return{display:inline}
 [hidden]{display:none!important}.scope strong{max-width:75%;overflow-wrap:anywhere}details{border:1px solid var(--line);border-radius:6px;padding:.52rem .7rem}summary{cursor:pointer;font-weight:650}details[open] summary{margin-bottom:.5rem}th{white-space:nowrap}.plot .marker:focus-visible{outline:none;stroke:var(--ink);stroke-width:2}
+.supplement-figure{margin:0;display:grid;gap:8px;min-width:0}
+.supplement-figure img{display:block;width:100%;max-width:980px;height:auto;border:1px solid var(--line);border-radius:6px}
+.supplement-figure figcaption{color:var(--muted)}

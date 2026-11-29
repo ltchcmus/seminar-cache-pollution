@@ -154,8 +154,10 @@ def bundles(runtime):
             if within(ROOT, rel) != p:
                 continue
             exp = p / "manifests/experiment.json"
+            if not exp.is_file():
+                exp = p / "manifests/collection.json"
             if exp.is_file():
-                data = read_json(artifact(p, "manifests/experiment.json"))
+                data = read_json(artifact(p, exp.relative_to(p).as_posix()))
                 plan = data.get("plan", {})
                 row = dict(purpose=data.get("purpose", "historical"), source=data.get("environment", {}).get("commit"),
                            machine=data.get("machine_session_id"), created=data.get("started_utc"),

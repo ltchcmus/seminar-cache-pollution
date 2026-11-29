@@ -181,6 +181,28 @@ class Handler(BaseHTTPRequestHandler):
                         else:
                             r["qualifies"] = None
                 return self.json(page)
+        if path in ("/api/visualizations", "/api/visualizations/image"):
+            check_official()
+            from visualization.charts import build
+            from visualization.evidence import load
+            from visualization.render import image
+
+            _, base = self.bundle(arg("id"))
+            data, identity = load(base, full=False)
+            selection = {name: arg(name) for name in
+                         ("view", "layer", "trace", "metric", "capacity", "scan", "policy", "statistic", "repeat")
+                         if arg(name)}
+            chart = build(data, identity, **selection)
+            if path == "/api/visualizations":
+                return self.json(chart)
+            fmt = arg("format", "png")
+            preview = arg("preview") == "1"
+            if preview and fmt != "png":
+                raise ValueError("Chart previews use PNG.")
+            encoded = image(chart, fmt, preview=preview)
+            disposition = None if preview else f'attachment; filename="{chart["view"]}.{fmt}"'
+            self.headers_for(200, MIME[f".{fmt}"], len(encoded), disposition)
+            return self.wfile.write(encoded)
         raise FileNotFoundError()
 
     @staticmethod

@@ -14,6 +14,8 @@ The dashboard checks out frozen source in an ignored detached worktree when the 
 
 Close the dashboard and stop its owned demo services before an authorized official benchmark. The only official mode exposed here is planning, evidence inspection and verification.
 
+In **Research charts**, select a bundle under **Supplementary visualizations** to compare policies, inspect paired effects and recovery, and export PNG or SVG. The [visualization audit and regeneration guide](../docs/qa/F2_5_VISUALIZATION_AUDIT.md) explains the evidence behind each view.
+
 The approved full experiment has a separate [one-command Windows launcher](../docs/REPRODUCE.md). It runs from the documentation checkout and provisions its own measurement worktree.
 
 [Feature coverage](FEATURE_COVERAGE.md) · [Vietnamese demo guide](DEMO_GUIDE_VI.md) · [Architecture](ARCHITECTURE.md) · [Limitations](KNOWN_LIMITATIONS.md) · [QA](TEST_REPORT.md)

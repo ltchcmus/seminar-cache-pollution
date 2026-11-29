@@ -172,3 +172,7 @@ During source review, the launcher cleanup initially could clear inherited proce
 ## F2.4 final integration and independent handoffs
 
 Codex reviewed PR #3, the frozen paths, the launcher call chain, the owner's ignore delta and the SonarCloud report. The unanchored `data.zip` rule also applied inside `results/`. The rule was preserved and a publication exception added. The prior `*.log` rule is addressed in the delivery procedure by copying the separate console log as text. Dashboard work addresses the flagged origin comparison and frontend reliability warnings without changing the frozen measurement source. The handoff assigns the canonical CLI run to Thịnh, launcher reproduction to Hậu and integration and result acceptance to Công. Both full executions remain on hold, and the procedures preserve separate machine samples and branches.
+
+## F2.5 supplementary visualizations
+
+Codex audited the frozen chart mappings and inspected rendered development and pilot charts. The first strict table-verification pass failed for historical bundles because the current serializer and lineage differ. The supplementary reader verifies raw evidence and compares the legacy numerical inputs, then attaches recomputed recovery lineage. The first Chrome capture exposed a literal null below charts without a recovery outcome. The optional node is now omitted and the browser walk-through checks this state. The archive link supplied by Công was added to the README while its checksum remains pending. See the visualization audit for scope and test evidence.
