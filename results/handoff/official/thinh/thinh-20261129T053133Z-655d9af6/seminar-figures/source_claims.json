@@ -1,0 +1,43 @@
+{
+  "source": "results/official/thinh/thinh-20261129T053133Z-655d9af6",
+  "figures": {
+    "db_selects": [
+      "OBS00008",
+      "OBS00049",
+      "OBS00090",
+      "OBS00131"
+    ],
+    "sim_reads_by_trace": [
+      "OBS03729",
+      "OBS04057",
+      "OBS04385",
+      "OBS04713",
+      "OBS05041",
+      "OBS05369",
+      "OBS05697",
+      "OBS06025",
+      "OBS06353",
+      "OBS06681",
+      "OBS07009",
+      "OBS07337",
+      "OBS07665",
+      "OBS07993",
+      "OBS08321",
+      "OBS08649",
+      "OBS08977",
+      "OBS09305",
+      "OBS09633",
+      "OBS09961",
+      "OBS10289",
+      "OBS10617",
+      "OBS10945",
+      "OBS11273"
+    ],
+    "db_retention_recovery": [
+      "OBS00105",
+      "OBS00116",
+      "OBS00146",
+      "OBS00157"
+    ]
+  }
+}

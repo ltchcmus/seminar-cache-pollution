@@ -1,0 +1,26 @@
+{
+  "captured": "2026-11-29T12:32:12.2854837+07:00",
+  "main": "01c9354d9b0d7d47e56e965a95057318f0f86876",
+  "tag_object": "f209b67fbdb978a54d171c091aad71b27a0ff38a",
+  "peeled": "229d327f4a4653891805eb81c3e95fc902a2afc4",
+  "head": "229d327f4a4653891805eb81c3e95fc902a2afc4",
+  "os": "Microsoft Windows 11 Pro",
+  "build": "26300",
+  "architecture": "64-bit",
+  "ram_bytes": 15859003392,
+  "cpu": {
+    "Name": "AMD Ryzen 7 PRO 6850U with Radeon Graphics     ",
+    "NumberOfCores": 8,
+    "NumberOfLogicalProcessors": 16
+  },
+  "disk_free_bytes": 47821066240,
+  "docker_disk_host_free_bytes": 47581655040,
+  "power_scheme": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+  "power_online": false,
+  "other_running_container_count": 0,
+  "host_cpu_load_percent": 17,
+  "powershell": "7.6.9",
+  "git": "git version 2.47.0.windows.2",
+  "docker": "29.1.3 / 29.1.3 linux",
+  "compose": "Docker Compose version v5.0.0-desktop.1"
+}
