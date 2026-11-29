@@ -1,0 +1,18 @@
+PASS home and 11 navigation entries
+PASS browser fixture, counterexample and backward replay
+PASS real SQL + HTTP LRU 1 SELECT and Two-hit 2 SELECTs for a a a
+JOB offline exit 0 observed 0 id e8dc2b38ca73c578
+JOB prepare exit 0 observed 0 id 013fee1b752b216f
+JOB inputs exit 0 observed 0 id 3aa8084be15e5910
+PASS input browsing, offline preparation and verification
+JOB dry-run exit 0 observed 0 id bbf55f6efa686d4b
+JOB smoke exit 0 observed 0 id 3a9491ab26612051
+JOB verify exit 0 observed 0 id 459b7d6149e98d08
+JOB verify exit 0 observed 0 id b6b9576a5f4bf622
+JOB verify exit 1 observed 0 id a2257bd89e5d146a
+PASS actual charts, 20 gallery images, claims lineage, completed and official-rejection verification
+PASS all screens and responsive layout with no uncaught browser errors
+JOB pilot exit 0 observed 8 id 0f6728042dbe4335
+PASS complete dashboard-operated QA pilot data/s7-development/dashboard-runtime/runs/pilot-0f6728042dbe4335 cachepol-dash-ada141b8bc62-0f672804
+JOB development exit 130 observed 1 id aad56aedf71d7230
+PASS actual cooperative cancellation after first run data/s7-development/dashboard-runtime/runs/development-aad56aedf71d7230 cachepol-dash-ada141b8bc62-aad56aed

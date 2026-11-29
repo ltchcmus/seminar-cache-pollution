@@ -156,3 +156,9 @@ The first evidence collector compared reviewer directories to RC1, which predate
 ## F2 source freeze
 
 Codex audited F1.5 evidence, release ancestry, unchanged source and pinned inputs. F2 used dry-run only for the official command, with a separate PostgreSQL project for seed and prewarm. The first audit helper looked for matched-control IDs in descriptor rows. Those IDs are companion evidence from the prepared-input verifier. The corrected check verifies companion mappings, hashes and budget pairing and reruns successfully. Production and test source were unchanged. Publication approval remains pending.
+
+## F2.2 research dashboard
+
+Codex implemented and reviewed the local dashboard with Chrome DevTools, the maintained fixture expectations and real isolated PostgreSQL and HTTP. The UI uses the actual Python policies and CLI, and reads existing verified statistics. A JavaScript policy model, client-side replacement statistics and an official execution control were ruled out. The dashboard protects the original result inventory and creates a detached worktree of the frozen release for CLI jobs.
+
+The first browser run allowed only 20 seconds for the isolated service to become healthy. The service started after that deadline, so the harness was corrected to allow startup time and report any visible error. A guide assertion also needed to accept the actual uppercase styling. The first dashboard-operated pilot completed but inherited four fixture rows in the same demo volume. Fresh projects and ports now separate live fixtures, smoke, development runs and the eight-run pilot. The original attempts and cancellation receipts were retained locally. Production code, research tests and the official dependency lock were untouched.

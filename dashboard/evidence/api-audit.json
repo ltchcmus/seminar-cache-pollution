@@ -1,0 +1,19 @@
+{
+  "f15_files_preserved": 142,
+  "chart_rows_equal": 4,
+  "original_export_byte_identical": true,
+  "paginated_raw_records_equal": 3,
+  "refused_paths": 4,
+  "dashboard_pilot": {
+    "runs": 8,
+    "rows": 6896,
+    "sha": "229d327f4a4653891805eb81c3e95fc902a2afc4",
+    "project": "cachepol-dash-ada141b8bc62-0f672804",
+    "artifact_root": "data/s7-development/dashboard-runtime/runs/pilot-0f6728042dbe4335"
+  },
+  "cancellation": {
+    "exit": 130,
+    "completed": 1,
+    "artifact_root": "data/s7-development/dashboard-runtime/runs/development-aad56aedf71d7230"
+  }
+}

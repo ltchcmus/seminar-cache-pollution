@@ -102,6 +102,8 @@ Publish complete per-run gzip logs plus checksums, not summaries replacing logs.
 
 ## API demo, shutdown and troubleshooting
 
+The optional [Cache Pollution Lab dashboard](dashboard/README.md) provides point-and-click fixture replay, a local PostgreSQL and HTTP lab, and read-only evidence exploration. Start it with `.venv/Scripts/python.exe -m dashboard.server`. Dashboard jobs and database resources use separate staging and leave official execution to the frozen runbook.
+
 After prepare and DB init: `python scripts/local_db.py seed`, `python scripts/local_db.py prewarm`, then `python scripts/serve.py --policy lru_all --budget 360473 --profile core --port 18084`. In another terminal, `Invoke-RestMethod http://127.0.0.1:18084/health` and `/stats` inspect the actual application. Item keys must be URL-encoded; QA_RUNBOOK includes examples. Stop API with Ctrl+C, then `docker compose stop postgres` in the same project environment. Volumes/credentials are retained; never use `down -v` or prune unrelated resources.
 
 Authentication failure: restore the password for that owned volume or select a new project/port; no implicit password reset/deletion. Port collision: choose an unused port consistently in the Python/Compose environment; do not kill its owner. Missing workload: run prepare. Offline missing cache: acquire online or import all four verified sources. Existing output/failed partial: retain it, inspect raw/failure markers, use a new root; automatic resume is unsupported. Wrong scope/missing/corrupted evidence: nonzero verification is correct, not a reason to edit raw. Declare source/config changes and rerun affected paired blocks. Only Công fixes core/scientific issues; Hậu reports/retests them.
