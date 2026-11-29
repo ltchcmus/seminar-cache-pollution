@@ -1,0 +1,29 @@
+{
+  "started_utc": "2026-11-29T06:59:15.9358691Z",
+  "source_sha": "229d327f4a4653891805eb81c3e95fc902a2afc4",
+  "plan_sha256": "3b1ab01ac121a29ea4cfd26ad005aa3edd5e62d0cf5bb1101babc9f545732d94",
+  "docker_start_seconds": 5.8735951,
+  "postgres_version_num": "160015",
+  "power_scheme": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+  "ac_power": false,
+  "battery_percent": 85,
+  "other_running_container_count": 0,
+  "commit_branch": "7dd4e4264aa6419657e67f36c453b20b2a261865",
+  "project": "cachepol-thinh-20261129t053133z-655d9af6",
+  "official_directory": "data/s7-development/official-staging/thinh-20261129T053133Z-655d9af6",
+  "command": [
+    "python",
+    "-m",
+    "measure",
+    "reproduce",
+    "--profile",
+    "core",
+    "--purpose",
+    "official",
+    "--offline",
+    "--data-dir",
+    "data/s7-development/thinh-workspaces/thinh-20261129T053133Z-655d9af6/inputs",
+    "--output",
+    "data/s7-development/official-staging/thinh-20261129T053133Z-655d9af6"
+  ]
+}

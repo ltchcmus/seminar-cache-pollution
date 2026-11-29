@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "verified_raw_files": 3100,
+  "raw_bytes": 2449706203,
+  "verified_execution_manifests": 382,
+  "byte_identical_evaluation_files": 10,
+  "identical_root_exports": [
+    "claims.csv",
+    "summary.csv",
+    "phase_windows.csv",
+    "figures/plot_data.json"
+  ],
+  "png_pixel_comparisons": 20,
+  "validated_svg_files": 20,
+  "seconds": 8660.687000000034
+}

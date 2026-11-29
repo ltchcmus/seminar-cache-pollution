@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "archive": "thinh-20261129T053133Z-655d9af6-official-results.zip",
+  "archive_bytes": 2536028831,
+  "archive_sha256": "e71d9b65229c9b19fae12bda557e2dc097c20af9156787a238bba638b7d63800",
+  "archive_entries": 3539,
+  "official_files": 3538,
+  "official_bytes": 2534717581,
+  "evidence_path": "results/official/thinh/thinh-20261129T053133Z-655d9af6",
+  "handoff_path": "results/handoff/official/thinh/thinh-20261129T053133Z-655d9af6"
+}

@@ -1,0 +1,3 @@
+# Preserve archived execution text and renderer-generated SVG bytes.
+**/execution.txt -text whitespace=cr-at-eol
+**/*.svg -text -diff -whitespace
