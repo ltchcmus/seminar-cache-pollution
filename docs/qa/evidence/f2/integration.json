@@ -1,0 +1,33 @@
+{
+  "strategy": "fast-forward",
+  "prior_main": "1702241aaeb4f839ea8be7bf2d3b1bee9686c18d",
+  "integrated_main": "229d327f4a4653891805eb81c3e95fc902a2afc4",
+  "remote_main_at_freeze": "229d327f4a4653891805eb81c3e95fc902a2afc4",
+  "fix_branch_preserved": true,
+  "reviewer_ancestry_verified": true,
+  "validated_candidate_ancestry_verified": true,
+  "tracked_executable_equivalence_verified": true,
+  "clean_at_freeze": true,
+  "tag": "seminar-v1.0.0",
+  "tag_type": "tag",
+  "tag_object": "f209b67fbdb978a54d171c091aad71b27a0ff38a",
+  "remote_peeled_tag": "229d327f4a4653891805eb81c3e95fc902a2afc4",
+  "tagger_time": "2026-11-29T09:50:04+07:00",
+  "rc1_tag_object": "6c1ec09014d5aae3c2a14c5c453efe16df6d37d4",
+  "rc1_peeled": "132ccb00fdb5b8e23de74c6311f6d23aada715b0",
+  "github_prs": [
+    {
+      "number": 1,
+      "state": "MERGED",
+      "base": "main",
+      "merge_commit": "623c8e2efbb097647560b45526f676bc74a09e7a"
+    },
+    {
+      "number": 2,
+      "state": "MERGED",
+      "base": "main",
+      "merge_commit": "8c5895848ecdade7a9d7a6cb25a08e291c81d3a5"
+    }
+  ],
+  "official_measurements": 0
+}

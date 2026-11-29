@@ -19,3 +19,5 @@ Windows 11 with Intel i5-11400H, 12 logical CPUs and approximately 16.9 GB RAM u
 ## Release and approval
 
 The immutable source selector is annotated tag `seminar-v1.0.0`. The [release manifest](RELEASE_MANIFEST.json) records source and configuration digests, and the integration receipt records the tag object and peeled source after publication. F2 excludes official benchmark execution. Publication remains `PENDING_INSTRUCTOR_CONFIRMATION`, and benchmark authorization is `HOLD_PENDING_PUBLICATION_CONFIRMATION`. [F3 execution plan](F3_EXECUTION_PLAN.md) · [F4 analysis plan](F4_ANALYSIS_PLAN.md)
+
+**Technical verdict: RELEASE_FROZEN.** Main fast-forwarded to `229d327f4a4653891805eb81c3e95fc902a2afc4`. Both reviewer commits remain ancestors. GitHub recognizes PR #1 and PR #2 as merged into main. The annotated tag and peeled SHA matched on origin, with the historical RC1 ref unchanged. The metadata commit after the tag records that verification and is a separate Git identity. F3 and F4 must use the tagged measurement source. [Integration receipt](evidence/f2/integration.json)

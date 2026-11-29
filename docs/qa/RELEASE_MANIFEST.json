@@ -1,6 +1,12 @@
 {
   "schema_version": 1,
   "tag": "seminar-v1.0.0",
+  "measurement_commit": "229d327f4a4653891805eb81c3e95fc902a2afc4",
+  "annotated_tag_object": "f209b67fbdb978a54d171c091aad71b27a0ff38a",
+  "tag_created_at": "2026-11-29T09:50:04+07:00",
+  "tag_verified_on_origin": true,
+  "tagged_checkout_clean": true,
+  "metadata_policy": "This post-tag manifest resolves the immutable tag identity. Later main commits are documentation and publication identities.",
   "measurement_commit_resolver": "git rev-parse seminar-v1.0.0^{commit}",
   "candidate": "b29bb84f0f151f2cb4515ba0d9c67b91834d60cc",
   "tested_executable_candidate": "d7fdd5d6144cf68fcce0a93cdab5ce0f327908d6",

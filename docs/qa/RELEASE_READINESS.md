@@ -2,6 +2,8 @@
 
 F2 release integration, environment checks and source identity are recorded in the [release report](F2_RELEASE_REPORT.md) and [release manifest](RELEASE_MANIFEST.json). Benchmark authorization remains `HOLD_PENDING_PUBLICATION_CONFIRMATION`.
 
+**F2 status: RELEASE_FROZEN** at `seminar-v1.0.0` → `229d327f4a4653891805eb81c3e95fc902a2afc4`.
+
 **Technical verdict — READY FOR F2.** The validated executable candidate is `d7fdd5d6144cf68fcce0a93cdab5ce0f327908d6`. F1.5 closure adds documentation and QA receipts. The measured source, tests, lock and frozen experiment configuration retain the candidate Git content.
 
 **Publication verdict — PENDING_INSTRUCTOR_CONFIRMATION.** Confirm the Classroom limit and an acceptable full submission arrangement before official release approval. Preserve all request records, scientific outputs and Git history for every approved arrangement. [Publication feasibility](PUBLICATION_FEASIBILITY.md)

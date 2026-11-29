@@ -2,6 +2,8 @@
 
 Công owns release preparation, measurement and verification. Use annotated tag `seminar-v1.0.0` and the peeled measurement SHA in the [release manifest](RELEASE_MANIFEST.json). The source fingerprint is `9244d9de217d84295fb11c3715b794275321dde51285ee23d95dc4103270a483`, SHA256 over the canonical JSON map of 27 production file digests. Use the tag for measurement and later verification. Later publication or documentation commits retain the original measurement SHA in records and claims.
 
+GitHub verification resolved the tag to `229d327f4a4653891805eb81c3e95fc902a2afc4`. Use that exact SHA when checking the detached checkout. The tag checkout contains the same runbook and the tag resolver. This post-tag metadata records the explicit SHA.
+
 ## F2 preflight
 
 1. Confirm the publication arrangement with the instructor. Record the approved submission format and storage location. Verify anonymous download access and available disk. Allow at least 20 GB free, with 30 GB preferred for retained attempts and packaging.
