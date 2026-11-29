@@ -26,7 +26,7 @@
     }
   },
   "verification": {
-    "targeted_tests": 22,
+    "targeted_tests": 24,
     "browser": "Chrome supplementary visualization walk-through passed",
     "rc1": {
       "preserved_files": 142,

@@ -120,6 +120,14 @@ class VisualizationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'differs'):
             compare_legacy('summary', [dict(original, median='0.3')], [current])
 
+    def test_all_censored_recovery_distribution_remains_selectable(self):
+        data = fixture()
+        data['summary'].append(summary('', n=0, total=5, metric='recovery_requests'))
+        chart = build(data, IDENTITY, view='distribution', metric='recovery_requests')
+        self.assertEqual(chart['points'][0]['n'], 0)
+        self.assertIsNone(chart['points'][0]['median'])
+        self.assertEqual(len(canvas(chart).axes[0].collections), 0)
+
 
 if __name__ == '__main__':
     unittest.main()

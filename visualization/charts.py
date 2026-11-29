@@ -65,7 +65,7 @@ def build(data, identity, *, view='comparison', layer='', trace='', metric='', c
     traces = unique(rows, 'trace_id')
     trace = choose(trace, traces, 'trace')
     rows = entries(data, 'summary', layer=layer, trace_id=trace)
-    metrics = sorted({r['metric'] for r, _ in rows if int(r['n']) > 0})
+    metrics = sorted({r['metric'] for r, _ in rows if int(r['n']) > 0 or r['metric'] == 'recovery_requests'})
     metric = choose(metric or ('hit_rate' if 'hit_rate' in metrics else ''), metrics, 'metric')
     conditions = entries(data, 'summary', layer=layer, trace_id=trace, metric=metric)
     capacities = unique(conditions, 'capacity_fraction', fractions=True)
