@@ -1,0 +1,1 @@
+{"status": "verified_development", "profile": "development", "declared_profile": "pilot-paired", "verified_runs": 8, "expected_runs": 8, "official_core_pass": false, "verification_scope": "completed"}

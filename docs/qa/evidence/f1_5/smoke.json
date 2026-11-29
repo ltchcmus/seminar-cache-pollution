@@ -1,0 +1,51 @@
+{
+  "cases": [
+    {
+      "actual_sql_reads": 6,
+      "fixture": "original",
+      "fixture_only": true,
+      "policy": "lru_all",
+      "simulated_misses": 6
+    },
+    {
+      "actual_sql_reads": 6,
+      "fixture": "original",
+      "fixture_only": true,
+      "policy": "lru_twohit",
+      "simulated_misses": 6
+    },
+    {
+      "actual_sql_reads": 5,
+      "fixture": "original",
+      "fixture_only": true,
+      "policy": "lfu_all",
+      "simulated_misses": 5
+    },
+    {
+      "actual_sql_reads": 2,
+      "fixture": "aabbaabb",
+      "fixture_only": true,
+      "policy": "lru_all",
+      "simulated_misses": 2
+    },
+    {
+      "actual_sql_reads": 8,
+      "fixture": "aabbaabb",
+      "fixture_only": true,
+      "policy": "lru_twohit",
+      "simulated_misses": 8
+    },
+    {
+      "actual_sql_reads": 2,
+      "fixture": "aabbaabb",
+      "fixture_only": true,
+      "policy": "lfu_all",
+      "simulated_misses": 2
+    }
+  ],
+  "ended_utc": "2026-11-29T01:50:06.837488+00:00",
+  "fixture_only": true,
+  "mode": "real-postgres-http",
+  "purpose": "fixture",
+  "status": "ok"
+}

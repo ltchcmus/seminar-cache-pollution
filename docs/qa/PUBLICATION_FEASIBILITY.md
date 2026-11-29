@@ -1,4 +1,16 @@
-# F1.3 publication and storage feasibility
+# Publication and storage feasibility
+
+## F1.5 publication disposition
+
+**PENDING_INSTRUCTOR_CONFIRMATION.** The course-specific Classroom upload limit and permitted submission format remain **UNKNOWN**. Confirm whether the instructor accepts one full ZIP64 including Git history, a set of verified lossless archive parts, or a complete ZIP64 hosted in a specifically approved location with an accessible manifest. Each option retains every raw decision, full scientific outputs and Git history. Verify access from an unauthenticated session as applicable and record the approved arrangement before official measurement.
+
+GitHub currently warns at files above 50 MiB and blocks files above 100 MiB. Its documentation also describes a 2 GiB single push limit. Keep native Git publication batches below 512 MiB as a practical target and check actual file size and prospective pack size before each push. Use only ordinary fast-forwards. [GitHub large files](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github) · [GitHub push limit](https://docs.github.com/en/get-started/using-git/troubleshooting-the-2-gb-push-limit)
+
+The final pilot used 34,285,653 bytes of stored raw, including 31,461,200 gzip bytes, and 567,415,194 logical raw bytes. The bundle occupied 39,632,248 bytes with 5,346,595 bytes of derivatives and receipts. The largest raw file was 5,394,522 bytes. The regeneration scratch tree used 39,632,248 bytes. The main repository had about 35.8 MB of Git storage, 59.4 MB of tracked working files and 76.7 GB of free disk. The ZIP64 pilot test checked SHA256 and CRC for all 142 members. The embedded storage receipts and independent verification established logical sizes, record counts and content equivalence before packaging.
+
+Scaling the four runs per layer to 360 SIM and 20 DB yields **2.56 GB stored raw**. Budget **0.254 GB for derivatives** using 380/8 scaling and **5.72 GB for the final ZIP** when reserving space for publication evidence in the working tree and Git. The measured pilot runtime and raw verification inform a projection of **70 minutes for raw execution and 25 minutes for one raw verification pass**. Allow more time for complete evaluation, separate verifier passes, source and host variation, retries of a whole failed attempt and packaging. Keep 20 GB free at minimum, preferably 30 GB for staging copies, Git, archive creation and prior attempts. Keep request logs compressed and stream their verification. [Measured storage and projection inputs](evidence/f1_5/storage.json)
+
+## Historical F1.3 estimates
 
 Measured from the isolated eight-run QA pilot. Values in GB use base 10. Projections describe capacity planning only.
 

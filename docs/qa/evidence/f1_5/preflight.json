@@ -1,0 +1,65 @@
+{
+  "candidate": "d7fdd5d6144cf68fcce0a93cdab5ce0f327908d6",
+  "rc1": "132ccb00fdb5b8e23de74c6311f6d23aada715b0",
+  "historical_rc1_files": 142,
+  "prior_receipts_verified": 10,
+  "f14_equivalence_files": 61,
+  "line_ending_differences": {
+    "tests/test_evaluation_completion.py": {
+      "f14": "def879ac4135f423334a609b1b944b676ff4189b9656078681a09a9293c3fa8d",
+      "candidate": "ba6795d06d8db9ff4bcb50f0f0569a31921387b9ee8cbad584dcc3f498691f3e"
+    },
+    "tests/test_f13_runtime.py": {
+      "f14": "89f099913267e49932f85fee7489f8a0388af498dbef54e5784d478fc1e0e42b",
+      "candidate": "1f266ee9ada42b6f9c14d08d581d7e0784a9fab1ee7801ec7f6efbf866599194"
+    }
+  },
+  "frozen_paths": [
+    "src",
+    "data",
+    "requirements.lock",
+    "requirements.in",
+    "measure/scenarios.json",
+    "docs/schemas",
+    "docs/CONTRACT.md",
+    "docs/CONTRACT_DECISIONS.md",
+    "docs/EXPERIMENT_PROTOCOL.md",
+    "docker-compose.yml",
+    "results"
+  ],
+  "core_requests": {
+    "sim": 21600000,
+    "db": 240000
+  },
+  "core_plan_sha256": "3b1ab01ac121a29ea4cfd26ad005aa3edd5e62d0cf5bb1101babc9f545732d94",
+  "paired_blocks": 130,
+  "repeat_dry_run_identical": true,
+  "post_f14_changed_files": [
+    "AI-LOG.md",
+    "docs/qa/CLAIMS_AND_PLOTS_AUDIT.md",
+    "docs/qa/F1_4_SCIENTIFIC_QA_REPORT.md",
+    "docs/qa/F1_5_FINAL_VALIDATION_PLAN.md",
+    "docs/qa/FINDINGS_REGISTER.csv",
+    "docs/qa/FINDINGS_REGISTER.md",
+    "docs/qa/FIX_PLAN.md",
+    "docs/qa/INDEPENDENT_TEST_INTEGRATION.md",
+    "docs/qa/PUBLICATION_FEASIBILITY.md",
+    "docs/qa/SCIENTIFIC_LIMITATIONS.md",
+    "docs/qa/SCIENTIFIC_QA_LEDGER.csv",
+    "docs/qa/SOURCE_VALIDATION.md",
+    "docs/qa/STATISTICAL_ORACLE_REPORT.md",
+    "docs/qa/TECHNICAL_QA_LEDGER.csv",
+    "docs/qa/WORKLOAD_FAIRNESS_REPORT.md",
+    "docs/qa/evidence/f1_4/checks.json",
+    "docs/qa/evidence/f1_4/full-junit.xml",
+    "docs/qa/evidence/f1_4/full-pytest.txt",
+    "docs/qa/evidence/f1_4/identity.json",
+    "docs/qa/evidence/f1_4/independent-audit.json",
+    "docs/qa/evidence/f1_4/independent-test-mapping.json",
+    "docs/qa/evidence/f1_4/manifest.json",
+    "docs/qa/evidence/f1_4/reviewer.txt",
+    "docs/qa/evidence/f1_4/reviewer.xml",
+    "docs/qa/evidence/f1_4/statistics.txt",
+    "docs/qa/evidence/f1_4/summary.json"
+  ]
+}

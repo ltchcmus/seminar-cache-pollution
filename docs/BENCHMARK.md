@@ -38,7 +38,7 @@ Smoke uses frozen original/counterexample inputs and explicit tiny adapters thro
 Future official execution syntax, **not executed as part of S5**:
 
 ```powershell
-python -m measure reproduce --profile core --purpose official --offline --data-dir data --output results/NEW_EXPERIMENT
+python -m measure reproduce --profile core --purpose official --offline --data-dir data --output data/s7-development/official-staging/NEW_EXPERIMENT
 ```
 
 The official option requires a clean source candidate and complete scientific profile. Output path must be new, even if an existing directory is empty; there is no implicit overwrite/resume. Default purpose is development. For pilot use `--profile pilot --purpose pilot` and a separate output root. Always retain failed roots. Do not run two CLI instances/manual runners concurrently: each plan executes sequentially, and external competing workload makes SQL counters/environment invalid.

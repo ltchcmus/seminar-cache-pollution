@@ -1,0 +1,275 @@
+{
+  "records": 288000,
+  "purpose": "pilot",
+  "runs": [
+    {
+      "budget_bytes": 1466625,
+      "layer": "sim",
+      "order": 0,
+      "paired_block": "cluster052-sim-c05-s00/repeat_1",
+      "policy": "lru_twohit",
+      "repeat": 1,
+      "request_count": 60000,
+      "run_id": "cluster052-sim-c05-s00/lru_twohit/run_1",
+      "scenario_id": "cluster052-sim-c05-s00",
+      "workload_sha256": "158b924d93d289e85e669dcfdff7b835c126ce4240c8a3bd82ec9e13c03e148e"
+    },
+    {
+      "budget_bytes": 1466625,
+      "layer": "sim",
+      "order": 1,
+      "paired_block": "cluster052-sim-c05-s00/repeat_1",
+      "policy": "lru_all",
+      "repeat": 1,
+      "request_count": 60000,
+      "run_id": "cluster052-sim-c05-s00/lru_all/run_1",
+      "scenario_id": "cluster052-sim-c05-s00",
+      "workload_sha256": "158b924d93d289e85e669dcfdff7b835c126ce4240c8a3bd82ec9e13c03e148e"
+    },
+    {
+      "budget_bytes": 1466625,
+      "layer": "sim",
+      "order": 2,
+      "paired_block": "cluster052-sim-c05-s25/repeat_1",
+      "policy": "lru_all",
+      "repeat": 1,
+      "request_count": 60000,
+      "run_id": "cluster052-sim-c05-s25/lru_all/run_1",
+      "scenario_id": "cluster052-sim-c05-s25",
+      "workload_sha256": "8e0bac6f9ddf49bcb07cfa4fe512462b72abb4370e9e80c2cff097fd0b10e297"
+    },
+    {
+      "budget_bytes": 1466625,
+      "layer": "sim",
+      "order": 3,
+      "paired_block": "cluster052-sim-c05-s25/repeat_1",
+      "policy": "lru_twohit",
+      "repeat": 1,
+      "request_count": 60000,
+      "run_id": "cluster052-sim-c05-s25/lru_twohit/run_1",
+      "scenario_id": "cluster052-sim-c05-s25",
+      "workload_sha256": "8e0bac6f9ddf49bcb07cfa4fe512462b72abb4370e9e80c2cff097fd0b10e297"
+    },
+    {
+      "budget_bytes": 360473,
+      "layer": "db",
+      "order": 4,
+      "paired_block": "cluster052-db-c05-s00/repeat_1",
+      "policy": "lru_all",
+      "repeat": 1,
+      "request_count": 12000,
+      "run_id": "cluster052-db-c05-s00/lru_all/run_1",
+      "scenario_id": "cluster052-db-c05-s00",
+      "workload_sha256": "07f94c38013d78037ecf9da18346c3eaf1d001dd42af8d8e4bc6d53187b1d0d9"
+    },
+    {
+      "budget_bytes": 360473,
+      "layer": "db",
+      "order": 5,
+      "paired_block": "cluster052-db-c05-s00/repeat_1",
+      "policy": "lru_twohit",
+      "repeat": 1,
+      "request_count": 12000,
+      "run_id": "cluster052-db-c05-s00/lru_twohit/run_1",
+      "scenario_id": "cluster052-db-c05-s00",
+      "workload_sha256": "07f94c38013d78037ecf9da18346c3eaf1d001dd42af8d8e4bc6d53187b1d0d9"
+    },
+    {
+      "budget_bytes": 360473,
+      "layer": "db",
+      "order": 6,
+      "paired_block": "cluster052-db-c05-s25/repeat_1",
+      "policy": "lru_twohit",
+      "repeat": 1,
+      "request_count": 12000,
+      "run_id": "cluster052-db-c05-s25/lru_twohit/run_1",
+      "scenario_id": "cluster052-db-c05-s25",
+      "workload_sha256": "d5e2e516ad1a733d1185f35fca39c81bb2cda41c824a3388ab2424876ca37d79"
+    },
+    {
+      "budget_bytes": 360473,
+      "layer": "db",
+      "order": 7,
+      "paired_block": "cluster052-db-c05-s25/repeat_1",
+      "policy": "lru_all",
+      "repeat": 1,
+      "request_count": 12000,
+      "run_id": "cluster052-db-c05-s25/lru_all/run_1",
+      "scenario_id": "cluster052-db-c05-s25",
+      "workload_sha256": "d5e2e516ad1a733d1185f35fca39c81bb2cda41c824a3388ab2424876ca37d79"
+    }
+  ],
+  "execution": {
+    "ended_utc": "2026-11-29T01:54:44.619818+00:00",
+    "executed_runs": 8,
+    "planned_runs": 8,
+    "raw_execution_integrity": "checked",
+    "scientific_verification": "deferred_to_evaluation_receipt",
+    "status": "ok"
+  },
+  "raw_sha256": "b9bb14a0bde0e14b85ea32a4025a9045d5d629e450a168f962b99ac54f66427e",
+  "figures": 40,
+  "receipt_artifacts": 57,
+  "mapping_count": 20,
+  "claim_count": 1024,
+  "database_setup": [
+    {
+      "postgres_version": "PostgreSQL 16.15 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
+      "seed": {
+        "inserted_rows": 6896,
+        "requested_keys": 6896,
+        "total_rows": 6896,
+        "verified_rows": 6896
+      },
+      "workloads": [
+        {
+          "rows": 12000,
+          "scenario_id": "cluster052-db-c05-s00",
+          "workload_sha256": "07f94c38013d78037ecf9da18346c3eaf1d001dd42af8d8e4bc6d53187b1d0d9"
+        },
+        {
+          "rows": 12000,
+          "scenario_id": "cluster052-db-c05-s25",
+          "workload_sha256": "d5e2e516ad1a733d1185f35fca39c81bb2cda41c824a3388ab2424876ca37d79"
+        }
+      ]
+    },
+    {
+      "postgres_version": "PostgreSQL 16.15 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
+      "seed": {
+        "inserted_rows": 0,
+        "requested_keys": 6896,
+        "total_rows": 6896,
+        "verified_rows": 6896
+      },
+      "workloads": [
+        {
+          "rows": 12000,
+          "scenario_id": "cluster052-db-c05-s00",
+          "workload_sha256": "07f94c38013d78037ecf9da18346c3eaf1d001dd42af8d8e4bc6d53187b1d0d9"
+        },
+        {
+          "rows": 12000,
+          "scenario_id": "cluster052-db-c05-s25",
+          "workload_sha256": "d5e2e516ad1a733d1185f35fca39c81bb2cda41c824a3388ab2424876ca37d79"
+        }
+      ]
+    },
+    {
+      "postgres_version": "PostgreSQL 16.15 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
+      "seed": {
+        "inserted_rows": 0,
+        "requested_keys": 6896,
+        "total_rows": 6896,
+        "verified_rows": 6896
+      },
+      "workloads": [
+        {
+          "rows": 12000,
+          "scenario_id": "cluster052-db-c05-s00",
+          "workload_sha256": "07f94c38013d78037ecf9da18346c3eaf1d001dd42af8d8e4bc6d53187b1d0d9"
+        },
+        {
+          "rows": 12000,
+          "scenario_id": "cluster052-db-c05-s25",
+          "workload_sha256": "d5e2e516ad1a733d1185f35fca39c81bb2cda41c824a3388ab2424876ca37d79"
+        }
+      ]
+    },
+    {
+      "postgres_version": "PostgreSQL 16.15 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
+      "seed": {
+        "inserted_rows": 0,
+        "requested_keys": 6896,
+        "total_rows": 6896,
+        "verified_rows": 6896
+      },
+      "workloads": [
+        {
+          "rows": 12000,
+          "scenario_id": "cluster052-db-c05-s00",
+          "workload_sha256": "07f94c38013d78037ecf9da18346c3eaf1d001dd42af8d8e4bc6d53187b1d0d9"
+        },
+        {
+          "rows": 12000,
+          "scenario_id": "cluster052-db-c05-s25",
+          "workload_sha256": "d5e2e516ad1a733d1185f35fca39c81bb2cda41c824a3388ab2424876ca37d79"
+        }
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "run_id": "cluster052-sim-c05-s00/lru_twohit/run_1",
+      "layer": "sim",
+      "decisions": 60000,
+      "hits": 18731,
+      "misses": 41269,
+      "measured_wall_seconds": 2.8418853
+    },
+    {
+      "run_id": "cluster052-sim-c05-s00/lru_all/run_1",
+      "layer": "sim",
+      "decisions": 60000,
+      "hits": 23182,
+      "misses": 36818,
+      "measured_wall_seconds": 2.6852237999999997
+    },
+    {
+      "run_id": "cluster052-sim-c05-s25/lru_all/run_1",
+      "layer": "sim",
+      "decisions": 60000,
+      "hits": 21783,
+      "misses": 38217,
+      "measured_wall_seconds": 2.598767
+    },
+    {
+      "run_id": "cluster052-sim-c05-s25/lru_twohit/run_1",
+      "layer": "sim",
+      "decisions": 60000,
+      "hits": 17901,
+      "misses": 42099,
+      "measured_wall_seconds": 2.7103439
+    },
+    {
+      "run_id": "cluster052-db-c05-s00/lru_all/run_1",
+      "layer": "db",
+      "decisions": 12000,
+      "hits": 3084,
+      "misses": 8916,
+      "measured_wall_seconds": 45.536458,
+      "pg_selects_measured": 7380,
+      "pg_selects_all": 8916
+    },
+    {
+      "run_id": "cluster052-db-c05-s00/lru_twohit/run_1",
+      "layer": "db",
+      "decisions": 12000,
+      "hits": 2688,
+      "misses": 9312,
+      "measured_wall_seconds": 44.503329300000004,
+      "pg_selects_measured": 7681,
+      "pg_selects_all": 9312
+    },
+    {
+      "run_id": "cluster052-db-c05-s25/lru_twohit/run_1",
+      "layer": "db",
+      "decisions": 12000,
+      "hits": 2548,
+      "misses": 9452,
+      "measured_wall_seconds": 44.5801663,
+      "pg_selects_measured": 7821,
+      "pg_selects_all": 9452
+    },
+    {
+      "run_id": "cluster052-db-c05-s25/lru_all/run_1",
+      "layer": "db",
+      "decisions": 12000,
+      "hits": 2876,
+      "misses": 9124,
+      "measured_wall_seconds": 44.2777827,
+      "pg_selects_measured": 7588,
+      "pg_selects_all": 9124
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "raw_bytes": 34285653,
+  "raw_by_layer": {
+    "sim": 28103410,
+    "db": 6182243
+  },
+  "logical_raw_bytes": 567415194,
+  "gzip_bytes": 31461200,
+  "derived_bytes": 5346595,
+  "pilot_bytes": 39632248,
+  "git_bytes": 35766299,
+  "tracked_bytes": 59425287,
+  "free_bytes": 76705050624,
+  "largest_raw_bytes": 5394522,
+  "projected_core_raw_bytes": 2560218115,
+  "projected_derived_bytes": 253963262,
+  "projected_zip_bytes": 5723554340,
+  "projected_execution_seconds": 4179.864855,
+  "projected_reader_seconds": 1519.352048490368,
+  "zip64_roundtrip": {
+    "bytes": 39658138,
+    "sha256": "1b05b25536e51067bebbaf2159ee9b70493cf45fbae58a92faa3d9ca8a088185",
+    "files": 142
+  }
+}

@@ -1,0 +1,157 @@
+[
+  {
+    "name": "smoke-final",
+    "command": [
+      ".venv/Scripts/python.exe",
+      "-m",
+      "measure",
+      "smoke",
+      "--output",
+      "data/s7-development/f15 accepted smoke"
+    ],
+    "exit": 0,
+    "seconds": 16.1498153
+  },
+  {
+    "name": "pilot-final",
+    "command": [
+      ".venv/Scripts/python.exe",
+      "-m",
+      "measure",
+      "reproduce",
+      "--profile",
+      "pilot-paired",
+      "--purpose",
+      "pilot",
+      "--offline",
+      "--output",
+      "data/s7-development/f15 accepted pilot"
+    ],
+    "exit": 0,
+    "seconds": 305.7370346
+  },
+  {
+    "name": "db-audit",
+    "command": [
+      ".venv/Scripts/python.exe",
+      "<primary>/docs/qa/evidence/f1_5/audit_postgres.py"
+    ],
+    "exit": 0,
+    "seconds": 0.6749081
+  },
+  {
+    "name": "oracle-final",
+    "command": [
+      ".venv/Scripts/python.exe",
+      "-m",
+      "pytest",
+      "-q",
+      "tests/independent_science/test_pilot.py",
+      "tests/independent_science/test_publication.py",
+      "-o",
+      "junit_family=legacy",
+      "--junitxml=data/s7-development/f15-oracle.xml",
+      "--basetemp=data/s7-development/f15-oracle-tests"
+    ],
+    "exit": 0,
+    "seconds": 27.973652
+  },
+  {
+    "name": "parity-final",
+    "command": [
+      ".venv/Scripts/python.exe",
+      "scripts/check_pilot_parity.py",
+      "--results",
+      "data/s7-development/f15 accepted pilot",
+      "--models",
+      "data/s7-development/f15 accepted models",
+      "--output",
+      "data/s7-development/f15-accepted-parity.json"
+    ],
+    "exit": 0,
+    "seconds": 4.4646614
+  },
+  {
+    "name": "verify-raw",
+    "command": [
+      ".venv/Scripts/python.exe",
+      "-m",
+      "measure",
+      "verify",
+      "--results",
+      "data/s7-development/f15 accepted pilot",
+      "--profile",
+      "development",
+      "--scope",
+      "raw"
+    ],
+    "exit": 0,
+    "seconds": 20.346695
+  },
+  {
+    "name": "verify-completed",
+    "command": [
+      ".venv/Scripts/python.exe",
+      "-m",
+      "measure",
+      "verify",
+      "--results",
+      "data/s7-development/f15 accepted pilot",
+      "--profile",
+      "development",
+      "--scope",
+      "completed"
+    ],
+    "exit": 0,
+    "seconds": 19.9903186
+  },
+  {
+    "name": "verify-official-reject",
+    "command": [
+      ".venv/Scripts/python.exe",
+      "-m",
+      "measure",
+      "verify",
+      "--results",
+      "data/s7-development/f15 accepted pilot",
+      "--profile",
+      "core",
+      "--scope",
+      "official"
+    ],
+    "exit": 1,
+    "seconds": 0.3590266
+  },
+  {
+    "name": "aggregate-repeat",
+    "command": [
+      ".venv/Scripts/python.exe",
+      "-m",
+      "measure",
+      "aggregate",
+      "--results",
+      "data/s7-development/f15 reevaluation",
+      "--profile",
+      "development"
+    ],
+    "exit": 0,
+    "seconds": 28.5698403
+  },
+  {
+    "name": "verify-repeat",
+    "command": [
+      ".venv/Scripts/python.exe",
+      "-m",
+      "measure",
+      "verify",
+      "--results",
+      "data/s7-development/f15 reevaluation",
+      "--profile",
+      "development",
+      "--scope",
+      "completed"
+    ],
+    "exit": 0,
+    "seconds": 19.9829821
+  }
+]

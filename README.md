@@ -50,7 +50,6 @@ Prepare before the full suite: real integration tests require generated workload
 .venv/Scripts/python.exe scripts/verify_prepared_data.py --data-dir data --output data/s7-development/prepared-audit.json
 .venv/Scripts/python.exe -m measure reproduce --profile core --dry-run
 .venv/Scripts/python.exe -m measure reproduce --profile development --purpose development --offline --output data/s5-development/execution-02
-.venv/Scripts/python.exe -m pytest -q
 .venv/Scripts/python.exe -m measure smoke --output data/s7-development/smoke-01
 ```
 
@@ -68,17 +67,21 @@ $env:CACHEPOL_DB_PORT = '55438'
 .venv/Scripts/python.exe -m measure reproduce --profile pilot-paired --purpose pilot --offline --output data/s7-development/pilot-01
 .venv/Scripts/python.exe scripts/check_pilot_parity.py --results data/s7-development/pilot-01 --models data/s7-development/pilot-models-01 --output data/s7-development/pilot-parity.json
 .venv/Scripts/python.exe -m measure verify --results data/s7-development/pilot-01 --profile development
-.venv/Scripts/python.exe -m measure aggregate --results data/s7-development/pilot-01 --profile development
+$env:COMPOSE_PROJECT_NAME = 'cachepol-my-qa-01'
+$env:CACHEPOL_DB_PORT = '55437'
+$env:THINH_PILOT = 'data/s7-development/pilot-01'
+.venv/Scripts/python.exe -m pytest -q
 ```
 
 `pilot-paired` is the exact S7 eight-run operational subset: cluster052,5% capacity,0/25% scan,two primary policies,one repeat in SIM and DB, full60000/12000 requests. The legacy `pilot` remains seven runs for compatibility. Core semantics are unchanged. `development` is a two-run quick end-to-end profile. Reproduction performs prepare, execution, aggregate, plots and independent verification, then writes evaluation.json. Pilot/development never pass default official verification.
 
-After independent QA and explicit designated-host readiness, Hậu runs the official command below. **It is documented/code-audited, not executed for S7 acceptance.** Use a new dedicated project/port/volume, clean checkout and new output root, with frozen host/config and no competing workloads.
+The maintained independent pilot tests read the bundle named by `THINH_PILOT`. For release validation, use the first pilot as the regression input, then run smoke and the final pilot after the full suite. Use a fresh project, port and output root for the final pilot.
+
+Công owns official measurement and follows the [official benchmark runbook](docs/qa/OFFICIAL_BENCHMARK_RUNBOOK.md) after release authorization. Use a new dedicated project/port/volume, clean checkout and new output root, with frozen host/config and no competing workloads.
 
 ```powershell
-.venv/Scripts/python.exe -m measure reproduce --profile core --purpose official --output results/OFFICIAL_ID
-.venv/Scripts/python.exe -m measure aggregate --results results/OFFICIAL_ID
-.venv/Scripts/python.exe -m measure verify --results results/OFFICIAL_ID --profile core --scope official
+.venv/Scripts/python.exe -m measure reproduce --profile core --purpose official --offline --output data/s7-development/official-staging/OFFICIAL_ID
+.venv/Scripts/python.exe -m measure verify --results data/s7-development/official-staging/OFFICIAL_ID --profile core --scope official
 ```
 
 S5 estimated execution~65min, excluding acquisition/install and S6 audit/render passes. Plan additional substantial evaluation time; S7_REPORT records actual pilot/analysis durations and extrapolation limits. Stored raw forecast~2.50GB already gzip1, logical~51.7GB. Final ZIP including raw and.git may approach5GB plus overhead; reserve20GB and do not materialize plaintext logs. Pilot cannot guarantee other traces/capacities/LFU timings. No best-run selection or scope/repeat reduction.
@@ -87,7 +90,7 @@ S5 estimated execution~65min, excluding acquisition/install and S6 audit/render 
 
 `ROOT/manifests/` stores immutable plan and run receipts; `ROOT/raw/<layer>/<scenario>/<policy>/run_n.json` links complete request/auxiliary/boundary evidence. Root `summary.csv`, `phase_windows.csv`, `claims.csv`, `evaluation/*.csv`, `evaluation/tables.md`, `figures/*.png|svg`, `figures/plot_data.json`, `verification.json` and `manifests/evaluation.json` are the entry points. execution.json establishes raw completion; evaluation.json establishes evaluation completion. Existing historical pending_S6 text is not an evaluation PASS.
 
-Statistics are per scientific condition/repeat; nearest-rank HTTP percentiles are computed per run before Type7 repeat summaries. Recovery uses matched zero-scan corresponding windows, three consecutive windows≥95%, with null+censored limits. No modeled reads/actual SQL, logical/RSS memory or serial/production concurrency equivalence. Claims link numbers to raw paths/methods/units/scope; retain unfavorable/neutral observations. Official results are pending Hậu.
+Statistics are per scientific condition/repeat; nearest-rank HTTP percentiles are computed per run before Type7 repeat summaries. Recovery uses matched zero-scan corresponding windows, three consecutive windows≥95%, with null+censored limits. No modeled reads/actual SQL, logical/RSS memory or serial/production concurrency equivalence. Claims link numbers to raw paths/methods/units/scope; retain unfavorable/neutral observations.
 
 A small public historical DB example can be verified without a running database:
 

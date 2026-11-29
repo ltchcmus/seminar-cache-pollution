@@ -1,0 +1,23 @@
+{
+  "deterministic_identical": [
+    "claims.csv",
+    "evaluation/claims.csv",
+    "evaluation/paired_comparisons.csv",
+    "evaluation/paired_summary.csv",
+    "evaluation/per_run_metrics.csv",
+    "evaluation/phase_metrics.csv",
+    "evaluation/phase_windows.csv",
+    "evaluation/recovery.csv",
+    "evaluation/recovery_summary.csv",
+    "evaluation/summary.csv",
+    "evaluation/tables.md",
+    "figures/plot_data.json",
+    "phase_windows.csv",
+    "summary.csv"
+  ],
+  "raw_files_identical": 76,
+  "repeat_bytes": 39632248,
+  "identical_pngs": 20,
+  "svg_equivalent_after_date_and_generated_id_normalization": 20,
+  "receipt_equal": false
+}

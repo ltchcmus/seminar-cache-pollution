@@ -1,0 +1,48 @@
+{
+  "full": {
+    "tests": 874,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "junit_seconds": 626.868,
+    "modules": {
+      "tests.independent_science.test_boundaries": 8,
+      "tests.independent_science.test_inputs": 21,
+      "tests.independent_science.test_pilot": 13,
+      "tests.independent_science.test_publication": 2,
+      "tests.independent_science.test_science": 42,
+      "tests.test_aggregate": 23,
+      "tests.test_benchmark_integration": 4,
+      "tests.test_cli": 23,
+      "tests.test_db": 30,
+      "tests.test_driver": 26,
+      "tests.test_evaluation_completion": 60,
+      "tests.test_evaluation_integration": 2,
+      "tests.test_f13_runtime": 21,
+      "tests.test_f14_statistics": 15,
+      "tests.test_plots": 2,
+      "tests.test_policies": 114,
+      "tests.test_policy_differential": 150,
+      "tests.test_policy_smoke": 3,
+      "tests.test_release_integration": 2,
+      "tests.test_service": 34,
+      "tests.test_service_integration": 22,
+      "tests.test_simulator": 114,
+      "tests.test_simulator_integration": 50,
+      "tests.test_trace": 34,
+      "tests.test_verify": 31,
+      "tests.test_workload": 28
+    }
+  },
+  "oracle": {
+    "tests": 15,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "junit_seconds": 27.178,
+    "modules": {
+      "tests.independent_science.test_pilot": 13,
+      "tests.independent_science.test_publication": 2
+    }
+  }
+}

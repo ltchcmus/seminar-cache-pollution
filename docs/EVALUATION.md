@@ -4,6 +4,8 @@ Scientific contract/schema remain version 2. This document defines evaluation co
 
 ## Commands and scopes
 
+For F2–F4 use the [official benchmark runbook](qa/OFFICIAL_BENCHMARK_RUNBOOK.md) and the current verification scopes below. Keep new official outputs in ignored staging until evaluation and verification finish.
+
 Run from the repository root with the pinned environment. Install `requirements.lock`, then `pip install -e . --no-deps`. Docker Desktop must be available for real DB execution; `reproduce` starts the owned PostgreSQL Compose project, prepares/seeds data and owns its API process. Inputs are acquired through the pinned S2 pipeline; `--offline` requires the verified cached inputs. Existing output roots are refused.
 
 ```powershell
@@ -14,7 +16,7 @@ Run from the repository root with the pinned environment. Install `requirements.
 .venv/Scripts/python.exe -m measure plots --results data/s6-development/cli-01 --profile development
 ```
 
-The official command after S7 approval is `python -m measure reproduce --profile core --purpose official --output results/EXPERIMENT`. Without `--purpose official`, core execution is explicitly development. Default `verify` requires official core coverage; default `aggregate` CLI also checks core scope before producing output. Development requires the explicit CLI profile. Public Python APIs keep their frozen signatures; `aggregate.run(root)` infers the declared purpose and `verify.run(root)` defaults strictly to core. Official SIM-only verification is separately labeled and cannot pass core.
+The official command uses `python -m measure reproduce --profile core --purpose official --offline --output data/s7-development/official-staging/EXPERIMENT`. Without `--purpose official`, core execution is explicitly development. Default `verify` requires official core coverage; default `aggregate` CLI also checks core scope before producing output. Development requires the explicit CLI profile. Public Python APIs keep their frozen signatures; `aggregate.run(root)` infers the declared purpose and `verify.run(root)` defaults strictly to core. Official SIM-only verification is separately labeled and cannot pass core.
 
 One command performs prepare → immutable plan → all measurements/receipts → aggregation → PNG/SVG → independent verification → evaluation completion marker. `execution.json` is the S5 raw completion receipt and retains its historical `pending_S6` field; `evaluation.json` is the new completion receipt and `verification.json` is the actual audit. Failure leaves evidence and a failure marker, returns nonzero and requires a fresh root. A previous verification file is not authority for changed inputs: rerun verify against the actual artifacts. No resume, silent retry or overwrite of raw evidence is added.
 

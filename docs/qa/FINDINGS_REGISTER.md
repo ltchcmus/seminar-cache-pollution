@@ -1,5 +1,15 @@
 # Consolidated findings
 
+[F1.5 final disposition](FINAL_FINDINGS_DISPOSITION.md) records the current evidence for every finding under the validated candidate. F15-01 and F15-02 are documentation corrections discovered in the final audit.
+
+## F15-01 · Reproducibility instructions
+
+The old setup put the full suite before the pilot prerequisite used by the maintained reviewer tests. The tests read the path named in `THINH_PILOT` and otherwise use a historical local path unavailable in a new clone. README now prepares a fresh prerequisite pilot, restores the QA project settings, and provides the environment variable before pytest. [Fresh clone reproduction](FRESH_CLONE_REPRODUCIBILITY.md)
+
+## F15-02 · Official output staging
+
+The old official command wrote its output inside the Git-visible `results/` tree. The evaluator reads Git status after writing outputs and requires a clean evaluator for official completion. The README and runbook use ignored staging until official verification succeeds. The staging and publication paths were checked with `git check-ignore`; final-pilot evaluation uses the same clean otherwise untouched checkout. [Official benchmark runbook](OFFICIAL_BENCHMARK_RUNBOOK.md)
+
 F1.4 revalidates previous scientific findings; no new confirmed production defect was established.
 
 ## T-001 · Medium

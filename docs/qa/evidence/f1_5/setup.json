@@ -1,0 +1,92 @@
+{
+  "candidate": "d7fdd5d6144cf68fcce0a93cdab5ce0f327908d6",
+  "environment": {
+    "python": "3.12.5",
+    "docker_client": "29.6.1",
+    "docker_server": "29.6.1",
+    "compose": "v5.3.0",
+    "available_bytes_at_start": 76842422272
+  },
+  "checks": [
+    [
+      "git clone --branch fix/rc1-qa-findings https://github.com/ltchcmus/seminar-cache-pollution.git <fresh-clone>",
+      0,
+      "798 tracked files"
+    ],
+    [
+      "git -c credential.helper= -c http.extraHeader= ls-remote origin refs/heads/fix/rc1-qa-findings",
+      0,
+      "Exact candidate returned with terminal prompts disabled"
+    ],
+    [
+      "git rev-parse --is-shallow-repository",
+      0,
+      "false"
+    ],
+    [
+      "py -3.12 -m venv .venv",
+      0,
+      "Fresh local virtual environment"
+    ],
+    [
+      ".venv/Scripts/python.exe -m pip --isolated install -r requirements.lock",
+      0,
+      "47 locked entries"
+    ],
+    [
+      ".venv/Scripts/python.exe -m pip install -e . --no-deps --no-build-isolation",
+      0,
+      "Editable project installed"
+    ],
+    [
+      ".venv/Scripts/python.exe -m pip check",
+      0,
+      "No broken requirements found"
+    ],
+    [
+      ".venv/Scripts/python.exe -m measure prepare",
+      0,
+      "26 descriptors, 10 unique workloads"
+    ],
+    [
+      ".venv/Scripts/python.exe scripts/verify_prepared_data.py --data-dir data --output data/s7-development/f15-prepared-audit.json",
+      0,
+      "PASS"
+    ],
+    [
+      ".venv/Scripts/python.exe -m measure prepare --offline",
+      0,
+      "26 descriptors, 10 unique workloads"
+    ],
+    [
+      "docker compose config --quiet",
+      0,
+      "Valid isolated QA Compose config"
+    ],
+    [
+      "docker compose up -d --wait postgres",
+      0,
+      "New cachepol-f15-qa_pgdata volume, healthy"
+    ],
+    [
+      ".venv/Scripts/python.exe scripts/local_db.py init",
+      0,
+      "items table and pg_stat_statements"
+    ],
+    [
+      ".venv/Scripts/python.exe scripts/local_db.py health",
+      0,
+      "healthy=true"
+    ]
+  ],
+  "security": {
+    "history_revisions_seen": 27,
+    "findings": "No candidate or historical matches for private key, GitHub token, generic secret key or AWS access key signatures. No suspicious tracked paths. Candidate scan also found no embedded DSN/password or hardcoded user paths in source/tests. Scoped pattern/source review."
+  },
+  "staging": {
+    "ignored_path": "data/s7-development/official-staging/test/manifests/experiment.json",
+    "git_check_ignore_exit": 0,
+    "publication_path": "results/test/manifests/experiment.json",
+    "publication_git_check_ignore_exit": 1
+  }
+}
