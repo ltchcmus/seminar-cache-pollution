@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "tag": "seminar-v1.0.0",
+  "measurement_commit_resolver": "git rev-parse seminar-v1.0.0^{commit}",
+  "candidate": "b29bb84f0f151f2cb4515ba0d9c67b91834d60cc",
+  "tested_executable_candidate": "d7fdd5d6144cf68fcce0a93cdab5ce0f327908d6",
+  "source_fingerprint": "9244d9de217d84295fb11c3715b794275321dde51285ee23d95dc4103270a483",
+  "sha256": {
+    "requirements.lock": "2be5e2f9063246054d61fd3d4109b821eb2d2c8f17fa7d9d27c467e736958756",
+    "docker-compose.yml": "a91204df29c618206179f237c9714c5a584f3c5b5726ae97f032704ebb0bfeee",
+    "measure/scenarios.json": "e35a9214b289e88173602f7391671e94b90411c473292ff3d7e1b6cb81314f2e",
+    "data/acquisition.json": "0470850d27ddd92cc26f59ce12ffbd1a130e69646951758b21ab3330df1ba9da",
+    "data/manifest.json": "5659efb3afac2f6fa578ce40d2f7115c945f3da7e668b6829725efbfdc9e950a",
+    "data/scenarios.json": "255e84825d8de8f8657399878c19551ca4fa25d78dd92a7923dc16712bbbaea9"
+  },
+  "canonical_core_plan_sha256": "3b1ab01ac121a29ea4cfd26ad005aa3edd5e62d0cf5bb1101babc9f545732d94",
+  "plan_path": "evidence/f2/core-plan.json",
+  "inputs_path": "evidence/f2/inputs.json",
+  "historical_rc1_commit": "132ccb00fdb5b8e23de74c6311f6d23aada715b0",
+  "expected_runs": 380,
+  "expected_request_decisions": 21840000,
+  "approval": "HOLD_PENDING_PUBLICATION_CONFIRMATION"
+}

@@ -1,5 +1,13 @@
 # Publication and storage feasibility
 
+## F2 submission decision
+
+The designated disk exposed about 76.7 GB free during F2. Use the F1.5 projections below for planning. F2 ran a dry-run and database readiness checks, so there is no new measured core runtime or storage total. Budget staging, a temporary verification copy, derived outputs, native Git blobs, an independent ZIP64 copy and existing QA. Retain at least 20 GB free and prefer 30 GB. Keep every compressed request file with its stored and logical digests and per-run receipts.
+
+The standard plan is to copy the verified official bundle into its publication root, verify checksums and schema/record counts, then push complete run bundles in fast-forward batches. Verify an anonymous clone and package the full working evidence and Git history in a ZIP64 archive. Check each blob and push pack against GitHub's current limits. [GitHub file limits](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github) · [GitHub push limit](https://docs.github.com/en/get-started/using-git/troubleshooting-the-2-gb-push-limit)
+
+The Classroom size limit and permitted alternatives are unknown. Ask the instructor for the maximum per-file and total size, whether a full ZIP64 is accepted, and whether lossless archive parts or a full archive via approved storage are allowed. Confirm access requirements and retention. For an approved alternative, verify extraction, all checksums, schema and counts, numerical equivalence, and reproducibility against the full source bundle. Temporary ignored staging is a working location. Final delivery requires the full verified evidence.
+
 ## F1.5 publication disposition
 
 **PENDING_INSTRUCTOR_CONFIRMATION.** The course-specific Classroom upload limit and permitted submission format remain **UNKNOWN**. Confirm whether the instructor accepts one full ZIP64 including Git history, a set of verified lossless archive parts, or a complete ZIP64 hosted in a specifically approved location with an accessible manifest. Each option retains every raw decision, full scientific outputs and Git history. Verify access from an unauthenticated session as applicable and record the approved arrangement before official measurement.
