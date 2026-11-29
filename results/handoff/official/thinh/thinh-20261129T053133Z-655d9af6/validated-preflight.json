@@ -1,0 +1,28 @@
+{
+  "task": 1,
+  "status": "PASS",
+  "stage": "preparation and dry-run only",
+  "sha": "229d327f4a4653891805eb81c3e95fc902a2afc4",
+  "source_fingerprint": "9244d9de217d84295fb11c3715b794275321dde51285ee23d95dc4103270a483",
+  "clean_tree": true,
+  "python": "3.12.5",
+  "dependency_pins": 47,
+  "source_files": 27,
+  "descriptors": 26,
+  "workload_csvs": 10,
+  "normalized_slices": 3,
+  "plan_sha256": "3b1ab01ac121a29ea4cfd26ad005aa3edd5e62d0cf5bb1101babc9f545732d94",
+  "planned_runs": 380,
+  "plan_cells": 76,
+  "repeats_per_cell": 5,
+  "planned_requests": {
+    "sim": 21600000,
+    "db": 240000
+  },
+  "postgres_version": "160015",
+  "independently_checked_db_payloads": 6896,
+  "prewarm_sha256": "e81e821bb0085cd371523a3cf01208d8eadca1da9ee164ce47b6598a18b0556a",
+  "official_replays_started": 0,
+  "inputs_directory": "inputs",
+  "execution_authorization": "pending separately"
+}

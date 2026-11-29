@@ -1,0 +1,10 @@
+{
+  "checked_utc": "2026-11-29T08:55:10.7923787Z",
+  "successful_receipts_checked": 380,
+  "all_match_dry_run": true,
+  "last_receipt": "run_379.json",
+  "simulation_runs": 360,
+  "simulation_repeats_complete": 5,
+  "postgresql_runs": 20,
+  "planned_requests_in_completed_runs": 21840000.0
+}

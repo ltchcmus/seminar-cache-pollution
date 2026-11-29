@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "indexed_claims": 94,
+  "verified_png": 3,
+  "verified_svg": 3,
+  "figure_source_claim_counts": {
+    "db_selects": 4,
+    "sim_reads_by_trace": 24,
+    "db_retention_recovery": 4
+  }
+}
