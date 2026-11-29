@@ -1,6 +1,6 @@
 # Official benchmark runbook for F2–F4
 
-Công owns release preparation, measurement and verification. Use annotated tag `seminar-v1.0.0` and the peeled measurement SHA in the [release manifest](RELEASE_MANIFEST.json). The source fingerprint is `9244d9de217d84295fb11c3715b794275321dde51285ee23d95dc4103270a483`, SHA256 over the canonical JSON map of 27 production file digests. Use the tag for measurement and later verification. Later publication or documentation commits retain the original measurement SHA in records and claims.
+Công owns release preparation. Thịnh owns F3 measurement and F4 scientific analysis. Use annotated tag `seminar-v1.0.0` and the peeled measurement SHA in the [release manifest](RELEASE_MANIFEST.json). The source fingerprint is `9244d9de217d84295fb11c3715b794275321dde51285ee23d95dc4103270a483`, SHA256 over the canonical JSON map of 27 production file digests. Use the tag for measurement and later verification. Later publication or documentation commits retain the original measurement SHA in records and claims.
 
 GitHub verification resolved the tag to `229d327f4a4653891805eb81c3e95fc902a2afc4`. Use that exact SHA when checking the detached checkout. The tag checkout contains the same runbook and the tag resolver. This post-tag metadata records the explicit SHA.
 
@@ -13,6 +13,8 @@ GitHub verification resolved the tag to `229d327f4a4653891805eb81c3e95fc902a2afc
 5. Choose a new output directory in ignored staging or outside the checkout. Keep console logs in ignored staging too. A new directory under tracked `results/` would dirty the checkout before the evaluator captures its identity and fail the official clean-source check. Copy the verified bundle to its publication path after validation and check the copy against the original inventory.
 
 ## F3 execution
+
+Thịnh uses the [canonical tagged CLI handoff](THINH_OFFICIAL_BENCHMARK_HANDOFF.md). Hậu uses the [one-command Windows launcher](HAU_REPRODUCTION_HANDOFF.md) for independent reproduction. The launcher's full execution has yet to be verified. The manual steps below describe the same frozen CLI.
 
 Use a fresh clone or the clean authoritative checkout. Run the following setup and compare the resolved commit to the release manifest. Complete any fresh input acquisition before the offline preflight. Keep the Compose environment variables in this shell and choose a new project and an available port.
 

@@ -156,3 +156,19 @@ The first evidence collector compared reviewer directories to RC1, which predate
 ## F2 source freeze
 
 Codex audited F1.5 evidence, release ancestry, unchanged source and pinned inputs. F2 used dry-run only for the official command, with a separate PostgreSQL project for seed and prewarm. The first audit helper looked for matched-control IDs in descriptor rows. Those IDs are companion evidence from the prepared-input verifier. The corrected check verifies companion mappings, hashes and budget pairing and reruns successfully. Production and test source were unchanged. Publication approval remains pending.
+
+## F2.2 research dashboard
+
+Codex implemented and reviewed the local dashboard with Chrome DevTools, the maintained fixture expectations and real isolated PostgreSQL and HTTP. The UI uses the actual Python policies and CLI, and reads existing verified statistics. A JavaScript policy model, client-side replacement statistics and an official execution control were ruled out. The dashboard protects the original result inventory and creates a detached worktree of the frozen release for CLI jobs.
+
+The first browser run allowed only 20 seconds for the isolated service to become healthy. The service started after that deadline, so the harness was corrected to allow startup time and report any visible error. A guide assertion also needed to accept the actual uppercase styling. The first dashboard-operated pilot completed but inherited four fixture rows in the same demo volume. Fresh projects and ports now separate live fixtures, smoke, development runs and the eight-run pilot. The original attempts and cancellation receipts were retained locally. Production code, research tests and the official dependency lock were untouched.
+
+## F2.3 reproduction and data guidance
+
+Codex reviewed the tagged CLI, release manifest, frozen plan, Docker setup, and the local Research Kit checklist. The README separates the current dashboard checkout, optional archive and immutable measurement tag. The launcher delegates replay and evaluation to the tagged CLI and checks its official receipts. A redundant full verifier pass was omitted from the launcher after identifying the CLI's existing official evaluation and artifact checks.
+
+During source review, the launcher cleanup initially could clear inherited process variables after an early exit before capturing their values. Cleanup now restores variables only after an environment snapshot. Static checks parsed the PowerShell script and examples, checked embedded Python syntax, verified tag and plan pins against release evidence, and checked documentation paths. The launcher, benchmark, pilot and research tests were not executed in this stage.
+
+## F2.4 final integration and independent handoffs
+
+Codex reviewed PR #3, the frozen paths, the launcher call chain, the owner's ignore delta and the SonarCloud report. The unanchored `data.zip` rule also applied inside `results/`. The rule was preserved and a publication exception added. The prior `*.log` rule is addressed in the delivery procedure by copying the separate console log as text. Dashboard work addresses the flagged origin comparison and frontend reliability warnings without changing the frozen measurement source. The handoff assigns the canonical CLI run to Thịnh, launcher reproduction to Hậu and integration and result acceptance to Công. Both full executions remain on hold, and the procedures preserve separate machine samples and branches.

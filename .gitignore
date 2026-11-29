@@ -32,3 +32,6 @@ external-twitter/
 data/s6-development/
 
 data/s7-development/
+data.zip
+# Published evidence remains visible even when an archive shares this name.
+!/results/**/data.zip

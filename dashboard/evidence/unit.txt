@@ -1,0 +1,19 @@
+test_compressed_records_pagination (dashboard.tests.test_dashboard.ArtifactTest.test_compressed_records_pagination) ... ok
+test_table_filters_before_pagination (dashboard.tests.test_dashboard.ArtifactTest.test_table_filters_before_pagination) ... ok
+test_traversal_and_confidential_paths (dashboard.tests.test_dashboard.ArtifactTest.test_traversal_and_confidential_paths) ... ok
+test_cancellation_guard_and_owned_request (dashboard.tests.test_dashboard.JobTest.test_cancellation_guard_and_owned_request) ... ok
+test_duplicate_guard (dashboard.tests.test_dashboard.JobTest.test_duplicate_guard) ... ok
+test_non_allowlisted_commands (dashboard.tests.test_dashboard.JobTest.test_non_allowlisted_commands) ... ok
+test_normalized_environment (dashboard.tests.test_dashboard.JobTest.test_normalized_environment) ... ok
+test_official_is_not_an_execution_operation (dashboard.tests.test_dashboard.JobTest.test_official_is_not_an_execution_operation) ... ok
+test_origin_and_host_guards (dashboard.tests.test_dashboard.LocalProtocolTest.test_origin_and_host_guards) ... ok
+test_rejects_unapproved_operations_and_bundles (dashboard.tests.test_dashboard.LocalProtocolTest.test_rejects_unapproved_operations_and_bundles) ... ok
+test_serves_real_pages_with_csp (dashboard.tests.test_dashboard.LocalProtocolTest.test_serves_real_pages_with_csp) ... ok
+test_counterexample (dashboard.tests.test_dashboard.PolicyTest.test_counterexample) ... ok
+test_invalid_custom_settings (dashboard.tests.test_dashboard.PolicyTest.test_invalid_custom_settings) ... ok
+test_original_fixture (dashboard.tests.test_dashboard.PolicyTest.test_original_fixture) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 1.007s
+
+OK
