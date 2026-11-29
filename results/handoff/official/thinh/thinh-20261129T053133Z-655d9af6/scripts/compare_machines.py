@@ -93,6 +93,8 @@ def main():
             compare+=1
         assert compare==e["request_count"]
         requests+=compare
+        if (e["order"]+1)%40==0:
+            print(f"Compared {e['order']+1}/380 runs",flush=True)
     assert requests==21840000
     metrics=equal_tables(a,b,"evaluation/per_run_metrics.csv",(*CONDITION,"repeat","metric"),("value","unit"),DETERMINISTIC)
     windows=equal_tables(a,b,"evaluation/phase_windows.csv",(*CONDITION,"repeat","window_index"),
@@ -101,12 +103,21 @@ def main():
                            ("recovery_requests","control_path","censor_limit","recovery_censored","status","zero_control_windows","post_window_hit_rate_gaps_pp"))
     pairs=equal_tables(a,b,"evaluation/paired_summary.csv",(*CONDITION,"metric","statistic"),
                        ("median","minimum","maximum","iqr","n","unit"),DETERMINISTIC)
+    def host(manifest):
+        env=manifest["environment"]
+        spec=env["machine"]
+        return f"{env['platform']} · {spec['architecture']} · {spec['logical_cpus']} logical CPUs · {spec['ram_bytes']/1024**3:.2f} GiB RAM"
+
+    def timing_label(metric):
+        return {"latency_p50_ms":"HTTP p50 (ms)", "latency_p95_ms":"HTTP p95 (ms)",
+                "latency_p99_ms":"HTTP p99 (ms)", "throughput_rps":"Throughput (requests/s)"}[metric]
+
     lines=["# Cross-machine comparison","",
            f"Both official bundles passed their frozen gate and match the release identity {x['environment']['commit']}. "
            f"The plan digest is {x['plan_sha256']}. The comparison joined each condition, policy and repeat within the full matrix.",
            "",f"Thịnh session {x['machine_session_id']}. Hậu session {y['machine_session_id']}.",
-           f"Thịnh host {x['environment']['platform']} and {x['environment']['machine']}.",
-           f"Hậu host {y['environment']['platform']} and {y['environment']['machine']}.",
+           f"Thịnh host {host(x)}.",
+           f"Hậu host {host(y)}.",
            "",f"Exact equality across {requests:,} ordered requests and decisions, {metrics:,} deterministic export values, "
            f"{windows:,} control-window rows, {recoveries} recovery rows and {pairs:,} deterministic paired summaries.",
            "", "## DB timings by host","",
@@ -119,14 +130,28 @@ def main():
     assert left.keys()==right.keys()
     for key in sorted(left):
         if key[0]=="db":
-            lines.append(f"| {' / '.join(key[2:])} | {summary(left[key])} | {summary(right[key])} |")
+            policy={"lru_all":"LRU","lru_twohit":"Two-hit"}[key[4]]
+            label=f"{float(key[2]):.0%} capacity / {float(key[3]):.0%} scan / {policy} / {timing_label(key[-1])}"
+            lines.append(f"| {label} | {summary(left[key])} | {summary(right[key])} |")
+    db_p95=[key for key in left if key[0]=="db" and key[-1]=="latency_p95_ms"]
+    db_throughput=[key for key in left if key[0]=="db" and key[-1]=="throughput_rps"]
+    p95_gap=[float(right[key]["median"])-float(left[key]["median"]) for key in db_p95]
+    throughput_gap=[float(right[key]["median"])-float(left[key]["median"]) for key in db_throughput]
+    focal=("db","cluster052","0.05","0.25","lru_all","latency_p95_ms")
+    assert focal in left
+    lines.extend(["", f"Across DB cells, Hậu's median p95 was {min(abs(g) for g in p95_gap):.2f}–{max(abs(g) for g in p95_gap):.2f} ms lower "
+                  f"and median throughput was {min(throughput_gap):.1f}–{max(throughput_gap):.1f} requests/s higher. "
+                  "The exact cache decisions and PostgreSQL counts therefore reproduce even though timed performance varies by host.",
+                  "Thịnh recorded a battery-powered measurement. Hậu's Drive environment report was a draft, so its settings beyond "
+                  "the completed experiment manifest are unavailable for causal attribution."])
     lines.extend(["","## DB paired timing differences","",
                   "Each row summarizes two-hit minus LRU within repeat. The units are milliseconds for latency and requests/s for throughput.",
                   "","| Condition and metric | Thịnh | Hậu |","|---|---:|---:|"])
     left,right=[load_csv(r,"evaluation/paired_summary.csv",(*keys,"statistic"),TIMING) for r in (a,b)]
     for key in sorted(left):
         if key[0]=="db" and key[-1]=="delta":
-            lines.append(f"| {key[3]} scan / {key[-2]} | {summary(left[key])} | {summary(right[key])} |")
+            lines.append(f"| {float(key[3]):.0%} scan / {timing_label(key[-2])} | {summary(left[key])} | {summary(right[key])} |")
+    lines.extend(["","Hậu’s independent bundle is accessible in the [submitted Drive folder](https://drive.google.com/drive/folders/1u_9lwWpWwF4ILtnwH_Yg65EhTHJT2_gu)."])
     lines.extend(["","Sources are each bundle's manifests/experiment.json, evaluation/per_run_metrics.csv, evaluation/summary.csv, evaluation/paired_summary.csv, evaluation/recovery.csv and evaluation/phase_windows.csv."])
     args.output.write_text("\n".join(lines)+"\n",encoding="utf8",newline="\n")
 
