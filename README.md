@@ -6,7 +6,7 @@ At the same total logical cache budget, how does bounded Two-hit admission chang
 
 A one-time scan can admit keys that are never reused and evict keys that would otherwise hit. Two-hit tracks first touches in a bounded ghost table and evaluates admission on a subsequent request. Its 10% ghost reserve is charged against the same total logical byte budget. Either policy can perform better depending on the workload.
 
-**Status.** Use `main` for the application, dashboard and team handoff. Measurement stays pinned to [`seminar-v1.0.0`](https://github.com/ltchcmus/seminar-cache-pollution/tree/seminar-v1.0.0) at `229d327f4a4653891805eb81c3e95fc902a2afc4`. `seminar-rc1` is historical. Official measurements have not started, and authorization remains `HOLD_PENDING_PUBLICATION_CONFIRMATION`.
+**Submission revision.** The official benchmark completed 380 runs at frozen tag `seminar-v1.0.0` (229d327f4a4653891805eb81c3e95fc902a2afc4). [Report](REPORT.md) · [Recorded talk](TALK.md) · [Results and raw evidence](results/handoff/official/thinh/thinh-20261129T053133Z-655d9af6/OFFICIAL_RESULTS_INDEX.md) · [Self-assessment](SELF_ASSESSMENT_REPORT.md).
 
 ## Architecture
 
@@ -149,7 +149,7 @@ Use `docker compose stop postgres` in the same project environment after QA. An 
 
 ## 3. Reproduce the complete official study
 
-**IMPLEMENTED — FULL EXECUTION NOT YET VERIFIED.** After owner approval and confirmation of the required publication arrangement, on Windows with PowerShell **7.4+** and the prerequisites above, run from the dashboard/documentation checkout:
+To reproduce the study on Windows with PowerShell **7.4+** and the prerequisites above, run from the dashboard/documentation checkout:
 
 ```powershell
 .\reproduce.ps1 -ConfirmOfficial
