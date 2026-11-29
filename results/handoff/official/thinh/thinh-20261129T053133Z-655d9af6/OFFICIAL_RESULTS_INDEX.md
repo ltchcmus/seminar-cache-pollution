@@ -16,7 +16,7 @@ Canonical attempt **thinh-20261129T053133Z-655d9af6**. The frozen release at 229
 
 ## Complete archive
 
-Pending Drive upload. The archive has 3,539 entries, including all 3,538 official evidence files and the SHA256 list. Its size is 2,536,028,831 bytes.
+[Download the official ZIP](https://drive.google.com/file/d/1TIpMBX5CNr6TgOegCNPeI8OGulvvKi0z/view?usp=drive_link). The archive has 3,539 entries, including all 3,538 official evidence files and the SHA256 list. Its size is 2,536,028,831 bytes.
 
 SHA256 **e71d9b65229c9b19fae12bda557e2dc097c20af9156787a238bba638b7d63800**
 
