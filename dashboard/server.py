@@ -57,8 +57,11 @@ class Handler(BaseHTTPRequestHandler):
         if self.headers.get("Host") != self.server.host:
             raise PermissionError("Use the documented 127.0.0.1 dashboard address.")
         origin = self.headers.get("Origin")
-        if origin is not None and origin != ("http://" + self.server.host):
-            raise PermissionError("Cross-origin requests are unavailable.")
+        if origin is not None:
+            parsed = urlsplit(origin)
+            if (parsed.scheme != "http" or parsed.netloc != self.server.host or
+                    parsed.path or parsed.query or parsed.fragment):
+                raise PermissionError("Cross-origin requests are unavailable.")
         if self.headers.get("Sec-Fetch-Site") == "cross-site":
             raise PermissionError("Cross-site requests are unavailable.")
         url = urlsplit(self.path)

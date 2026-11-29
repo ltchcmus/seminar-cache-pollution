@@ -1,7 +1,7 @@
 # Contributions and pending work
 
-Công (LeThanhCong) owns all core development: contracts/technical audit, policies, data/workloads, simulation, PostgreSQL/API, driver/CLI, evidence verification/statistics/figures/claims, technical tests, integration, documentation and release candidate. Developer tests/pilot are not independent QA.
+Công (LeThanhCong) developed the research core and dashboard and leads final engineering integration, release management and result acceptance. Developer tests and pilot results remain separately attributed.
 
-Hậu contributed the independent technical review and application QA. His original findings, test evidence and limits are preserved under `reviews/hau/`. Independent reproduction and package QA may still be used to review the eventual submission.
+Hậu contributed independent technical review and application QA, preserved under `reviews/hau/`. He owns [independent reproduction](docs/qa/HAU_REPRODUCTION_HANDOFF.md) using `reproduce.ps1` from a fresh public clone on his own machine. His complete 380-run bundle goes to `research/hau-reproduction` after verification.
 
-Thịnh contributed the independent scientific review under `reviews/thinh/`. He owns F3 official measurement and F4 analysis of the verified evidence, following release authorization. His research presentation and submission responsibilities include the literature review, report, slides and video. The team presents its actual contributions. Official results and final deliverables remain pending.
+Thịnh contributed independent scientific review under `reviews/thinh/`. He owns the [canonical official CLI run](docs/qa/THINH_OFFICIAL_BENCHMARK_HANDOFF.md) on his own machine and F4 scientific analysis. His complete 380-run bundle goes to `research/thinh-official-results` after verification. Thịnh's verified run is predesignated canonical. The bundles remain separate under the [comparison plan](docs/qa/CROSS_MACHINE_COMPARISON_PLAN.md). Both runs await authorization.

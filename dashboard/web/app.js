@@ -97,7 +97,7 @@ async function charts() {
       read.rows.forEach(r=>labels.add(r.metric));offset+=300;next=read.more;
     }
     const initial=metric.value||"hit_rate";
-    clear(metric,...Array.from(labels).sort().map(v=>h("option",{value:v},v)));
+    clear(metric,...Array.from(labels).sort((a,b)=>a.localeCompare(b)).map(v=>h("option",{value:v},v)));
     if(labels.has(initial))metric.value=initial;
     clear(gallery,...pack.files.filter(r=>r.path.endsWith(".png")&&r.path.startsWith("figures/")).map(r=>
       h("figure",{},h("img",{src:evidenceURL("/download",row.id,r.path,{view:1}),alt:r.path.split("/").pop(),loading:"lazy"}),
@@ -381,7 +381,11 @@ const fileLink = (id,file,label="Download",view=false) => h("a",{href:evidenceUR
 function openEvidence(id,file) {
   selectedBundle=id;
   evidenceFile=file;
-  if(location.hash==="#evidence") render(); else location.hash="evidence";
+  if(location.hash==="#evidence") {
+    render().catch(e=>message(e.message,true));
+  } else {
+    location.hash="evidence";
+  }
 }
 async function overview() {
   const output = element("div","Checking the local environment…","muted");
@@ -523,8 +527,10 @@ function jobMonitor() {
     const row=latest.find(x=>x.id===selectJob.value);
     cancel.hidden=!row?.cancellable;
     download.hidden=!row;
-    artifact.hidden=!(row?.state==="passed" && ["dry-run","inputs"].includes(row.operation));
-    inspectBundle.hidden=!(row?.ended && ["smoke","pilot","development"].includes(row.operation));
+    const hasArtifact=row?.state==="passed" && ["dry-run","inputs"].includes(row.operation);
+    const hasBundle=row?.ended && ["smoke","pilot","development"].includes(row.operation);
+    artifact.hidden=!hasArtifact;
+    inspectBundle.hidden=!hasBundle;
     if(!row)return;
     download.href=apiURL("/api/job-log",{id:row.id});
     artifact.href=apiURL("/api/job-artifact",{id:row.id});
@@ -632,5 +638,8 @@ document.querySelector("#presentation-toggle").addEventListener("click",e=>{
   e.currentTarget.textContent=enabled?"Standard layout":"Large type";
   e.currentTarget.setAttribute("aria-pressed",String(enabled));
 });
-window.addEventListener("hashchange",()=>{render();window.scrollTo(0,0);});
-render();
+window.addEventListener("hashchange",()=>{
+  render().catch(e=>message(e.message,true));
+  window.scrollTo(0,0);
+});
+render().catch(e=>message(e.message,true));

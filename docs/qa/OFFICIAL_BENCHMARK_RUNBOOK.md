@@ -14,7 +14,7 @@ GitHub verification resolved the tag to `229d327f4a4653891805eb81c3e95fc902a2afc
 
 ## F3 execution
 
-The [one-command Windows launcher](../REPRODUCE.md) is the primary reproduction entry point for an approved attempt. Its full execution has yet to be verified. The manual steps below document the same frozen CLI and remain available for inspection.
+Thịnh uses the [canonical tagged CLI handoff](THINH_OFFICIAL_BENCHMARK_HANDOFF.md). Hậu uses the [one-command Windows launcher](HAU_REPRODUCTION_HANDOFF.md) for independent reproduction. The launcher's full execution has yet to be verified. The manual steps below describe the same frozen CLI.
 
 Use a fresh clone or the clean authoritative checkout. Run the following setup and compare the resolved commit to the release manifest. Complete any fresh input acquisition before the offline preflight. Keep the Compose environment variables in this shell and choose a new project and an available port.
 

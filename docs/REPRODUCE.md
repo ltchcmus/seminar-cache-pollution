@@ -1,12 +1,12 @@
 # Complete official reproduction
 
-**IMPLEMENTED — FULL EXECUTION NOT YET VERIFIED.** F2.3 reviewed the launcher as source only. Official measurement remains `HOLD_PENDING_PUBLICATION_CONFIRMATION`. Thịnh runs F3 and analyzes verified evidence in F4 after the owner approves execution and the required submission arrangement is confirmed.
+**IMPLEMENTED — FULL EXECUTION NOT YET VERIFIED.** Official measurement remains `HOLD_PENDING_PUBLICATION_CONFIRMATION`. Hậu uses this launcher for independent reproduction. Thịnh uses the [original tagged CLI](qa/THINH_OFFICIAL_BENCHMARK_HANDOFF.md) for the canonical benchmark and F4. See the [team delivery plan](qa/CROSS_MACHINE_COMPARISON_PLAN.md).
 
 ## Prerequisites and exact command
 
 Use Windows, PowerShell **7.4 or later** (`pwsh`), Git for Windows, **CPython 3.12.5**, and Docker Desktop with a local named-pipe context, Linux containers and Compose. Allow network access to acquire the pinned source inputs, packages and pinned PostgreSQL image. Use one idle, powered host and close the dashboard and any competing experiment jobs. Allow **20 GB minimum**, preferably **30 GB**. The publication limits and final arrangement must be confirmed separately.
 
-From a checkout that contains the launcher, such as `feat/research-dashboard` while PR #3 is open:
+From a fresh public checkout of `main` after PR #3 lands:
 
 ```powershell
 .\reproduce.ps1 -ConfirmOfficial

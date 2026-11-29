@@ -6,7 +6,7 @@ At the same total logical cache budget, how does bounded Two-hit admission chang
 
 A one-time scan can admit keys that are never reused and evict keys that would otherwise hit. Two-hit tracks first touches in a bounded ghost table and evaluates admission on a subsequent request. Its 10% ghost reserve is charged against the same total logical byte budget. Either policy can perform better depending on the workload.
 
-**Status.** The official measurement source is [`seminar-v1.0.0`](https://github.com/ltchcmus/seminar-cache-pollution/tree/seminar-v1.0.0) at `229d327f4a4653891805eb81c3e95fc902a2afc4`. `seminar-rc1` is historical. The dashboard and current documentation are on `feat/research-dashboard` while [PR #3](https://github.com/ltchcmus/seminar-cache-pollution/pull/3) awaits review. After merge, use `main` for the application, dashboard and current documentation. Official measurements have not started, and authorization remains `HOLD_PENDING_PUBLICATION_CONFIRMATION`.
+**Status.** Use `main` after [PR #3](https://github.com/ltchcmus/seminar-cache-pollution/pull/3) lands for the application, dashboard and handoff. Measurement stays pinned to [`seminar-v1.0.0`](https://github.com/ltchcmus/seminar-cache-pollution/tree/seminar-v1.0.0) at `229d327f4a4653891805eb81c3e95fc902a2afc4`. `seminar-rc1` is historical. Official measurements have not started, and authorization remains `HOLD_PENDING_PUBLICATION_CONFIRMATION`.
 
 ## Architecture
 
@@ -17,7 +17,7 @@ Pinned trace prefixes → verified workload descriptors → shared LRU, Two-hit 
 Use Git for Windows and **CPython 3.12.5**. Docker Desktop with Linux containers and Compose is required for the HTTP/PostgreSQL lab, real smoke and DB pilots. The cache playground and browsing a prepared bundle require no database.
 
 ```powershell
-git clone --branch feat/research-dashboard https://github.com/ltchcmus/seminar-cache-pollution.git
+git clone --branch main https://github.com/ltchcmus/seminar-cache-pollution.git
 cd seminar-cache-pollution
 py -3.12 --version
 py -3.12 -m venv .venv
@@ -155,7 +155,9 @@ Use `docker compose stop postgres` in the same project environment after QA. An 
 .\reproduce.ps1 -ConfirmOfficial
 ```
 
-Thịnh is responsible for F3 measurement and F4 analysis. Close the dashboard and stop its jobs before starting. The launcher provisions an attempt-local venv, frozen worktree and PostgreSQL project, prepares and audits inputs, then calls the verified research CLI for the full run, evaluation and official verification. It prints representative measured PostgreSQL SELECT attempts with medians and spread from the verified summary. See [Complete reproduction guide](docs/REPRODUCE.md) for paths, optional cache import and restart instructions.
+Hậu uses this launcher for the [independent reproduction](docs/qa/HAU_REPRODUCTION_HANDOFF.md) from a fresh clone. Thịnh uses the [original tagged CLI](docs/qa/THINH_OFFICIAL_BENCHMARK_HANDOFF.md) on his own machine for the canonical benchmark and F4 analysis. Công leads final engineering, release management and result acceptance. Keep the two bundles and statistical samples separate. [Comparison and delivery plan](docs/qa/CROSS_MACHINE_COMPARISON_PLAN.md)
+
+Close the dashboard and stop its jobs before starting. The launcher provisions an attempt-local venv, frozen worktree and PostgreSQL project, prepares and audits inputs, then calls the verified research CLI for the full run, evaluation and official verification. It prints representative measured PostgreSQL SELECT attempts with medians and spread from the verified summary. [Complete reproduction guide](docs/REPRODUCE.md)
 
 | Layer | Conditions | Runs | Decisions |
 | --- | --- | ---: | ---: |
