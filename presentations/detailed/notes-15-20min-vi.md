@@ -1,199 +1,145 @@
-# Cache Pollution — Bản thuyết trình dài
+# Cache Pollution · Lời thoại 17 phút 30 giây
 
-**Thời lượng dự kiến:** 17 phút 53 giây, gồm phần dự đoán và demo. Các mốc dưới đây dùng để tập nói; nhóm có thể đổi người trình bày.
+Does waiting for a second access reduce database reads?
 
-## 01. A second look at cache pollution
+Mốc thời gian dùng để tập nói, đã tính cả những chỗ dừng cho lớp đoán.
 
-**Thịnh · 0:00–0:57**
+## 1. Does waiting for a second access reduce database reads?
 
-Giả sử mình đang xem một chiếc áo trên web. Mình bấm sang trang khác một lát, rồi quay lại xem giá. Mới xem cách đây vài giây, chắc giá áo vẫn còn trong cache chứ?
+**Thịnh · 0:00–1:00**
 
-Cũng chưa chắc. Đúng lúc đó, hệ thống có thể vừa quét qua cả danh mục. Mỗi sản phẩm được đọc lên một lần rồi thôi. Nếu món nào vừa đọc lên cũng được lưu, đến lúc mình quay lại thì mấy món vừa quét có khi đã chiếm mất chỗ của chiếc áo.
+Nếu một sản phẩm chỉ có người xem đúng một lần, lưu nó vào cache có đáng không? Chắc nhiều bạn sẽ bảo là cứ lưu đi, biết đâu lát nữa có người xem lại. Mình cũng sẽ chọn như vậy, nếu trên kệ còn chỗ. Nhưng giả sử kệ đã đầy. Muốn đặt món mới lên, mình phải cất đi một chiếc áo mà từ sáng tới giờ khá nhiều người đã hỏi.
 
-Trong bài này, tụi mình gọi chiếc áo là A. Có hai cách xử lý A: lưu ngay lần đầu, hoặc đợi đến lần thứ hai có người hỏi mới lưu. Công sẽ đi thử cả hai cách với đúng chiếc áo này.
+Trang bán hàng cũng gặp một lựa chọn tương tự. Mỗi lần cache không có món khách cần, trang phải hỏi database. Lấy được dữ liệu rồi, mình có nên giữ luôn một bản cho lượt sau? Hay cứ trả cho khách trước, chờ đến khi có người hỏi lần nữa mới dành chỗ cho nó? Nhóm mình thử cả hai cách. Để mọi người dễ hình dung cái được và cái mất, mình bắt đầu bằng đúng hai chiếc áo.
 
-[Đối chiếu số liệu](https://github.com/ltchcmus/seminar-cache-pollution/blob/e351d4ad5eef3a01a591408d2f30c4bf29859e07/results/handoff/official/thinh/thinh-20261129T053133Z-655d9af6/F4_SCIENTIFIC_ANALYSIS.md)
+## 2. Will the blue shirt still be in cache?
 
-## 02. Three places a key can be
+**Thịnh · 1:00–1:58**
 
-**Công · 0:57–1:56**
+Cứ gọi chiếc áo xanh là A, chiếc còn lại là B. Cả hai đều đã có sẵn trong cache, và trên cái kệ minh họa của mình chỉ để được hai món. Bây giờ một bạn lướt sang sản phẩm X, rồi sang Y. X và Y đều mới gặp lần đầu, và từ đây đến hết ví dụ, chẳng ai xem lại chúng. Sau đó có người mở lại trang của A, rồi một người nữa mở B.
 
-Khách vừa bấm xem giá áo A. Để trả lời được, server cần biết giá của A. Nếu trong cache đã có cả mã áo lẫn thông tin sản phẩm, server lấy ra trả ngay. Đó là một lần *hit*.
+Mình dừng ở đây một chút. Nếu cứ lấy sản phẩm nào về cũng cho lên kệ, đến lúc khách hỏi A thì trên kệ đang có gì? [Dừng để lớp đoán.] Có bạn sẽ trả lời X với Y. Đúng rồi. Thế nếu mình chỉ ghi ra giấy hai cái mã X và Y, còn áo thì vẫn để nguyên? Công đi tiếp bốn lượt này giúp mình nhé.
 
-Có một chỗ dễ nhầm ở dòng giữa. Trong bảng dấu cũng có thể có chữ A, nhưng mở ra chỉ biết “à, mã này vừa có người hỏi”. Giá bao nhiêu thì bảng này chịu. Server vẫn phải xuống PostgreSQL lấy giá. Lượt đó vẫn tính là *miss*, dù đã tìm thấy mã A.
+## 3. Two-hit keeps A and B through the scan
 
-Vậy lúc xem bảng tiếp theo, mọi người cứ đếm xem có bao nhiêu lần server thực sự phải xuống database. Chỉ cần đếm đúng mấy lượt đó là hiểu sự khác nhau giữa hai cách lưu.
+**Công · 1:58–3:04**
 
-[Đối chiếu số liệu](https://github.com/ltchcmus/seminar-cache-pollution/blob/e351d4ad5eef3a01a591408d2f30c4bf29859e07/results/handoff/official/thinh/thinh-20261129T053133Z-655d9af6/F4_SCIENTIFIC_ANALYSIS.md)
+Mình đọc theo hàng đầu tiên nhé. LRU là cách chọn món bị đẩy ra khi hết chỗ: món lâu nhất chưa được hỏi sẽ ra trước. Trong bản LRU mà nhóm dùng làm mốc, một món vừa đọc từ database về sẽ được cho vào cache ngay. Vậy X vào, rồi Y vào. Đến khi khách hỏi lại A thì A đã mất chỗ. Lấy A về xong, khách hỏi B, mình lại phải đi lấy B. Bốn yêu cầu, cả bốn đều phải đọc database.
 
-## 03. When does A become a hit?
+Còn với two-hit, X và Y vẫn cần đọc để trả cho hai người khách đầu. Nhưng đọc xong, cache chỉ nhớ mã của chúng. A và B vẫn còn, nên hai người khách sau lấy được ngay. Đếm hết chuỗi thì chỉ có hai lần đọc. Ví dụ này bắt đầu khi hai áo đã có sẵn. Phần giấy ghi mã mình tạm để riêng cho dễ theo dõi, còn khi chạy thật thì từng byte ghi mã đều tính vào ngân sách.
 
-**Công · 1:56–3:04**
+## 4. A second look can cost a second read
 
-Giờ cache đang trống, ba người lần lượt bấm vào cùng chiếc áo A. Nhìn hàng LRU trước nhé. Người đầu tiên phải chờ đọc database. Đọc xong, server giữ lại thông tin áo. Hai người sau xem được ngay. Vậy cả ba người chỉ làm phát sinh một truy vấn.
+**Công · 3:04–4:11**
 
-Xuống hàng Two-hit. Người đầu tiên cũng phải chờ, nhưng sau đó cache chỉ giữ lại dấu A. Theo mọi người, người thứ hai có xem được ngay không?
+Giờ lấy cũng chiếc áo A ấy, nhưng bắt đầu từ lúc chưa ai xem. Khách mở trang một lần, đóng lại, rồi quay lại xem giá, sau đó mở thêm lần nữa để chọn cỡ. Ba lượt liền nhau, cache đang trống. Lần đầu cả hai cách đều phải hỏi database. Điểm khác nhau nằm ở lúc đã trả xong cho khách: LRU giữ luôn thông tin chiếc áo, còn two-hit chỉ giữ mã A.
 
-*[Chờ lớp trả lời rồi chỉ vào ô giữa.]*
+Sang lượt thứ hai, LRU trả lời ngay. Two-hit mở sổ thấy chữ A, biết có người vừa hỏi mẫu này, nhưng trong sổ đâu có giá hay danh sách cỡ áo. Nó vẫn phải đọc thêm lần nữa rồi mới lưu nội dung. Đến lần thứ ba thì cả hai đều phục vụ được từ cache. Giờ mình có hai dự đoán trái nhau và ví dụ nào nghe cũng hợp lý. Muốn chọn giữa chúng, mình cần xem khách thực sự quay lại theo kiểu nào. Hậu sẽ nói về dữ liệu nhóm dùng.
 
-Vẫn phải chờ. Chính lần đọc thứ hai này mới đưa thông tin áo vào cache. Người thứ ba mới được hưởng lợi. Thành ra nếu A được hỏi liên tục, Two-hit đã tốn thêm một lần đọc. Nhưng với sản phẩm X chỉ có đúng một người xem, việc giữ lại mỗi cái mã lại tiết kiệm được khá nhiều chỗ.
+## 5. How we introduced a scan
 
-[Đối chiếu số liệu](https://github.com/ltchcmus/seminar-cache-pollution/blob/e351d4ad5eef3a01a591408d2f30c4bf29859e07/results/handoff/official/thinh/thinh-20261129T053133Z-655d9af6/F4_SCIENTIFIC_ANALYSIS.md)
+**Hậu · 4:11–5:20**
 
-## 04. The price of remembering A
+Nhóm lấy thứ tự truy cập đã ẩn danh từ hai cụm cache của Twitter, ký hiệu 017 và 052. Ví dụ áo là để kể cho dễ hiểu. Trong dữ liệu gốc, tụi mình chỉ cần biết lượt nào hỏi lại cùng một mã. Giữ thứ tự đó rất quan trọng. Cũng là một trăm lượt hỏi A, nhưng dồn sát nhau hay cách nhau hàng nghìn lượt sẽ cho hai câu chuyện khác nhau.
 
-**Công · 3:04–4:08**
+Để chủ động tạo một đợt quét, nhóm chọn riêng một đoạn ở giữa. Ở mức 25%, nhóm thay một phần tư yêu cầu trong đoạn đó bằng các mã mới, mỗi mã chỉ xuất hiện đúng một lần. Đoạn trước và đoạn sau giữ nguyên giữa cặp có quét và cặp đối chứng. Hai chính sách cùng nhận một chuỗi, cùng ngân sách byte. Các yêu cầu được gửi lần lượt. Vì vậy khi tụi mình nói “quét”, mọi người cứ hiểu là đổi loại món được hỏi trong một đoạn, chứ tốc độ gửi yêu cầu không đột ngột tăng lên.
 
-Nhìn hai thanh này, mọi người sẽ thấy chúng dài bằng nhau. Đó là điều tụi mình cố tình giữ cố định. Nếu cấp thêm bộ nhớ cho Two-hit để nó ghi dấu thì sau này rất khó biết nó thắng nhờ cách lưu hay chỉ vì có nhiều chỗ hơn.
+## 6. Two ways to count a read
 
-LRU có thể dùng cả thanh để giữ các mục trong cache. Với Two-hit, phần màu cam bên phải dành cho các mã như A hay X. Riêng cấu hình chạy PostgreSQL, phần đó là khoảng 36 nghìn byte trên tổng số khoảng 360 nghìn. Tức là ngay từ đầu, Two-hit đã có ít chỗ để giữ nội dung sản phẩm hơn.
+**Hậu · 5:20–6:24**
 
-Con số này tính theo cách benchmark quy đổi mỗi mục ra byte. Nếu mở Task Manager xem RAM của cả chương trình thì đó lại là một phép đo khác. Hậu sẽ nói tiếp về cách nhóm đem hai chính sách này ra thử.
+Tụi mình cần hai kiểu thử vì mỗi kiểu trả lời được một phần. Mô phỏng cho phép đổi nhanh dung lượng, mức quét và cụm dữ liệu. Cache trượt một lượt thì mô hình ghi nhận một lần lẽ ra phải lấy dữ liệu phía sau. Tổng cộng có 360 lượt chạy. Trong số đó có cả một chính sách phụ để tham khảo, còn phần mình trình bày tập trung vào cặp LRU và two-hit.
 
-[Đối chiếu số liệu](https://github.com/ltchcmus/seminar-cache-pollution/blob/e351d4ad5eef3a01a591408d2f30c4bf29859e07/results/handoff/official/thinh/thinh-20261129T053133Z-655d9af6/F4_SCIENTIFIC_ANALYSIS.md)
+Để biết PostgreSQL thật sự nhận bao nhiêu câu SELECT, nhóm nối ứng dụng với database và phát lại yêu cầu HTTP. Ở bước này tụi mình thu hẹp về cụm 052, dung lượng 5%, so trường hợp có quét 25% với đối chứng 0%. Hai chính sách, mỗi cấu hình lặp năm lần, thành 20 lượt. Mỗi lượt phát 12.000 yêu cầu. Nhóm dùng 2.000 lượt đầu để cache có dữ liệu rồi mới bắt đầu đếm. Nếu phải đoán ngay bây giờ, mọi người nghiêng về bên nào?
 
-## 05. What does a fair scan test look like?
+## 7. Two-hit made 233 more database reads
 
-**Hậu · 4:08–5:07**
+**Thịnh · 6:24–7:25**
 
-Để xem lượt quét ảnh hưởng đến A thế nào, tụi mình cần biết nếu không quét thì chuyện gì sẽ xảy ra. Thế nên với mỗi chính sách, nhóm giữ một lần chạy đối chứng ở mức quét bằng không.
+Nếu lúc nãy bạn nghiêng về two-hit thì mình hiểu vì sao. Trong ví dụ đó, cả hai chiếc áo khách muốn xem đều còn nguyên trên kệ. Nhưng ở cụm 052, đếm hết mười nghìn yêu cầu sau khi làm nóng thì LRU gửi 7.588 câu SELECT, còn two-hit gửi 7.821. Lấy số sau trừ số trước ra 233. Với mỗi nghìn yêu cầu, database nhận thêm khoảng 23 câu, tăng hơn 3% so với LRU. Cả năm cặp chạy đều cho đúng mức chênh này.
 
-Mọi người đi từ trái sang phải trên slide nhé. Đoạn đầu để cache có thời gian tích lũy dữ liệu. Tụi mình giữ lại dữ liệu đó nhưng bỏ số lượt khởi động ra khỏi kết quả. Đến đoạn màu cam, nếu chọn mức 25%, cứ tính trên cả đoạn thì một phần tư số yêu cầu được thay bằng các mã chỉ xuất hiện đúng một lần. Sang đoạn cuối, hai bên lại nhận đúng cùng một chuỗi truy cập.
+Chỗ này mình nói kỹ một chút về chữ “đọc”. Nhóm có thể đếm xem bao nhiêu câu SELECT đã tới PostgreSQL. Từ số đếm đó, mình chưa thể bảo bản thân một câu SQL chạy nhanh hơn hay chậm đi. Khách phải đợi bao lâu còn là một phép đo khác, lát nữa Công sẽ nói. Còn ngay bây giờ có một câu hỏi khá hay: có phải đợt quét đã làm two-hit thua mất 233 lượt không?
 
-Số yêu cầu không tăng lên khi quét. Khách nào đến trước vẫn được phục vụ trước, từng người một. Thành ra bài này đo được tác động của việc quét nhiều khóa lạ. Còn lúc cả trăm khách cùng ập vào web thì tụi mình chưa thử.
+## 8. The scan narrowed an existing gap
 
-[Đối chiếu số liệu](https://github.com/ltchcmus/seminar-cache-pollution/blob/e351d4ad5eef3a01a591408d2f30c4bf29859e07/results/handoff/official/thinh/thinh-20261129T053133Z-655d9af6/F3_EXECUTION_REPORT.md)
+**Thịnh · 7:25–8:28**
 
-## 06. Two views of the same policy
+Muốn trả lời câu đó, mình phải nhìn cả cột không quét. Khi chưa thay yêu cầu nào, cứ mỗi nghìn lượt, LRU đọc 738 lần, còn two-hit đã đọc hơn 768 lần. Tức là trước khi thêm đợt quét vào thí nghiệm, giữa hai cách đã có khoảng cách hơn 30 lần đọc. Bây giờ mới so từng cách với chính nó. Thêm quét thì LRU tăng 20,8, còn two-hit tăng 14 lần đọc trên một nghìn yêu cầu.
 
-**Hậu · 5:07–6:15**
+Nếu mục tiêu là xem ai bị đợt quét tác động mạnh hơn, LRU tăng nhiều hơn thật. Nếu mình là người phụ trách database và cần biết cuối buổi bên nào gửi đến ít việc hơn, câu trả lời vẫn là LRU. Hai kết luận đi cùng nhau được, vì điểm xuất phát của hai bên khác nhau. Để xem phần chênh cuối cùng xuất hiện ở đoạn nào, mình tách mười nghìn yêu cầu ra theo đúng thứ tự chạy.
 
-Ở cột bên trái, tụi mình phát lại dữ liệu truy cập của hai cụm cache Twitter, gọi tắt là cụm 017 và cụm 052. Mô phỏng khá tiện: mình có thể đổi dung lượng, đổi mức quét, rồi đếm bao nhiêu lần phải tìm dữ liệu ở phía sau cache. Nhóm thử cả LFU ở phần này để có thêm mốc so sánh.
+## 9. Most extra reads came after the scan
 
-Cột bên phải nhỏ hơn nhưng mỗi yêu cầu đi hết một vòng thật: từ client, qua dịch vụ HTTP, rồi xuống PostgreSQL nếu cache miss. Nhờ vậy nhóm mới có số lệnh SELECT thực tế và thời gian khách phải chờ. Phần này dùng cụm 052 ở dung lượng 5%, chạy cả trường hợp không thêm quét và trường hợp quét 25%.
+**Thịnh · 8:28–9:36**
 
-Mỗi cấu hình đều lặp năm lần. Hai cột cộng lại là 380 lượt chạy. Lát nữa khi xem biểu đồ, nhớ nhìn tên cột: một bên là số đọc mô phỏng, một bên là truy vấn đã chạy trên database.
+Ở trang này mình đổi về số câu SELECT đếm được trong từng đoạn. Mọi người nhìn dấu trước mỗi số nhé. Dấu trừ nghĩa là two-hit đọc ít hơn LRU. Trong đoạn trước khi quét, hai bên gần như ngang nhau, two-hit ít hơn bốn. Vào đúng lúc hàng loạt khóa mới xuất hiện, two-hit lại nhiều hơn mười một. Phần dễ bỏ qua là lúc đợt quét đã kết thúc: ở đó two-hit đọc nhiều hơn tới 226 câu. Cộng cả ba số lại vừa đúng 233.
 
-[Đối chiếu số liệu](https://github.com/ltchcmus/seminar-cache-pollution/blob/e351d4ad5eef3a01a591408d2f30c4bf29859e07/results/handoff/official/thinh/thinh-20261129T053133Z-655d9af6/F3_OFFICIAL_VERIFICATION_REPORT.md)
+Có khi nhìn hàng cuối mình sẽ nghĩ phần quét đã gây ra hết 226 câu ấy. Nhưng đây là so hai chính sách trong cùng lượt có quét. Cả trên chuỗi đối chứng, hai cache cũng có thể giữ những món khác nhau. Bảng này giúp mình tìm đúng đoạn để xem tiếp. Muốn quy từng lượt đọc cho việc chờ lần hai, cho thiếu chỗ, hay cho một chiếc áo cụ thể, mình còn phải làm thêm phép thử tách riêng những yếu tố đó.
 
-## 07. How we measured recovery
+## 10. More familiar keys survived
 
-**Hậu · 6:15–7:23**
+**Thịnh · 9:36–10:45**
 
-Quét xong chưa chắc cache đã hoạt động như cũ. Vậy phải đợi đến lúc nào mới gọi là “hồi phục”? Nhóm lấy chính lần chạy không thêm quét làm mốc. Ví dụ đang xét LRU, mình so LRU sau quét với LRU ở đúng đoạn tương ứng của lần đối chứng.
+Nhớ lại dự đoán ban đầu của nhóm: bỏ qua các món chỉ ghé một lần có thể giữ được đồ quen. Nhóm kiểm tra chuyện này bằng cách ghi lại những khóa hay được hỏi và đang có sẵn trong từng cache ngay trước đợt quét. Khi hết quét, mình quay lại đếm xem trong danh sách ban đầu còn bao nhiêu khóa ở đó. Với LRU, còn sáu trong số mười một. Với two-hit, còn mười một trong số mười ba.
 
-Ở PostgreSQL, nhóm cứ gom 200 yêu cầu thành một cửa sổ. Muốn đánh dấu “đạt”, tỷ lệ hit của cửa sổ đó phải bằng ít nhất 95% mức đối chứng. Mình còn đòi hỏi ba cửa sổ đạt liên tiếp, để một đoạn tình cờ chạy tốt không làm mình kết luận quá sớm.
+Có một chi tiết nhỏ nhưng nếu bỏ qua thì rất dễ kể sai. Hai mẫu số là mười một và mười ba. Hai bên đã có danh sách ban đầu riêng, vì ngay từ trước lúc quét, chúng đã chọn lưu khác nhau rồi. Dù vậy, xét theo phần danh sách mỗi bên giữ lại được, two-hit rõ ràng làm được việc mà nhóm trông đợi. Cái thú vị là một bức ảnh chụp chiếc kệ đúng lúc hết quét chưa nói được chuyện gì xảy ra khi những khách tiếp theo bước vào.
 
-*[Chỉ hàng Yes, No, Yes, Yes, Yes.]* Với hàng này, mọi người sẽ dừng ở ô nào? Ô thứ hai hụt nên phải đếm lại. Đến hết ô thứ năm mới đủ ba lần liên tiếp. Năm lần hai trăm là một nghìn yêu cầu sau quét. Đây là cách đọc ví dụ; lát nữa Thịnh sẽ đưa số đo thật.
+## 11. LRU recovered 400 requests sooner
 
-[Đối chiếu số liệu](https://github.com/ltchcmus/seminar-cache-pollution/blob/e351d4ad5eef3a01a591408d2f30c4bf29859e07/results/handoff/official/thinh/thinh-20261129T053133Z-655d9af6/F4_SCIENTIFIC_ANALYSIS.md)
+**Thịnh · 10:45–11:52**
 
-## 08. Which policy will read less?
+Giả sử mình quay lại cửa hàng sau một đợt đông khách và thấy áo quen vẫn còn khá nhiều. Mình sẽ dễ nghĩ là xong rồi, cửa hàng phục vụ lại như cũ được rồi. Nhưng nếu khách kế tiếp cứ hỏi đúng những cỡ áo đang thiếu, nhân viên vẫn phải chạy xuống kho. Bởi vậy nhóm đo thêm quá trình sau đợt quét, bằng những lượt truy cập thật sự xảy ra tiếp theo.
 
-**Thịnh · 7:23–8:15**
+Cứ mỗi 200 yêu cầu, nhóm tính lại tỷ lệ lấy được dữ liệu từ cache, rồi so với đoạn tương ứng trong lượt đối chứng của chính sách đó. Phải đạt ít nhất 95% mức đối chứng trong ba đoạn liền nhau thì mới ghi nhận là đã phục hồi. LRU đạt ở lượt thứ 800 sau quét. Two-hit cần đến lượt thứ 1.200. Cả hai đều phục hồi ở cả năm lần lặp. Phần chênh 400 ở đây tính bằng số yêu cầu, nên khi nói mình tránh đổi nó thành số giây khách phải chờ.
 
-Giờ mọi người đã biết luật chơi. Giả sử mình phụ trách trang bán áo lúc nãy, và điều mình quan tâm nhất là database phải làm bao nhiêu việc. Với cụm 052, khi một phần tư lượt truy cập trong pha quét chỉ hỏi những món dùng đúng một lần, mọi người sẽ chọn bên nào?
+## 12. The result flipped on the other trace
 
-*[Cho lớp chọn LRU hoặc Two-hit. Nếu có thời gian, mời một bạn nói lý do.]*
+**Công · 11:52–12:56**
 
-Chọn Two-hit thì mình đang trông chờ nó giữ được A khi X, Y, Z đi qua. Chọn LRU thì mình đang đặt cược rằng lần đọc thêm để đưa A vào cache sẽ khá đắt. Giờ mình xem hai lựa chọn đó chênh nhau bao nhiêu truy vấn nhé.
+Vậy có nên kết luận rằng two-hit không đáng dùng không? Mình thử giữ nguyên hai nút chỉnh dễ thấy nhất, dung lượng 5% và mức quét 25%, rồi chỉ sang hai dòng mô phỏng trên màn hình. Với cụm 017, dùng two-hit bớt hơn 77 lần phải lấy dữ liệu phía sau trên mỗi nghìn yêu cầu. Sang cụm 052 thì dấu đổi chiều: two-hit thêm hơn 56 lần. Nếu xem đủ ba mức dung lượng và bốn mức quét, cả mười hai ô của 017 đều có lợi cho two-hit, còn mười hai ô của 052 đều có lợi cho LRU.
 
-[Đối chiếu số liệu](https://github.com/ltchcmus/seminar-cache-pollution/blob/e351d4ad5eef3a01a591408d2f30c4bf29859e07/results/handoff/official/thinh/thinh-20261129T053133Z-655d9af6/PRESENTATION_NUMBERS.md)
+Ở đây con số 56 khác với 23 mình vừa thấy trên PostgreSQL. Mô phỏng dùng đoạn dữ liệu dài hơn, ngân sách byte tuyệt đối cũng khác và số đọc là số mô hình tính ra. Hai phép thử cùng chỉ một chiều ở cụm 052. Với 017, lời hứa hẹn của mô phỏng đáng kiểm tra tiếp trên database thật.
 
-## 09. Two-hit made more database reads
+## 13. HTTP latency varied across runs
 
-**Thịnh · 8:15–9:25**
+**Công · 12:56–14:00**
 
-Ở cặp cột bên phải, cứ một nghìn yêu cầu thì LRU cần khoảng 759 lượt đọc, còn Two-hit cần khoảng 782. Tính theo số chưa làm tròn, Two-hit nhiều hơn 23,3 lượt, tức khoảng 3,07%. Cả năm lần chạy đều lặp lại đúng số đếm này.
+Tới đây mình mới quay lại chuyện người dùng có cảm thấy web nhanh hơn hay không. Nhóm bấm giờ từ phía gửi HTTP. p95 là mốc mà khoảng 95 trong 100 yêu cầu thành công có thời gian phản hồi bằng hoặc thấp hơn nó. Mình đo riêng từng lượt chạy rồi so hai chính sách trong từng cặp. Cách đó giữ được chuyện có một lượt máy chạy thoáng, lượt khác máy lại bận hơn đôi chút.
 
-Có một chi tiết ở cặp bên trái mình thấy hay hơn. Ngay cả khi chưa thêm quét, Two-hit đã cao hơn LRU 30,1 lượt đọc trên một nghìn. Khi thêm quét thì khoảng cách còn 23,3. Vậy nếu hỏi “ai bị ảnh hưởng ít hơn khi thêm quét?”, câu trả lời là Two-hit. Còn nếu mình là người vận hành database và hỏi “cuối cùng ai gửi xuống ít truy vấn hơn?”, lần này LRU vẫn thắng.
+Mọi người nhìn lượt đầu với lượt thứ ba nhé. Hai cột nằm hẳn về hai phía của vạch số không. Có cặp two-hit nhanh hơn khoảng 0,18 mili giây. Cũng có cặp nó chậm hơn khoảng 0,42 mili giây. Chênh ở giữa năm cặp sát số không. Vậy nên nhóm có thể nói chắc bên nào gửi nhiều SELECT hơn trong phép thử này, còn nếu phải hứa với người dùng rằng đổi chính sách thì trang sẽ nhanh lên, năm lần đo này chưa đủ để mình hứa điều đó.
 
-Hai câu hỏi nghe gần giống nhau, nhưng nhìn vào biểu đồ thì một câu so hai cột cùng màu, còn câu kia so hai cột đứng cạnh nhau.
+## 14. Remembering keys takes space
 
-[Đối chiếu số liệu](https://github.com/ltchcmus/seminar-cache-pollution/blob/e351d4ad5eef3a01a591408d2f30c4bf29859e07/results/handoff/official/thinh/thinh-20261129T053133Z-655d9af6/PRESENTATION_NUMBERS.md)
+**Công · 14:00–15:08**
 
-## 10. Most of the gap came after the scan
+Hồi nãy trên cái kệ chỉ có hai món, tụi mình đã tạm cho two-hit một mẩu giấy để ghi mã. Giờ mình tính tiền mẩu giấy ấy. Tổng ngân sách của mỗi bên trong cấu hình database là 360.473 byte. LRU có thể dùng phần ngân sách đó cho các mục đang lưu. Với two-hit, nhóm dành khoảng một phần mười cho các dấu ghi rằng một mã vừa được hỏi. Chỉ cần giữ mã, mỗi dấu nhẹ hơn một sản phẩm đầy đủ, nhưng cộng nhiều dấu lại vẫn chiếm chỗ.
 
-**Thịnh · 9:25–10:34**
+Ở cuối lượt chạy, phần mục đang lưu của LRU chiếm 359.538 byte. Với two-hit, phần ấy còn 323.487 byte và bảng dấu dùng thêm 36.009 byte. Đó là một lý do tụi mình giữ tổng byte bằng nhau từ đầu. Nếu tặng riêng một bảng dấu ở ngoài ngân sách, câu hỏi thành ra khác. Các số trên là cách nhóm tính dung lượng trong cache, còn lượng RAM hệ điều hành cấp cho cả chương trình là phép đo khác.
 
-Bây giờ mình thử tìm xem 233 truy vấn dư ra trong một lượt chạy nằm ở đâu. Mẫu số ở slide này là mười nghìn yêu cầu sau khởi động, nên 233 ở đây chính là 23,3 trên một nghìn ở slide vừa rồi.
+## 15. One run, two counting boundaries
 
-*[Chỉ cột cuối từ trên xuống.]* Trước lúc quét, Two-hit còn ít hơn bốn truy vấn. Ngay trong lúc quét, nó chỉ nhiều hơn mười một. Chỗ chênh hẳn lên lại là dòng sau quét: thêm 226 truy vấn. Cộng cả ba dòng mới ra 233.
+**Hậu · 15:08–16:15**
 
-Mình nhấn vào dòng đó vì rất dễ đoán rằng database bận nhất vì mấy món X, Y, Z đang được quét. Nhưng phần lớn khoảng cách giữa hai chính sách lộ ra lúc lượt quét đã xong và khách quay lại xem hàng. Bảng cho mình biết chênh lệch xuất hiện ở đoạn nào. Muốn biết bao nhiêu là do bảng dấu chiếm chỗ thì cần một phép thử khác.
+Hậu mở một chi tiết cho ai muốn lần ngược từ kết quả về nhật ký. Ở lượt two-hit cuối cùng của cụm 052, log ghi 9.452 lần trượt trên 12.000 yêu cầu. Nhưng quay lại trang kết quả mình vừa xem thì tử số là 7.821, mẫu số là 10.000. Nếu hai bạn trong nhóm lấy số từ hai chỗ đó rồi so thẳng với nhau, nhìn qua tưởng như lệch cả nghìn truy vấn. Lý do nằm ở hai nghìn yêu cầu đầu dùng làm nóng. Trừ phần này đi là so được cùng đoạn.
 
-[Đối chiếu số liệu](https://github.com/ltchcmus/seminar-cache-pollution/blob/e351d4ad5eef3a01a591408d2f30c4bf29859e07/results/handoff/official/thinh/thinh-20261129T053133Z-655d9af6/F4_SCIENTIFIC_ANALYSIS.md)
+Ngoài việc kiểm tra lại ranh giới thời gian, nhóm còn chạy lại bộ thí nghiệm trên máy thứ hai. Hai bên khớp ở các quyết định trúng hay trượt cache, số lần đọc và mốc phục hồi. Còn số mili giây thì phụ thuộc máy, vì vậy nhóm giữ riêng các lần đo độ trễ. Trong phần ghi chú có đường dẫn tới đúng nhật ký và bảng đối chiếu để mọi người mở lại.
 
-## 11. The read effect flips between traces
+## 16. For cluster052, we would keep LRU
 
-**Thịnh · 10:34–11:49**
+**Thịnh · 16:15–17:30**
 
-Hai bảng này nhìn nhiều số, mình chỉ xin mọi người nhìn một ô ở mỗi bên trước. Hàng 5%, cột quét 25%. Ở cụm 017, Two-hit bớt được khoảng 77 lượt đọc trên mỗi nghìn yêu cầu. Sang đúng vị trí đó ở cụm 052, nó lại tốn thêm khoảng 56 lượt. Cùng dung lượng, cùng mức quét, chỉ đổi chuỗi truy cập mà kết quả đã ngược hẳn.
+Quay lại lúc mình đứng trước chiếc kệ. Với chuỗi X, Y, rồi A, B, chờ đến lần xem thứ hai giúp mình giữ đúng hai chiếc áo khách sắp hỏi. Còn nếu nhiều khách ghé lại một món mới chỉ để xem lần thứ hai, việc chờ đấy có thể buộc mình xuống kho thêm lần nữa. Trước khi đo, cả hai chuyện đều có lý. Sau khi đo trên cụm 052, mình có một lựa chọn cụ thể: nếu mục tiêu là giảm truy vấn vào PostgreSQL ở cấu hình này, tụi mình giữ LRU. Nó đọc ít hơn và cũng quay lại mức phục vụ cũ sớm hơn.
 
-Giờ nhìn rộng ra cả bảng. Màu xanh và dấu âm có nghĩa là Two-hit đọc ít hơn. Cả mười hai ô bên trái đều như vậy. Bên phải, cả mười hai ô đều mang dấu cộng. Ở cụm 052, tăng mức quét có thể làm khoảng cách hẹp lại, nhưng trong các cấu hình nhóm thử, nó chưa đảo chiều.
+Với cụm 017, mình sẽ dành lần thử database tiếp theo cho two-hit, vì kết quả mô phỏng ở cụm đó đều nghiêng về nó. Nếu một hôm phải chọn chính sách cho một cửa hàng khác, thứ mình muốn xin đầu tiên là lịch sử khách đã xem hàng như thế nào. Có chuỗi truy cập đó rồi, mình mới trả lời được có đáng chờ lần xem thứ hai hay không. Cảm ơn thầy cô và các bạn đã lắng nghe.
 
-Đây đều là số mô phỏng. Nếu một dịch vụ của mình có chuỗi truy cập giống cụm 017, bảng bên trái là lý do tốt để thử Two-hit trên database thật. Chừng đó chưa đủ để hứa với người dùng rằng trang sẽ tải nhanh hơn.
+## Tài liệu đối chiếu
 
-[Đối chiếu số liệu](https://github.com/ltchcmus/seminar-cache-pollution/blob/e351d4ad5eef3a01a591408d2f30c4bf29859e07/results/handoff/official/thinh/thinh-20261129T053133Z-655d9af6/PRESENTATION_NUMBERS.md)
-
-## 12. Hot keys survived. Recovery took longer.
-
-**Thịnh · 11:49–13:04**
-
-Có bạn có thể hỏi: “Nếu Two-hit đọc nhiều hơn, vậy nó có giữ được món nào đáng giữ không?” Có. Nhìn bên trái: trước khi quét, trong cache của LRU có 11 khóa thuộc nhóm được hỏi nhiều. Quét xong còn 6. Bên Two-hit, trước đó có 13 và giữ được 11. Thành ra hai tỷ lệ 54,55% và 84,62% dùng hai mẫu số khác nhau.
-
-Còn bên phải là chuyện xảy ra sau đó. Nhớ quy tắc ba cửa sổ lúc nãy nhé. LRU đạt ngưỡng ở yêu cầu thứ 800 sau quét. Two-hit phải đến yêu cầu thứ 1.200, tức lâu hơn 400 yêu cầu. Cả năm lần chạy đều đạt ngưỡng.
-
-Một bên là mình mở cache ra xem ngay lúc vừa quét xong: còn những sản phẩm nào? Bên kia là để khách tiếp tục vào xem: mất bao lâu tỷ lệ hit mới về gần mức cũ? Giữ được chiếc áo A rõ ràng có ích cho người hỏi A. Những khách hỏi các món khác vẫn quyết định lúc nào cache phục hồi.
-
-[Đối chiếu số liệu](https://github.com/ltchcmus/seminar-cache-pollution/blob/e351d4ad5eef3a01a591408d2f30c4bf29859e07/results/handoff/official/thinh/thinh-20261129T053133Z-655d9af6/F4_SCIENTIFIC_ANALYSIS.md)
-
-## 13. What did the policy cost?
-
-**Công · 13:04–14:14**
-
-Đến đây mình biết database nhận thêm truy vấn. Còn người dùng có phải chờ lâu hơn rõ rệt không? Nhóm nhìn vào p95, tức mốc mà 95% yêu cầu thành công mất chừng đó thời gian hoặc ít hơn.
-
-Cách đọc dòng đầu là lấy p95 của Two-hit trừ p95 của LRU trong từng cặp chạy, rồi mới lấy trung vị. Kết quả sát số không. Có cặp Two-hit nhanh hơn khoảng 0,18 mili giây, cũng có cặp chậm hơn khoảng 0,42 mili giây. Với năm cặp như vậy, mình chưa thấy lý do để hứa rằng đổi chính sách sẽ cải thiện độ trễ. Thông lượng cũng dao động theo cả hai chiều.
-
-Hai dòng dưới quay lại chuyện bộ nhớ. Lúc kết thúc, LRU giữ gần 360 nghìn byte dữ liệu và chi phí đi kèm các mục đang lưu. Two-hit giữ khoảng 323 nghìn byte ở phần này, thêm khoảng 36 nghìn byte cho dấu khóa. Phần màu cam mình thấy hồi đầu chính là chỗ đó.
-
-[Đối chiếu số liệu](https://github.com/ltchcmus/seminar-cache-pollution/blob/e351d4ad5eef3a01a591408d2f30c4bf29859e07/results/handoff/official/thinh/thinh-20261129T053133Z-655d9af6/PRESENTATION_NUMBERS.md)
-
-## 14. What reproduced on the second machine?
-
-**Hậu · 14:14–15:16**
-
-Phần này mình chạy lại trên máy khác với máy của Thịnh. Điều mình muốn kiểm tra trước tiên là cùng một request, cùng trạng thái ban đầu, hai máy có quyết định giống nhau không. Muốn so thì phải ghép đúng trace, đúng chính sách, đúng dung lượng, mức quét và lần lặp. Ghép xong, cả 21,84 triệu quyết định hit hay miss đều khớp. Số lượt đọc và kết quả phục hồi cũng khớp theo.
-
-Nhưng thời gian chờ thì khác. Lấy đúng LRU ở mức quét 25% làm ví dụ: p95 trên máy Thịnh khoảng 6,96 mili giây, còn trên máy mình khoảng 4,35. Hai máy xử lý cùng chuỗi request và phát sinh cùng số truy vấn; tốc độ xử lý mỗi lượt vẫn có thể khác. Vì vậy nhóm để riêng năm lần chạy của từng máy. Từ hai bộ số liệu này, mình chưa chỉ ra được riêng CPU, nguồn điện hay cách hệ điều hành chia thời gian đã góp bao nhiêu vào chênh lệch.
-
-[Đối chiếu số liệu](https://github.com/ltchcmus/seminar-cache-pollution/blob/e351d4ad5eef3a01a591408d2f30c4bf29859e07/results/handoff/official/thinh/thinh-20261129T053133Z-655d9af6/CROSS_MACHINE_COMPARISON.md)
-
-## 15. Demo: read the final run receipt
-
-**Hậu · 15:16–16:52**
-
-Mọi người thử kiểm tra cùng mình một con số nhé. Trên slide có 9.452 lần miss, trong khi bảng kết quả lại ghi 7.821 lượt SELECT. Cả hai đều nói về lần chạy cuối của Two-hit. Vậy hơn một nghìn lượt chênh đi đâu?
-
-*[Mở “Open execution log”, tìm dòng có “cluster052-db-c05-s25/lru_twohit/run_5”. Cho lớp khoảng 15 giây đọc hai trường requests và misses.]*
-
-Ở đây có 12.000 yêu cầu. Nhật ký ghi từ yêu cầu đầu tiên, kể cả lúc làm nóng cache. Còn kết quả công bố bắt đầu sau 2.000 yêu cầu khởi động. Nhóm giữ lại những gì cache đã học được trong đoạn đó, nhưng bắt đầu đếm số liệu chính từ đoạn tiếp theo.
-
-*[Mở “Open measured result”, tìm OBS00130 và OBS00131.]*
-
-Phần được tính có 7.821 lượt SELECT cho 10.000 yêu cầu. Chia cả hai cho mười, mình ra 782,1 trên một nghìn. Nếu ai muốn kiểm tra lại biểu đồ của nhóm, có thể lần theo đúng hai chỗ này. Nếu mạng chậm, mình vẫn làm được phép tính ngay ở dòng cuối trên slide.
-
-[Đối chiếu số liệu](https://github.com/ltchcmus/seminar-cache-pollution/blob/e351d4ad5eef3a01a591408d2f30c4bf29859e07/results/handoff/official/thinh/thinh-20261129T053133Z-655d9af6/execution.txt)
-
-## 16. Which policy would we deploy?
-
-**Thịnh · 16:52–17:53**
-
-Quay lại chiếc áo đầu bài: nếu chỉ hỏi “quét xong còn giữ được A không?”, mình dễ nghiêng về Two-hit. Nhưng nếu phải trả chi phí cho mọi truy vấn xuống database trong cấu hình PostgreSQL vừa xem, nhóm mình chọn LRU. Nó cần ít lượt đọc hơn ở cả hai mức quét, và ở mức 25% nó cũng phục hồi sớm hơn.
-
-Còn bảng xanh của cụm 017 là lý do mình không chọn LRU cho mọi dịch vụ. Nếu đem bài này áp dụng vào một website khác, việc đầu tiên mình làm là lấy một đoạn lịch sử truy cập tiêu biểu của chính website đó. Sau đó mới so hai chính sách với cùng dung lượng và đếm thứ mình thực sự cần giảm.
-
-Có một phần trong câu hỏi ban đầu nhóm vẫn muốn thử tiếp: khi nhiều khách cùng vào một lúc, chênh lệch độ trễ có còn nhỏ như vậy không? Phép đo hôm nay là tuần tự, nên nhóm xin dừng kết luận ở đó. Cảm ơn thầy và các bạn.
-
-[Đối chiếu số liệu](https://github.com/ltchcmus/seminar-cache-pollution/blob/e351d4ad5eef3a01a591408d2f30c4bf29859e07/results/handoff/official/thinh/thinh-20261129T053133Z-655d9af6/OFFICIAL_RESULTS_INDEX.md)
+- [OFFICIAL_RESULTS_INDEX.md](https://github.com/ltchcmus/seminar-cache-pollution/blob/e351d4ad5eef3a01a591408d2f30c4bf29859e07/results/handoff/official/thinh/thinh-20261129T053133Z-655d9af6/OFFICIAL_RESULTS_INDEX.md)
+- [F4_SCIENTIFIC_ANALYSIS.md](https://github.com/ltchcmus/seminar-cache-pollution/blob/e351d4ad5eef3a01a591408d2f30c4bf29859e07/results/handoff/official/thinh/thinh-20261129T053133Z-655d9af6/F4_SCIENTIFIC_ANALYSIS.md)
+- [F3_EXECUTION_REPORT.md](https://github.com/ltchcmus/seminar-cache-pollution/blob/e351d4ad5eef3a01a591408d2f30c4bf29859e07/results/handoff/official/thinh/thinh-20261129T053133Z-655d9af6/F3_EXECUTION_REPORT.md)
+- [Dữ liệu Twitter (OSDI 2020)](https://www.usenix.org/conference/osdi20/presentation/yang)
+- [PRESENTATION_NUMBERS.md](https://github.com/ltchcmus/seminar-cache-pollution/blob/e351d4ad5eef3a01a591408d2f30c4bf29859e07/results/handoff/official/thinh/thinh-20261129T053133Z-655d9af6/PRESENTATION_NUMBERS.md)
+- [paired_comparisons.csv](https://github.com/ltchcmus/seminar-cache-pollution/blob/e351d4ad5eef3a01a591408d2f30c4bf29859e07/results/official/thinh/thinh-20261129T053133Z-655d9af6/evaluation/paired_comparisons.csv)
+- [execution.txt](https://github.com/ltchcmus/seminar-cache-pollution/blob/e351d4ad5eef3a01a591408d2f30c4bf29859e07/results/handoff/official/thinh/thinh-20261129T053133Z-655d9af6/execution.txt)
+- [CROSS_MACHINE_COMPARISON.md](https://github.com/ltchcmus/seminar-cache-pollution/blob/e351d4ad5eef3a01a591408d2f30c4bf29859e07/results/handoff/official/thinh/thinh-20261129T053133Z-655d9af6/CROSS_MACHINE_COMPARISON.md)
+- [RECOMMENDATIONS_AND_LIMITATIONS.md](https://github.com/ltchcmus/seminar-cache-pollution/blob/e351d4ad5eef3a01a591408d2f30c4bf29859e07/results/handoff/official/thinh/thinh-20261129T053133Z-655d9af6/RECOMMENDATIONS_AND_LIMITATIONS.md)
