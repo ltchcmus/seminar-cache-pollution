@@ -1,16 +1,16 @@
 https://github.com/ltchcmus/seminar-cache-pollution
 
-# Cache Pollution: Can Caching More Make Your Database Slower?
+# Cache Pollution: Does Waiting for a Second Access Reduce Database Reads?
 
 ## Abstract
 
-We tested bounded Two-hit admission against admit-all LRU at equal total logical capacity. On the canonical PostgreSQL workload at 25% scan replacement, Two-hit raised SELECT attempts by 3.07% and took 400 more post-scan requests to recover. It retained a larger share of its pre-cached hot keys, while the paired HTTP p95 differences spanned zero. Simulation favored Two-hit on one Twitter trace and LRU on the other. [Official results and claim index][claims]
+On the tested PostgreSQL trace, waiting for a second access increased database reads. With a 25% scan and the same cache budget, admit-all LRU issued 7,588 SELECTs per 10,000 measured requests. Two-hit issued 7,821. It kept more of its starting hot keys but needed 400 more requests to recover. On a second trace, simulation favored Two-hit. [Official results and claim index][claims]
 
 ## Question and related work
 
-> Under scan-heavy and bursty workloads derived from real production cache traces, how much can frequency-aware cache admission reduce database requests and cache recovery time compared with admit-all LRU, and what latency and memory overhead does it introduce?
+> At a fixed cache size, how does two-hit admission change database reads and post-scan recovery compared with admit-all LRU?
 
-A scan can fill an admit-all cache with objects that are touched once, displacing entries that would otherwise hit. [Yang, Yue and Rashmi][twitter-paper] describe diverse access patterns across Twitter’s production caches. [TinyLFU][tinylfu] uses estimated recent frequency to decide admission. [S3-FIFO][s3fifo] uses a small FIFO queue to filter low-reuse objects. Our change applies a simpler rule based on a second miss.
+Consider a full two-slot cache holding A and B. For requests X, Y, A, B, where X and Y occur only once, admit-all LRU misses four times. Two-hit can leave A and B resident and miss twice. Starting empty with A, A, A reverses the advantage: LRU reads once and Two-hit twice. These examples motivate the experiment. The benchmark charges key markers to the same total budget. [Yang, Yue and Rashmi][twitter-paper] describe diverse access patterns across Twitter’s production caches. [TinyLFU][tinylfu] uses estimated recent frequency to decide admission. [S3-FIFO][s3fifo] uses a small FIFO queue to filter low-reuse objects. Our change applies a simpler rule based on a second miss.
 
 ## Method
 
@@ -33,7 +33,7 @@ A scan can fill an admit-all cache with objects that are touched once, displacin
 | Recovery, post-scan requests | 0% | 600 | 600 | OBS00034, OBS00075 |
 | Recovery, post-scan requests | 25% | 800 | 1,200 | OBS00116, OBS00157 |
 
-Two-hit’s paired read penalty narrowed from **+30.1** to **+23.3 SELECTs per 1,000** as scan replacement rose. The 25% penalty was **+3.07%** and identical across repeats. Retention counts each policy’s own pre-cached hot subset. Both policies recovered in all five repeats at 25% scan. The paired p95 median was **−0.0025 ms**, with an observed range of **−0.1776 to +0.4186 ms** and IQR of **0.0695 ms**. The repeats give mixed evidence for a latency advantage. Two-hit reserved **36,047 of 360,473 logical bytes** for markers and ended with 323,487 resident bytes versus 359,538 for LRU. [Paired results, memory and recovery][analysis] · [Claims OBS03145, OBS03309, OBS03311, OBS03377, OBS00161, OBS00120][claims]
+Two-hit’s paired read penalty narrowed from **+30.1** to **+23.3 SELECTs per 1,000** as scan replacement rose. The 25% penalty was **+3.07%** and identical across repeats. Of the 233 extra SELECTs per 10,000 requests, the before-, during- and after-scan differences were −4, +11 and +226. This locates the gap without isolating its cause. LRU retained 6 of its 11 pre-cached hot keys and Two-hit retained 11 of its 13. Both policies recovered in all five repeats at 25% scan. The paired p95 median was **−0.0025 ms**, with an observed range of **−0.1776 to +0.4186 ms** and IQR of **0.0695 ms**. The repeats give mixed evidence for a latency advantage. Two-hit reserved **36,047 of 360,473 logical bytes** for markers and ended with 323,487 resident bytes versus 359,538 for LRU. [Paired results, memory and recovery][analysis] · [Claims OBS03145, OBS03309, OBS03311, OBS03377, OBS00161, OBS00120][claims]
 
 **Simulation.** The intervals below span the four scan levels at each capacity. Each cell in the full matrix has five repeats with zero spread. The values are Two-hit minus LRU modeled reads per 1,000 requests.
 
@@ -42,7 +42,7 @@ Two-hit’s paired read penalty narrowed from **+30.1** to **+23.3 SELECTs per 1
 | cluster017 | −97.38 to −93.90 | −77.28 to −72.98 | −72.10 to −61.50 |
 | cluster052 | +14.46 to +22.96 | +49.36 to +67.62 | +55.66 to +75.20 |
 
-Larger budgets reduced modeled reads at fixed trace and scan for all three simulated policies. Two-hit lowered reads in every cluster017 condition and raised them in every cluster052 condition. Its simulated recovery matched LRU in 15 of 24 conditions and was earlier by 1,000 or 2,000 post-scan requests in the other nine. [Full simulation results and claim IDs][analysis] · [Paired read matrix][numbers]
+Larger budgets reduced modeled reads at fixed trace and scan for all three simulated policies. At 5% capacity and 25% scan, Two-hit changed modeled reads per 1,000 by −77.28 on cluster017 and +56.24 on cluster052. The direction held in all 12 configurations per trace. Its simulated recovery matched LRU in 15 of 24 conditions and was earlier by 1,000 or 2,000 post-scan requests in the other nine. [Full simulation results and claim IDs][analysis] · [Paired read matrix][numbers]
 
 ## Recommendation and limits
 
@@ -56,7 +56,7 @@ Follow the [README setup][readme] for the pinned Python and Docker prerequisites
 .\reproduce.ps1 -ConfirmOfficial
 ```
 
-The launcher resolves `seminar-v1.0.0` at `229d327f4a4653891805eb81c3e95fc902a2afc4`. The [canonical results][raw] include raw requests, run receipts and derived metrics. Both bundles passed [official verification][verification]. The [independent comparison][replication] matched all 21,840,000 cache decisions across the two hosts. Timing summaries remain per-host.
+The launcher resolves `seminar-v1.0.0` at `229d327f4a4653891805eb81c3e95fc902a2afc4`. The [canonical results][raw] include raw requests, run receipts and derived metrics. Both bundles passed [official verification][verification]. The [independent comparison][replication] matched all 21,840,000 cache decisions across the two hosts. Timing summaries remain per-host. The [independent data folder][drive] and [recorded seminar][talk] accompany the results.
 
 Primary sources consulted on **29 November 2026**. Yang, Yue and Rashmi, [Twitter cache workload study][twitter-paper], OSDI 2020. Twitter, [production cache traces][twitter-data], CC BY 4.0. Einziger, Friedman and Manes, [TinyLFU][tinylfu]. Yang et al., [FIFO Queues Are All You Need for Cache Eviction][s3fifo], SOSP 2023. [Python 3.12.5 release][python] and [PostgreSQL 16.15 release notes][postgres].
 
@@ -78,3 +78,6 @@ Primary sources consulted on **29 November 2026**. Yang, Yue and Rashmi, [Twitte
 [s3fifo]: https://pdl.cmu.edu/PDL-FTP/Storage/FIFOqueues-SOSP23_abs.shtml
 [python]: https://www.python.org/downloads/release/python-3125/
 [postgres]: https://www.postgresql.org/docs/release/16.15/
+
+[drive]: https://drive.google.com/drive/folders/13dNrWpnBQTWEtm7_fdnPy5PfeNmELDg3
+[talk]: https://youtu.be/r0oIe2Wf5qY

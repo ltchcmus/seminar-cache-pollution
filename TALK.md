@@ -1,24 +1,30 @@
-# Seminar recording
+# Cache Pollution: Does Waiting for a Second Access Reduce Database Reads?
 
-[Watch the Vietnamese seminar on YouTube](https://youtu.be/vQM5GNsxbcs) · 4 min 38 s
+[Watch the Vietnamese seminar on YouTube](https://youtu.be/r0oIe2Wf5qY) · about 7 min 58 s · Thịnh (23120200), Công (23120222), Hậu (23120252).
 
-**Cache Pollution: Can Caching More Make Your Database Slower?**
+## Where to find the evidence
 
-Thịnh (23120200), Công (23120222), Hậu (23120252). This recording uses synthetic Vietnamese narration throughout. The team’s research contributions are documented in the [official handoff](results/handoff/official/thinh/thinh-20261129T053133Z-655d9af6/OFFICIAL_RESULTS_INDEX.md).
+These links point inside each slide as seen in the uploaded video. They are viewing cues, so they may fall a few seconds after the slide transition.
 
-| Start | What to check |
-|---|---|
-| [0:00](https://youtu.be/vQM5GNsxbcs?t=0) | Shopping example and research question. |
-| [0:28](https://youtu.be/vQM5GNsxbcs?t=28) | Three requests for the same key explain the second miss and admission. |
-| [0:58](https://youtu.be/vQM5GNsxbcs?t=58) | Equal total logical capacity. Two-hit reserves 10% for markers. |
-| [1:20](https://youtu.be/vQM5GNsxbcs?t=80) | Controlled scan replacement, serial replay and five repeats. |
-| [1:51](https://youtu.be/vQM5GNsxbcs?t=111) | Actual final-run log fields and official verification. |
-| [2:05](https://youtu.be/vQM5GNsxbcs?t=125) | PostgreSQL SELECT rate, zero-scan control and 25% scan result. All five repeats agreed. Claims OBS00090, OBS00131 and OBS03309. |
-| [2:47](https://youtu.be/vQM5GNsxbcs?t=167) | Two trace clusters give opposite modeled read effects. |
-| [3:13](https://youtu.be/vQM5GNsxbcs?t=193) | Hot-key retention and 800 versus 1,200 post-scan requests to recover. |
-| [3:44](https://youtu.be/vQM5GNsxbcs?t=224) | Paired HTTP p95 differences span zero. |
-| [4:10](https://youtu.be/vQM5GNsxbcs?t=250) | Workload-specific recommendation and independent reproduction. |
+| Video | Slide | On screen |
+|---|---:|---|
+| [0:00](https://youtu.be/r0oIe2Wf5qY?t=0) | 1 | Research question and team. |
+| [0:25](https://youtu.be/r0oIe2Wf5qY?t=25) | 2 | A and B are resident before two one-off requests. |
+| [0:55](https://youtu.be/r0oIe2Wf5qY?t=55) | 3 | Warm-cache example: four reads with LRU, two with Two-hit. |
+| [1:30](https://youtu.be/r0oIe2Wf5qY?t=90) | 4 | Cold-cache counterexample: the second access still costs a read. |
+| [2:00](https://youtu.be/r0oIe2Wf5qY?t=120) | 5 | Scan replacement and the 0% control. |
+| [2:35](https://youtu.be/r0oIe2Wf5qY?t=155) | 6 | 360 simulated runs and 20 PostgreSQL runs. |
+| [3:10](https://youtu.be/r0oIe2Wf5qY?t=190) | 7 | 7,588 versus 7,821 actual SELECTs in 10,000 measured requests. All five pairs agree. |
+| [3:45](https://youtu.be/r0oIe2Wf5qY?t=225) | 8 | The 0% and 25% comparisons distinguish the scan penalty from total reads. |
+| [4:15](https://youtu.be/r0oIe2Wf5qY?t=255) | 9 | 226 of the 233 extra reads occurred after the scan. |
+| [4:45](https://youtu.be/r0oIe2Wf5qY?t=285) | 10 | Hot-key retention uses each policy’s own starting set. |
+| [5:10](https://youtu.be/r0oIe2Wf5qY?t=310) | 11 | Post-scan recovery took 800 versus 1,200 requests. |
+| [5:40](https://youtu.be/r0oIe2Wf5qY?t=340) | 12 | At 5% capacity and 25% scan the modeled effect changes sign across traces. |
+| [6:05](https://youtu.be/r0oIe2Wf5qY?t=365) | 13 | The five paired HTTP p95 differences span zero. |
+| [6:30](https://youtu.be/r0oIe2Wf5qY?t=390) | 14 | Both policies share a 360,473-byte budget. Two-hit spends part on key markers. |
+| [7:05](https://youtu.be/r0oIe2Wf5qY?t=425) | 15 | Run 379: 9,452 misses including warmup and 7,821 measured SELECTs. Compare with the run receipt. |
+| [7:30](https://youtu.be/r0oIe2Wf5qY?t=450) | 16 | Recommendation for cluster052 and the remaining PostgreSQL test for cluster017. |
 
-[Slides](slides.pdf) · [MP4](media/cache-pollution-vi.mp4) · [Vietnamese captions](media/cache-pollution-vi.srt) · [Report](REPORT.md)
+The [run receipt](results/handoff/official/thinh/thinh-20261129T053133Z-655d9af6/execution.txt) records 12,000 requests in run 379. The [verified results](results/handoff/official/thinh/thinh-20261129T053133Z-655d9af6/PRESENTATION_NUMBERS.md) report the 10,000-request measurement interval after warmup. The [independent data folder](https://drive.google.com/drive/folders/13dNrWpnBQTWEtm7_fdnPy5PfeNmELDg3) and [cross-machine comparison](results/handoff/official/thinh/thinh-20261129T053133Z-655d9af6/CROSS_MACHINE_COMPARISON.md) provide the second set of results.
 
-On 29 November 2026, the YouTube watch page returned playable status and a stream length of 278 seconds without a signed-in session. Chapter times are rounded from the included master recording.
+[Slides for projection](slides.pdf) · [Editable PowerPoint](presentations/detailed/slides.pptx) · [8-minute script](presentations/detailed/notes-8min-vi.md) · [Extended script](presentations/detailed/notes-15-20min-vi.md) · [Report](REPORT.md)

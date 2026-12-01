@@ -1,8 +1,10 @@
 # Công → Thịnh: research and presentation handoff
 
-Title: **Cache Pollution: Can Caching More Make Your Database Slower?**
+This handoff records the pre-run design and hypotheses. The submitted [report](../REPORT.md) and [talk](../TALK.md) give the final question and measured results.
 
-Question: at a fixed total logical cache budget, under unmodified and scan-injected read workloads derived from Twitter cache traces, how does bounded two-hit admission change backend SELECTs per1000 requests versus admit-all LRU, and what are the p95 end-to-end latency, recovery and memory trade-offs? “Caching more” means admitting more objects at the same budget, not increasing capacity. Pollution is not concurrent cache stampede.
+Submission title: **Cache Pollution: Does Waiting for a Second Access Reduce Database Reads?**
+
+Question: at a fixed total logical cache budget, under unmodified and scan-injected read workloads derived from Twitter cache traces, how does bounded two-hit admission change backend SELECTs per1000 requests versus admit-all LRU, and what are the p95 end-to-end latency, recovery and memory trade-offs? Pollution is not concurrent cache stampede.
 
 Hypotheses, not findings: filtering one-time scans may preserve reused resident objects; the extra miss before admission, smaller resident partition and ghost churn may make Two-hit worse; fewer reads need not improve latency. LFU is a supplementary eviction-policy comparison, not an isolation of admission effects. No empirical claim is justified before official evidence.
 
