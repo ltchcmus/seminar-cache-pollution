@@ -1,6 +1,18 @@
 # Cache Pollution: Does Waiting for a Second Access Reduce Database Reads?
 
-[Watch the Vietnamese seminar on YouTube](https://youtu.be/r0oIe2Wf5qY) · about 7 min 58 s · Thịnh (23120200), Công (23120222), Hậu (23120252).
+[Watch the Vietnamese seminar on YouTube](https://youtu.be/r0oIe2Wf5qY) · 7 min 57.38 s · Thịnh (23120200), Công (23120222), Hậu (23120252).
+
+**Offline copy.** The submitted archive includes the original [1201.mp4](media/1201.mp4) at 1920 × 1080 with AAC audio. Its 16 viewing cues match the slides visible at the same times on YouTube. SHA-256: `66c4a6adb60811d16fe5b2159a016e81493d275af9c27cc68e6ea0a420d9faa8`.
+
+## Presenter cues
+
+The opening introduces the team. The audio changes sections near 0:47 and 1:55. Names below follow the roles in the [short speaking notes](presentations/detailed/notes-8min-vi.md).
+
+| Approximate cue | Assigned presenter | Section |
+|---|---|---|
+| [0:00](https://youtu.be/r0oIe2Wf5qY?t=0) | Thịnh | Team introduction, research question and shopping example. |
+| [0:47](https://youtu.be/r0oIe2Wf5qY?t=47) | Công | How LRU and Two-hit handle the example requests. |
+| [1:55](https://youtu.be/r0oIe2Wf5qY?t=115) | Hậu | Twitter traces and scan setup. |
 
 ## Where to find the evidence
 
