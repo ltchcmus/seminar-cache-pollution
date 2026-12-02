@@ -6,13 +6,17 @@
 
 ## Presenter cues
 
-The opening introduces the team. The audio changes sections near 0:47 and 1:55. Names below follow the roles in the [short speaking notes](presentations/detailed/notes-8min-vi.md).
+The team confirmed that the recording follows the presenter order and content in the [extended Vietnamese speaking notes](presentations/detailed/notes-15-20min-vi.md) at faster playback. Times mark the start of each presenter’s slide group in the delivered video, rounded up to the next second.
 
-| Approximate cue | Assigned presenter | Section |
+| Video | Presenter | Slides and topic |
 |---|---|---|
-| [0:00](https://youtu.be/r0oIe2Wf5qY?t=0) | Thịnh | Team introduction, research question and shopping example. |
-| [0:47](https://youtu.be/r0oIe2Wf5qY?t=47) | Công | How LRU and Two-hit handle the example requests. |
-| [1:55](https://youtu.be/r0oIe2Wf5qY?t=115) | Hậu | Twitter traces and scan setup. |
+| [0:00](https://youtu.be/r0oIe2Wf5qY?t=0) | Thịnh | 1–2 · Question and shopping example. |
+| [0:46](https://youtu.be/r0oIe2Wf5qY?t=46) | Công | 3–4 · LRU, Two-hit and the cost of a second read. |
+| [1:55](https://youtu.be/r0oIe2Wf5qY?t=115) | Hậu | 5–6 · Scan setup and measurement design. |
+| [2:59](https://youtu.be/r0oIe2Wf5qY?t=179) | Thịnh | 7–11 · PostgreSQL reads, hot-key retention and recovery. |
+| [5:33](https://youtu.be/r0oIe2Wf5qY?t=333) | Công | 12–14 · Simulation, HTTP latency and logical memory. |
+| [6:57](https://youtu.be/r0oIe2Wf5qY?t=417) | Hậu | 15 · Actual run receipt and independent reproduction. |
+| [7:21](https://youtu.be/r0oIe2Wf5qY?t=441) | Thịnh | 16 · Recommendation. |
 
 ## Where to find the evidence
 
