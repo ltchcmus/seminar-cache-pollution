@@ -1,12 +1,14 @@
-# Cache Pollution: Can Caching More Make Your Database Slower?
+# Cache Pollution: Does Waiting for a Second Access Reduce Database Reads?
 
 CSC13114 · Advanced Web Application Development
 
-At the same total logical cache budget, how does bounded Two-hit admission change backend reads compared with admit-all LRU under clean and scan-polluted Twitter request traces? We also measure the effects on HTTP latency, recovery and logical memory. LFU is a supplementary simulator comparison.
+At a fixed cache size, how does two-hit admission change database reads and post-scan recovery compared with admit-all LRU? We counted actual PostgreSQL SELECTs separately from modeled reads and measured client HTTP latency and logical memory.
 
 A one-time scan can admit keys that are never reused and evict keys that would otherwise hit. Two-hit tracks first touches in a bounded ghost table and evaluates admission on a subsequent request. Its 10% ghost reserve is charged against the same total logical byte budget. Either policy can perform better depending on the workload.
 
-**Status.** Use `main` for the application, dashboard and team handoff. Measurement stays pinned to [`seminar-v1.0.0`](https://github.com/ltchcmus/seminar-cache-pollution/tree/seminar-v1.0.0) at `229d327f4a4653891805eb81c3e95fc902a2afc4`. `seminar-rc1` is historical. Official measurements have not started, and authorization remains `HOLD_PENDING_PUBLICATION_CONFIRMATION`.
+At 25% scan on cluster052, Two-hit made 233 extra SELECTs in 10,000 measured requests. LRU recovered after 800 requests and Two-hit after 1,200. On cluster017, Two-hit reduced modeled reads across all 12 simulation settings.
+
+**Submission materials.** The official benchmark completed 380 runs at frozen tag `seminar-v1.0.0` (229d327f4a4653891805eb81c3e95fc902a2afc4). [Report](REPORT.md) · [16-slide PDF](slides.pdf) · [Editable slides and presenter notes](presentations/detailed/slides.pptx) · [Recording and timestamps](TALK.md) · [Independent data on Drive](https://drive.google.com/drive/folders/13dNrWpnBQTWEtm7_fdnPy5PfeNmELDg3) · [Results and raw evidence](results/handoff/official/thinh/thinh-20261129T053133Z-655d9af6/OFFICIAL_RESULTS_INDEX.md) · [Self-assessment](SELF_ASSESSMENT_REPORT.md).
 
 ## Architecture
 
@@ -149,7 +151,7 @@ Use `docker compose stop postgres` in the same project environment after QA. An 
 
 ## 3. Reproduce the complete official study
 
-**IMPLEMENTED — FULL EXECUTION NOT YET VERIFIED.** After owner approval and confirmation of the required publication arrangement, on Windows with PowerShell **7.4+** and the prerequisites above, run from the dashboard/documentation checkout:
+To reproduce the study on Windows with PowerShell **7.4+** and the prerequisites above, run from the dashboard/documentation checkout:
 
 ```powershell
 .\reproduce.ps1 -ConfirmOfficial

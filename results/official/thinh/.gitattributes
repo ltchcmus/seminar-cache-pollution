@@ -1,0 +1,3 @@
+# Preserve the sealed evaluator bytes during Git conversion.
+** -text
+**/*.svg -diff -whitespace

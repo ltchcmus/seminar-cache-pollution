@@ -1,0 +1,11 @@
+{
+  "started_utc": "2026-11-29T09:44:33.9833702Z",
+  "ended_utc": "2026-11-29T12:08:59.3673359Z",
+  "exits": {
+    "raw": 0,
+    "completed": 0,
+    "official": 0,
+    "independent": 0,
+    "regenerated": 0
+  }
+}

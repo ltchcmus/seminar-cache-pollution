@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "source_sha": "229d327f4a4653891805eb81c3e95fc902a2afc4",
+  "machine_session": "6e8a3dbaa7038a838c5d67cf08328565",
+  "run_count": 380,
+  "request_decisions": {
+    "sim": 21600000,
+    "db": 240000
+  },
+  "distinct_policy_replays": 76,
+  "oracle_repeat_hits_cached": 304,
+  "checked_per_run_metrics": 15580,
+  "checked_phase_rows": 44080,
+  "summary_rows": 3116,
+  "paired_rows": 10250,
+  "paired_summary_rows": 8200,
+  "recovery_rows": 380,
+  "recovery_summary_rows": 76,
+  "windows": 11400,
+  "claims": 11696,
+  "figures": 20,
+  "figure_input_rows": 12590,
+  "seconds": 792.969000000041
+}

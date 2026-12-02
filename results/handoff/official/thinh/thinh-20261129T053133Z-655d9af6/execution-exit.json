@@ -1,0 +1,7 @@
+{
+  "started_utc": "2026-11-29T06:59:15.9358691Z",
+  "ended_utc": "2026-11-29T09:44:12.4436254Z",
+  "battery_percent_at_exit": 42,
+  "exit_code": 0,
+  "postgres_stop_exit_code": 0
+}
